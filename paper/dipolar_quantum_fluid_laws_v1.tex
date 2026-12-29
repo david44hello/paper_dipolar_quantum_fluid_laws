@@ -1,0 +1,1350 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,array,multirow,graphicx,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Dipolar Quantum Droplets and Supersolids Obey Five Exact 3D Laws, No Trial Shape Needed},
+  pdfauthor={Dave Goel}
+}
+
+\theoremstyle{plain}
+\newtheorem{lemma}{Lemma}
+\setcounter{lemma}{-1}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}[theorem]
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+\numberwithin{equation}{section}
+\renewcommand{\labelenumii}{(\arabic{enumii})}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\dd}{\mathrm{dd}}
+\newcommand{\QF}{\mathrm{QF}}
+\newcommand{\MF}{\mathrm{MF}}
+\newcommand{\LHY}{\mathrm{LHY}}
+\newcommand{\eff}{\mathrm{eff}}
+\newcommand{\eq}{\mathrm{eq}}
+\newcommand{\spin}{\mathrm{spin}}
+\newcommand{\rig}{\mathrm{rig}}
+\newcommand{\irrot}{\mathrm{irrot}}
+\newcommand{\unif}{\mathrm{unif}}
+\newcommand{\pan}{\mathrm{pan}}
+\newcommand{\bind}{\mathrm{bind}}
+\newcommand{\stat}{\mathrm{stat}}
+\newcommand{\crit}{\mathrm{crit}}
+\newcommand{\stab}{\mathrm{stab}}
+\newcommand{\bin}{\mathrm{bin}}
+\newcommand{\dip}{\mathrm{dip}}
+\newcommand{\iso}{\mathrm{iso}}
+\newcommand{\Leg}{\mathrm{Leg}}
+\newcommand{\intt}{\mathrm{int}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\sciss}{\mathrm{sciss}}
+\newcommand{\br}{\mathbf{r}}
+\newcommand{\bk}{\mathbf{k}}
+\newcommand{\bp}{\mathbf{p}}
+\newcommand{\bq}{\mathbf{q}}
+\newcommand{\bd}{\mathbf{d}}
+\newcommand{\bv}{\mathbf{v}}
+\newcommand{\bu}{\mathbf{u}}
+\newcommand{\bx}{\mathbf{x}}
+\newcommand{\hk}{\hat{k}}
+\newcommand{\hrho}{\hat{\rho}}
+\newcommand{\brho}{\bar{\rho}}
+
+\title[Five laws for dipolar quantum gases]{Dipolar Quantum Droplets and Supersolids Obey Five Exact 3D Laws, No Trial Shape Needed}
+\author{Dave Goel}
+\subjclass[2020]{Primary 82D50; Secondary 35Q55, 81V70, 49S05}
+\keywords{dipolar Bose--Einstein condensates, quantum droplets, supersolids, extended Gross--Pitaevskii equation, Lee--Huang--Yang correction, variational methods, collective modes, Bose mixtures}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25763138}{December 29, 2026, 17:45 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/DBZZM.MMWCZ}{mathpreprints.org/DBZZM.MMWCZ}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+Magnetic atoms attract each other head to tail and repel each other side by side. Quantum gases of such atoms form self-bound droplets, density-modulated supersolids, and flat condensates that resist collapse, and many explanations of these states assume a Gaussian trial shape or small ripples. We prove five laws that need no trial shape. They hold for the standard energy functional of these gases, the three-dimensional extended Gross--Pitaevskii functional, with the Lee--Huang--Yang term for quantum fluctuations where stated. (1)~With quantum fluctuations, less than one third of the kinetic energy of every free droplet that minimizes the energy lies along the dipole axis, and a droplet needs an explicit minimum number of atoms. As the ratio $\varepsilon_{\mathrm{dd}}$ of dipolar to contact strength decreases to $1$, the critical atom number, at fixed contact and fluctuation strengths, grows like $(\varepsilon_{\mathrm{dd}}-1)^{-3}$, up to at most the square root of a logarithm. (2)~Without quantum fluctuations, a gas with $\varepsilon_{\mathrm{dd}}>1$ in an axisymmetric harmonic trap has no lowest energy. Yet a sufficiently flat trap holds a local minimizer up to an atom number that grows at least like the power $1/15$ of the trap aspect ratio, at fixed mean trap frequency and couplings. (3)~With quantum fluctuations and $\varepsilon_{\mathrm{dd}}>1$, the uniform superfluid in a periodic box is the only ground state, against modulations of any size, at every mean density from an explicit value $\rho_{\mathrm{eq}}$ upward. Below $\rho_{\mathrm{eq}}$ it is no longer the ground state once the box is wide enough perpendicular to the dipoles. (4)~For positive local minimizers, under stated regularity assumptions, we bound the lowest breathing and scissors frequencies from above, and we give a condition under which an axisymmetric state is unstable to tilting. (5)~In a self-bound mixture of two gases with contact forces, the two density profiles, suitably weighted, must match up to an explicit error. For dipolar mixtures without quantum fluctuations we determine exactly when they mix, separate, or collapse. Three-dimensional simulations are consistent with all five laws, and we compare the laws with published chromium and dysprosium data.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/DBZZM.MMWCZ}{mathpreprints.org/DBZZM.MMWCZ} and \href{https://github.com/david44hello/paper_dipolar_quantum_fluid_laws/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-29, 17:45 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25763138}{doi:10.5281/zenodo.25763138} (latest \href{https://doi.org/10.5281/zenodo.25763137}{25763137}) \textperiodcentered{} \href{https://github.com/david44hello/paper_dipolar_quantum_fluid_laws/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{\raggedright \mathchardef\UrlBigBreakPenalty=10000 \renewcommand{\UrlFont}{\ttfamily\scriptsize}Lean source link (when available): \url{https://github.com/david44hello/paper_dipolar_quantum_fluid_laws/tree/main/lean}}
+\setcounter{footnote}{2}
+
+\section{Introduction}
+\label{sec:intro}
+
+Long-range, anisotropic dipole--dipole interactions alter the equilibrium phases, the stability boundaries, and the collective dynamics of three-dimensional ultracold Bose gases~\cite{Koch2008,FerrierBarbut2016,Schmitt2016,Chomaz2016,Bottcher2019,Tanzi2019,Chomaz2019,Tanzi2021,Biagioni2024}. When the magnetic dipoles are polarized along the axis $\hat{\mathbf{z}}$, the interaction potential is
+\begin{equation}
+\label{eq:Udd_real}
+U_{\dd}(\br) = \mathrm{p.v.}\,\frac{C_{\dd}}{4\pi}\,\frac{1 - 3\cos^2\theta}{|\br|^3}, \qquad C_{\dd} = \mu_0\mu^2 = \frac{12\pi\hbar^2 a_{\dd}}{m} \ge 0,
+\end{equation}
+understood in the standard principal-value distributional sense (any additional $\delta$-function contact term at $\br=\mathbf{0}$ is absorbed into the contact coupling $g$). It is attractive head to tail ($\theta = 0$) and repulsive side by side ($\theta = \pi/2$). Its Fourier symbol $\tilde{U}_{\dd}(\bk) = C_{\dd}(\hk_z^2 - \frac{1}{3})$, with $\hk_z=k_z/|\bk|$, is bounded and depends only on the direction of $\bk$, but it changes sign: it takes values in $[-\frac{1}{3}C_{\dd}, +\frac{2}{3}C_{\dd}]$.
+
+\begin{table}[!t]
+\centering
+\caption{The lemma and the five laws proved in this paper, beside what was known.}
+\label{tab:summary}
+\renewcommand{\arraystretch}{1.22}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{7.0cm}>{\raggedright\arraybackslash}p{6.3cm}@{}}
+\toprule
+\textbf{Result} & \textbf{Proved here} & \textbf{Known before} \\
+\midrule
+\textbf{Lemma~\ref{lem:master}} \newline Two tools &
+For every nonnegative weight $w$ with $A[w]<\infty$, $\int w(\hk_z^2)|\hrho|^2 \le A[w]\, C_{2\mathrm{D}}\|\psi\|_2\|\nabla_\perp\psi\|_2^3$, without any $\partial_z\psi$. For shear-stationary states, $T_\perp - 2T_z = V_\perp - 2V_z + \mathcal{Q}_{\dd}[\rho]$ with $\mathcal{Q}_{\dd}>0$ if $C_{\dd}>0$. &
+Isotropic bounds~\cite{Carles2008,Bao2010}; quasi-2D reductions with a nonlocal $(-\Delta_\perp)^{1/2}$~\cite{BaoBenAbdallahCai2012,Eychenne2019}; volume-preserving virial deformation, without the explicit positive remainder~\cite[Eq.~(28)]{Zwerger2024}. \\
+\textbf{Theorem~\ref{thm:droplet}} \newline Droplets &
+$T_z/T<1/3$. Explicit atom-number floors; the isotropic one is at $75.1\%$ of Petrov's numerical threshold. Critical number of order between $\delta^{-3}$ and $\delta^{-3}\sqrt{\ln(1/\delta)}$ as $\delta=\varepsilon_{\dd}-1\to0^+$, and of order $\varepsilon_{\dd}^{-5/2}$ as $\varepsilon_{\dd}\to\infty$ (at fixed $g,\gamma_{\QF}$). &
+Critical-mass dichotomy and an explicit, not scale-invariant lower bound~\cite{LuoStylianou2019}; a lower bound of order $(\varepsilon_{\dd}-1)^{-5/2}$, with both limits posed as open problems~\cite{Triay2019}; qualitative nonexistence for the contact LHY functional~\cite{HuangLiuRuan2026}. \\
+\textbf{Theorem~\ref{thm:pancake}} \newline Pancake traps &
+For $\gamma_{\QF}=0$, $C_{\dd}>3g\ge0$: energy unbounded below, but an energy barrier independent of $\omega_z$ and an interior local minimizer up to $N_{\stab}a_{\dd}/\bar{a}\ge C_\infty\kappa^{1/15}$ for large $\kappa$. In contrast, an isotropic Gaussian of the axial trap width in an attractive contact gas collapses above a number of order $\kappa^{-1/3}$. &
+Measured pancake stabilization~\cite{Koch2008}; local minimizers in a perturbative regime, without an explicit scaling in the aspect ratio~\cite{Bellazzini2016}. \\
+\textbf{Theorem~\ref{thm:supersolid}} \newline Uniform or modulated &
+Uniform state is the unique ground state at every density if $g\ge C_{\dd}/3$, and at every $\brho\ge\rho_{\eq}$ if $g<C_{\dd}/3$, against modulations of any amplitude. Below $\rho_{\eq}$ it loses to phase separation for large transverse periods. &
+Linear stability only, down to $\frac{16}{25}\rho_{\eq}$ (Bogoliubov theory); bounds on the superfluid fraction from a given density~\cite{Leggett1970,Leggett1998,Blakie2024}. \\
+\textbf{Theorem~\ref{thm:collective}} \newline Collective modes &
+Axisymmetric tilt stiffness $\kappa_{\dd}=-3E_{\dd}$ and exclusion of axisymmetric local minimizers when $\kappa_{\mathrm{trap}}<3E_{\dd}$; a scissors ceiling in which contact and LHY energies cancel; $2\times2$ breathing bounds. &
+Dipolar commutator~\cite[Eq.~(3)]{FerrierBarbut2018}; trapped $xz$ rotational sum rule~\cite[Eqs.~(6)--(8)]{Halder2026}; $xy$-plane inertia bracket~\cite{Roccuzzo2020,Roccuzzo2022}; axial sum rules~\cite{Blakie2023}; Gaussian and local models~\cite{Zhang2026Breathing,Marchukov2026Scissors}. \\
+\textbf{Theorem~\ref{thm:binary}} \newline Mixtures &
+Self-bound contact mixtures: explicit $L^2$ bound on the density mismatch and, with a Petrov-type LHY term, a floor for $\sqrt{N_1N_2}$. Mean-field dipolar mixtures: exact division into mixing, demixing, and collapse. &
+Locked-density model~\cite{Petrov2015}; miscibility boundaries of the homogeneous gas~\cite[Eqs.~(15)--(18)]{Lee2021}; criteria for rotating dipolar mixtures~\cite{Li2025}. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three terms compete: the dipolar interaction, the short-range contact interaction $g = 4\pi\hbar^2 a_s/m$, and the Lee--Huang--Yang (LHY) energy of quantum fluctuations~\cite{LimaPelster2011,LimaPelster2012,Petrov2015,Wachtler2016,Baillie2016}. For a wave function $\psi$ with density $\rho=|\psi|^2$, atom number $N=\int\rho$, and trap potential $V$, the extended Gross--Pitaevskii (eGPE) energy is
+\[
+E[\psi]=\int_{\R^3}\Bigl(\frac{\hbar^2}{2m}|\nabla\psi|^2+V\rho+\frac{g}{2}\rho^2+\frac12\,(U_{\dd}*\rho)\,\rho+\frac25\,\gamma_{\QF}\,\rho^{5/2}\Bigr)\,d^3r ,\qquad \gamma_{\QF}\ge 0 .
+\]
+The two numbers that decide most of what follows are the ratio $\varepsilon_{\dd} = C_{\dd}/(3g) = a_{\dd}/a_s$ and the effective attraction $\alpha_{\eff}=\frac{C_{\dd}}{3}-g$. This competition produces pancake-stabilized dipolar condensates~\cite{Koch2008}, self-bound elongated quantum droplets~\cite{FerrierBarbut2016,Schmitt2016,Chomaz2016}, dipolar supersolids with non-classical rotational inertia~\cite{Bottcher2019,Tanzi2019,Chomaz2019,Tanzi2021,Biagioni2024}, and two-component Bose--Bose and dipolar mixture droplets~\cite{Petrov2015,Cabrera2018,Semeghini2018,Trautmann2018,Bisset2021,Lee2021,Politi2022}.
+
+A gap has persisted between two literatures. The rigorous theorems on this functional are mostly qualitative and rarely give closed physical laws, such as a critical atom number with the right scaling, the growth of stability with the trap aspect ratio, or a density above which no modulated state can be the ground state. The analytical estimates in physics give such laws, but many of them assume Gaussian trial shapes, a locked density ratio of the two components, or small-amplitude ripples. One technical obstruction has been the lack of an explicit three-dimensional inequality for the attractive directions $\{\hk_z^2 < \eta_*\}$ of the dipolar interaction that keeps their anisotropy: the standard bound replaces $\tilde{U}_{\dd}$ by its minimum $-\frac{1}{3}C_{\dd}$, which erases both the suppression in $k_z$ that shapes elongated droplets and the independence of the axial trap frequency that stabilizes pancakes.
+
+We remove this obstruction with two elementary tools, an \emph{axial-cone projection inequality} (Lemma~\ref{lem:master}(a)) and an exact \emph{volume-preserving shear virial identity} (Lemma~\ref{lem:master}(b)), and we prove five laws. The proofs combine these tools with sharp interpolation inequalities~\cite{Lieb1983,Weinstein1983}, an exact algebraic identity for the LHY energy, sum rules for collective modes~\cite{LippariniStringari1989,Stringari1996,GueryOdelin1999,PitaevskiiStringari2016}, and quadratic forms for mixtures. The necessary floors, the virial identities, and the frequency ceilings use no trial shape; explicit trial families enter only where they give rigorous upper bounds on an energy or an example of collapse. Table~\ref{tab:summary} sets each law beside what was known.
+\begin{enumerate}
+  \item[\textbf{1.}] \emph{Droplets} (Theorem~\ref{thm:droplet}, $\gamma_{\QF}>0$, no trap). If $C_{\dd}>0$, every nonzero local or global minimizer has $T_z/T<1/3$, where $T_z$ is the part of the kinetic energy $T$ along the dipole axis. A state with $E\le 0$ needs more than an explicit number of atoms. For fixed $g>0$ and $\gamma_{\QF}$, the critical atom number $N_c(1+\delta)$ lies between constant multiples of $\delta^{-3}$ and $\delta^{-3}\sqrt{\ln(1/\delta)}$ as $\delta=\varepsilon_{\dd}-1\to 0^+$ (Corollary~\ref{cor:triay}).
+  \item[\textbf{2.}] \emph{Pancake traps} (Theorem~\ref{thm:pancake}, $\gamma_{\QF}=0$, $C_{\dd}>3g\ge 0$). The energy in an axisymmetric harmonic trap is unbounded below. Still, there is an interior local minimizer up to an atom number that grows at least like $\kappa^{1/15}$ as the trap aspect ratio $\kappa=\omega_z/\omega_\perp$ tends to infinity, at fixed mean trap frequency and fixed couplings.
+  \item[\textbf{3.}] \emph{Uniform or modulated} (Theorem~\ref{thm:supersolid}, $\gamma_{\QF}>0$, periodic box). If $\varepsilon_{\dd}>1$, the uniform superfluid is the unique ground state, against modulations of any amplitude, at every mean density
+  \[
+     \brho\;\ge\;\rho_{\eq}=\frac{25}{36}\Bigl(\frac{\alpha_{\eff}}{\gamma_{\QF}}\Bigr)^{2},
+  \]
+  and for $\brho<\rho_{\eq}$ it is not a ground state once the two transverse periods are large. The competitor there is a macroscopic phase separation; we do not claim that it is a crystal with a finite lattice spacing. If $0\le\varepsilon_{\dd}\le 1$ (with $g>0$), the uniform state is the unique ground state at every density.
+  \item[\textbf{4.}] \emph{Collective modes} (Theorem~\ref{thm:collective}, $\gamma_{\QF}\ge 0$). For an axisymmetric density, the stiffness of the dipolar energy against a rigid tilt equals $-3E_{\dd}$, where $E_{\dd}$ is the dipolar energy. This excludes axisymmetric local minimizers whenever the trap stiffness is below $3E_{\dd}$. For positive local minimizers that satisfy the regularity hypotheses of Section~\ref{sec:collective}, we give closed upper bounds for the lowest breathing, quadrupole, and scissors frequencies.
+  \item[\textbf{5.}] \emph{Mixtures} (Theorem~\ref{thm:binary}). In a nonzero self-bound mixture with contact interactions, the two weighted densities agree in $L^2$ up to an explicit error. With an LHY term of Petrov's type, the geometric mean $\sqrt{N_1N_2}$ of the two atom numbers also exceeds an explicit floor. For dipolar mixtures without the LHY term, we classify all couplings into global stability with mixing, global stability with demixing, and collapse.
+\end{enumerate}
+
+\paragraph{Relation to earlier work.}
+Carles, Markowich, and Sparber~\cite{Carles2008} established Cauchy well-posedness and virial blowup for the cubic dipolar equation ($\gamma_{\QF}=0$). Bao, Cai, and Wang~\cite{Bao2010} and Bao, Ben Abdallah, and Cai~\cite{BaoBenAbdallahCai2012} analyzed stability for $\varepsilon_{\dd}\le 1$ and dimensional reductions, and Eychenne and Rougerie~\cite{Eychenne2019} analyzed sharp two-dimensional stability criteria. Triay~\cite{Triay2018} derived the dipolar Gross--Pitaevskii functional from the $N$-body Hamiltonian. Li \emph{et al.}~\cite{Li2025} proved boundedness and nonexistence criteria for rotating two-component dipolar condensates. Antonelli and Sparber~\cite{Antonelli2011}, Bellazzini and Jeanjean~\cite{Bellazzini2016}, Bellazzini and Forcella~\cite{BellazziniForcella2021}, and Luo and Yang~\cite{LuoYang2020} established qualitative existence, orbital stability, or collapse criteria.
+
+Our bounds for the critical atom number build on three works and sharpen them. Luo and Stylianou~\cite{LuoStylianou2019} established the critical-mass dichotomy for the dipolar LHY functional (Theorem~3.3), positivity, $W^{3,q}$ regularity, and exponential decay (Proposition~3.4), Gaussian upper estimates, and an explicit lower mass bound from H\"older's inequality and the optimal Weinstein constant (Section~7, Lemma~7.1). That bound splits at $\|u\|_{L^4}=1$, so it is not scale invariant: it lacks the sharp $\alpha_{\eff}^{-5/2}$ scaling of the isotropic functional and stays finite as $\varepsilon_{\dd}\to 1^+$. Triay~\cite{Triay2019} proved $C^\infty$ regularity and exponential decay, gave a Gaussian upper bound and an $L^6$-Sobolev lower bound with the scaling $(\varepsilon_{\dd}-1)^{-5/2}$ (Eqs.~(11) and~(10) there), and posed the asymptotics as $\varepsilon_{\dd}\to 1^+$ and $\varepsilon_{\dd}\to\infty$ as open problems. Huang, Liu, and Ruan~\cite{HuangLiuRuan2026} (Lemma~3.3, Eqs.~(3.18)--(3.20)) combined $L^6$-Sobolev and $L^2$-to-$L^5$ estimates with the interpolation weights $(2/5,3/5)$ to prove qualitative nonexistence below a positive threshold for the contact LHY functional. We use the same weights with the sharp Weinstein constant and add the cone inequality. This gives explicit floors and determines, at fixed $g$ and $\gamma_{\QF}$, the power of $\varepsilon_{\dd}-1$ in the first limit and of $\varepsilon_{\dd}$ in the second, up to the factor $\sqrt{\ln(1/(\varepsilon_{\dd}-1))}$ and constants. The power in the first limit is $-3$; the upper bound printed as Eq.~(11) of~\cite{Triay2019}, with the power $-5/2$, cannot hold there, and Remark~\ref{rem:calibration} corrects it.
+
+In physics, the theory of these gases has relied on Gaussian trial shapes, volume-preserving virial deformations~\cite{Zwerger2024}, sum-rule bounds for axial collective modes~\cite{Blakie2023}, linearized Bogoliubov--de Gennes (BdG) analyses, rotational sum rules and irrotational-to-rigid inertia brackets in the $xy$-plane~\cite{Roccuzzo2022}, dipolar rotational commutators and rotational sum rules in the $xz$-plane~\cite{FerrierBarbut2018,Halder2026}, miscibility criteria for homogeneous dipolar mixtures~\cite{Lee2021}, and three-dimensional numerical solvers~\cite{Wachtler2016,Baillie2016,Ronen2006,FerrierBarbut2018,Roccuzzo2020,Roccuzzo2022,Bisset2021,Lee2021,Blakie2023,Blakie2024,Flynn2024,Zwerger2024,Pizzino2025,Halder2026,Zhang2026Breathing,Marchukov2026Scissors}. Four ideas that we use come from there. The volume-preserving virial deformation is due to Zwerger~\cite{Zwerger2024} (Eq.~(28)). The harmonic-mean upper bound $f_s^{\Leg}$ for the superfluid fraction is due to Leggett~\cite{Leggett1970,Leggett1998}. The dipolar rotational double commutator is due to Ferrier-Barbut \emph{et al.}~\cite{FerrierBarbut2018} (Eq.~(3) and Supplemental Material Eq.~(S11)), and the trapped rotational sum rule in the $xz$-plane to Halder \emph{et al.}~\cite{Halder2026} (Eqs.~(6)--(8) and Appendix~A).
+
+\paragraph{Scope of the model.}
+All theorems are proved within the continuum three-dimensional extended Gross--Pitaevskii functional. Theorems~\ref{thm:droplet},~\ref{thm:supersolid}, and~\ref{thm:binary}(b) hold for arbitrary positive LHY coefficients $\gamma_{\QF}>0$ or $\gamma_{\mathrm{B}}>0$, Theorem~\ref{thm:collective} for arbitrary $\gamma_{\QF}\ge 0$, and Theorem~\ref{thm:binary}(a) for any LHY energy $E_{\LHY}\ge 0$. Theorem~\ref{thm:pancake} and the classification in Theorem~\ref{thm:binary}(c) concern the \emph{pure mean-field} functional ($\gamma_{\QF}=0$ or $\gamma_{\mathrm{B}}=0$), because a coercive LHY term arrests this collapse (Section~\ref{sec:discussion}). In Theorem~\ref{thm:pancake} the energy is unbounded below, so pancake stabilization is a \emph{metastability} statement about an interior constrained local minimizer, not a bound on the energy. We do not derive the local-density LHY term from the $N$-body problem; for its physical basis see~\cite{LimaPelster2011,LimaPelster2012,Petrov2015}, and for the many-body derivation of the dipolar functional without it see~\cite{Triay2018}.
+
+\section*{Idea of the proof}
+
+\emph{The cone.} In Fourier space the interaction energy has the symbol $g+C_{\dd}(\hk_z^2-\frac13)$. It is negative only for directions $\hk_z^2<\eta_*=\alpha_{\eff}/C_{\dd}$, a cone of directions around the plane $k_z=0$. Fix the transverse wave vector $\bk_\perp$. The part of the $k_z$-axis inside the cone has length proportional to $|\bk_\perp|$, and $|\hrho(\bk_\perp,k_z)|$ is at most the integral over $z$ of the magnitudes of the transforms of the slices $\rho(\cdot,z)$. So the attraction is controlled by two-dimensional norms of the slices, and sharp inequalities of Lieb and Weinstein bound these by transverse gradients. No derivative in $z$ enters. This is Lemma~\ref{lem:master}(a).
+
+\emph{The shear.} Stretch the gas in the transverse plane and compress it along the axis at fixed volume. The contact and LHY energies do not change, so stationarity involves only the kinetic, trap, and dipolar energies, and the dipolar term is the integral of a nonnegative function, strictly positive whenever $C_{\dd}>0$ and $\psi\not\equiv0$. This is Lemma~\ref{lem:master}(b), and without a trap it gives, for $C_{\dd}>0$, $T_\perp>2T_z$, that is, $T_z/T<1/3$.
+
+\emph{The laws.} For droplets, isotropic scaling turns $E\le0$ into a lower bound for the magnitude of the interaction energy by a product of powers of the kinetic and LHY energies. The cone inequality (or Weinstein's inequality) and H\"older's inequality bound this magnitude from above by the same powers, everything cancels except the atom number, and a floor remains. Near $\varepsilon_{\dd}=1$ the cone is thin, which gives the power $\delta^{-3}$; long thin Gaussians give the matching upper bound up to $\sqrt{\ln(1/\delta)}$. In a pancake trap, subtract the axial zero-point energy. The cone inequality then bounds the energy from below by a function of the transverse kinetic energy alone, $t+\frac{1}{4t}-c\,t^{3/2}$, which does not contain $\omega_z$. As long as its hump is higher than the energy of a trial state, a minimizing sequence stays on the near side of the hump, and compactness gives the local minimizer; this comparison produces the power $\kappa^{1/15}$. In a periodic box, an algebraic identity for the power $5/2$ writes the energy above the uniform state as a sum of terms that are all nonnegative once $\brho\ge\rho_{\eq}$. The frequency bounds are Rayleigh quotients along explicit deformations of the local minimizer; for the volume-preserving ones the contact and LHY terms cancel. The laws for mixtures come from writing the interaction as a quadratic form in the two densities.
+
+\section{Mathematical Setting and Lemma~0}
+\label{sec:master}
+
+Let $\hbar > 0$ and $m > 0$ be physical constants, and write $\br = (\br_\perp, z) = (x, y, z) \in \R^3$ with $r_\perp = |\br_\perp|$, $r = |\br|$. We adopt the Fourier convention with Plancherel measure $d^3k/(2\pi)^3$,
+\begin{equation}
+\label{eq:ft_conv}
+\hat{f}(\bk) := \int_{\R^3} e^{-i\bk\cdot\br} f(\br)\,d^3r, \qquad \int_{\R^3} |f(\br)|^2\,d^3r = \int_{\R^3} |\hat{f}(\bk)|^2\,\frac{d^3k}{(2\pi)^3},
+\end{equation}
+and set $\hk_j := k_j/|\bk|$ for $\bk \neq \mathbf{0}$, with $\hk_\perp^2 := \hk_x^2 + \hk_y^2 = 1 - \hk_z^2$.
+
+\subsection{Function spaces and 3D eGPE energy functional}
+
+\begin{itemize}
+  \item \textbf{Free space ($V\equiv 0$):} $H^1(\R^3) := \{\psi\in L^2(\R^3;\C) : \nabla\psi \in L^2(\R^3;\C^3)\}$. By the 3D Sobolev embedding $H^1(\R^3) \hookrightarrow L^6(\R^3)$ and interpolation, every $\psi\in H^1(\R^3)$ lies in $L^p(\R^3)$ for all $2\le p\le 6$, so $\rho := |\psi|^2 \in L^1(\R^3)\cap L^3(\R^3)\subset L^2(\R^3)$ and $\hrho\in L^2(\R^3)\cap C_0(\R^3)$.
+  \item \textbf{Harmonically trapped space:} For $V(\br) = \frac{m}{2}(\omega_x^2 x^2 + \omega_y^2 y^2 + \omega_z^2 z^2)$ with $\omega_x,\omega_y,\omega_z > 0$ (axisymmetric when $\omega_x=\omega_y=\omega_\perp$, trap aspect ratio $\kappa := \omega_z/\omega_\perp$, mean frequency $\bar{\omega} := (\omega_\perp^2\omega_z)^{1/3}$, harmonic lengths $a_\perp := \sqrt{\hbar/(m\omega_\perp)}$, $a_z := \sqrt{\hbar/(m\omega_z)}$, $\bar{a} := \sqrt{\hbar/(m\bar{\omega})}$), define
+  \[
+    \Sigma(\R^3) := \{\psi \in H^1(\R^3) : |\br|\psi \in L^2(\R^3)\}.
+  \]
+  Because $V(\br)\to +\infty$ as $|\br|\to\infty$, the embedding $\Sigma(\R^3)\hookrightarrow\hookrightarrow L^p(\R^3)$ is compact for all $2\le p < 6$~\cite{Cazenave2003}. We write $\Sigma_V(\R^3) := H^1(\R^3)$ when $V\equiv 0$ and $\Sigma_V(\R^3) := \Sigma(\R^3)$ for harmonic $V$, with mass sphere $\mathcal{S}_N := \{\psi\in\Sigma_V(\R^3) : \|\psi\|_{L^2}^2 = N\}$ ($N > 0$). A \emph{local minimizer} of $E$ is a $\psi\in\mathcal{S}_N$ with $E[\psi]\le E[\phi]$ for all $\phi\in\mathcal{S}_N$ in some $\Sigma_V(\R^3)$-neighborhood of $\psi$.
+  \item \textbf{Periodic 3D torus and waveguide (Section~\ref{sec:supersolid}):} $\T^3_{\mathbf{L}} := \T_{L_x}\times\T_{L_y}\times\T_{L_z}$ with volume $|\Omega|=L_x L_y L_z$, Sobolev space $H^1_{\mathrm{per}}(\T^3_{\mathbf{L}})$, reciprocal lattice $\Lambda^* := \frac{2\pi}{L_x}\Z\times\frac{2\pi}{L_y}\Z\times\frac{2\pi}{L_z}\Z$, and waveguide $\Omega_{\mathrm{wg}} := \T_{L_x}\times\R^2$ with $x$-independent confining potential $V(y,z)\ge 0$ and energy space $\Sigma_{V,\mathrm{wg}}:=\{\psi\in H^1(\Omega_{\mathrm{wg}}) : \int_{\Omega_{\mathrm{wg}}} V(y,z)|\psi|^2 < \infty\}$.
+\end{itemize}
+
+For dipoles polarized along $\hat{\mathbf{z}}$ with $s$-wave coupling $g = \frac{4\pi\hbar^2 a_s}{m}\in\R$, dipolar coupling $C_{\dd} = \frac{12\pi\hbar^2 a_{\dd}}{m}\ge 0$ ($\varepsilon_{\dd} := C_{\dd}/(3g) = a_{\dd}/a_s$ whenever $g\neq 0$), and LHY coefficient $\gamma_{\QF}\ge 0$, the 3D eGPE energy functional on $\Sigma_V(\R^3)$ is
+\begin{equation}
+\label{eq:energy_functional}
+E[\psi] := T[\psi] + E_{\ext}[\psi] + E_{\mathrm{c}}[\psi] + E_{\dd}[\psi] + E_{\LHY}[\psi],
+\end{equation}
+with components ($T_j[\psi]:=\frac{\hbar^2}{2m}\|\partial_j\psi\|_{L^2}^2$, $T_\perp:=T_x+T_y$, and $E_{\ext}[\psi] \equiv V[\psi] := V_\perp[\psi] + V_z[\psi]$ with $V_\perp:=\frac{m}{2}\int(\omega_x^2 x^2+\omega_y^2 y^2)\rho$, $V_z:=\frac{m}{2}\int \omega_z^2 z^2\rho$)
+\begin{align}
+T[\psi] &:= T_\perp[\psi] + T_z[\psi] := \frac{\hbar^2}{2m}\|\nabla_\perp\psi\|_{L^2}^2 + \frac{\hbar^2}{2m}\|\partial_z\psi\|_{L^2}^2, \nonumber\\
+E_{\ext}[\psi] &:= \int_{\R^3} V(\br)\rho(\br)\,d^3r = V_\perp[\psi] + V_z[\psi], \qquad E_{\mathrm{c}}[\psi] := \frac{g}{2}\|\rho\|_{L^2}^2, \qquad E_{\LHY}[\psi] := \frac{2}{5}\gamma_{\QF}\|\psi\|_{L^5}^5, \nonumber\\
+E_{\dd}[\psi] &:= \frac{C_{\dd}}{2}\int_{\R^3}\!\left(\hk_z^2 - \frac{1}{3}\right)|\hrho(\bk)|^2\,\frac{d^3k}{(2\pi)^3}. \label{eq:energy_terms}
+\end{align}
+The corresponding time-dependent equation is
+\[
+  i\hbar\,\partial_t\psi=\Bigl(-\frac{\hbar^2}{2m}\Delta+V+g\rho+U_{\dd}*\rho+\gamma_{\QF}\rho^{3/2}\Bigr)\psi ,
+\]
+and the stationary equation has $\mu\psi$, with a chemical potential $\mu\in\R$, in place of $i\hbar\,\partial_t\psi$. Because $E_{\dd}[\psi]$ depends on $\psi$ only through $\rho=|\psi|^2$, we occasionally write $E_{\dd}[\rho]$ interchangeably. We abbreviate $E_{\intt}[\psi] := E_{\mathrm{c}}[\psi] + E_{\dd}[\psi]$, $E_{\MF}[\psi] := E[\psi]|_{\gamma_{\QF}=0}$, effective attractive coupling $\alpha_{\eff} := \frac{C_{\dd}}{3} - g$, and pancake coupling $g_{\pan} := g + \frac{2}{3}C_{\dd}$. For every $\psi\in H^1(\R^3)\setminus\{0\}$, let $\eta[\rho] := \|\rho\|_{L^2}^{-2}\int_{\R^3}\hk_z^2|\hrho(\bk)|^2\frac{d^3k}{(2\pi)^3} \in (0,1)$ be the axial spectral fraction, so $E_{\dd}[\psi] = \frac{C_{\dd}}{2}\|\rho\|_{L^2}^2(\eta[\rho]-\frac{1}{3})$ and $-E_{\intt}[\psi] = \frac{1}{2}\int_{\R^3}(\alpha_{\eff}-C_{\dd}\hk_z^2)|\hrho(\bk)|^2\frac{d^3k}{(2\pi)^3}$. Whenever $C_{\dd}>0$ and $\alpha_{\eff}>0$, we further define the dipolar cone fraction
+\begin{equation}
+\label{eq:eta_star}
+\eta_* := \frac{\alpha_{\eff}}{C_{\dd}} = \frac{1}{3} - \frac{g}{C_{\dd}} \qquad \left(\text{for } g\ge 0,\; C_{\dd}>3g:\; \eta_* \in \left(0,\tfrac{1}{3}\right],\text{ with } \eta_* = \tfrac{1}{3}\text{ at } g=0\right),
+\end{equation}
+so that
+\begin{equation}
+\label{eq:I_etastar}
+-E_{\intt}[\psi] = \frac{C_{\dd}}{2}\mathcal{I}_{\eta_*}[\psi] := \frac{C_{\dd}}{2}\int_{\R^3}\!\left(\eta_* - \hk_z^2\right)|\hrho(\bk)|^2\,\frac{d^3k}{(2\pi)^3}.
+\end{equation}
+
+\paragraph{Universal dimensionless Weinstein--Townes constants.}
+Let $Q_{2\mathrm{D}}>0$ and $Q_{3\mathrm{D}}>0$ denote the unique positive radial ground states~\cite{Weinstein1983,Kwong1989} of $-\Delta Q_d + Q_d = Q_d^3$ in $\R^d$ ($d=2,3$). Exact symbolic formulas throughout this paper depend on the two universal constants
+\begin{equation}
+\label{eq:universal_constants}
+C_{2\mathrm{D}} := \frac{4\sqrt{2}}{\sqrt{\pi}\,\|Q_{2\mathrm{D}}\|_{L^2(\R^2)}} \approx 0.9330189906, \qquad C_{\mathrm{W3}} := \frac{4}{3\sqrt{3}\,\|Q_{3\mathrm{D}}\|_{L^2(\R^3)}^2} \approx 0.0407361021,
+\end{equation}
+where the displayed decimals are high-precision numerical approximations from eighth-order Dormand--Prince radial shooting ($\|Q_{2\mathrm{D}}\|_{L^2}^2 \approx 11.7008965246$, $\|Q_{3\mathrm{D}}\|_{L^2}^2 \approx 18.8972513025$, satisfying the Pohozaev identities to $<10^{-8}$; numerical evaluations of lower/upper bounds below inherit these constant evaluations and are rounded outward unless marked with $\approx$).
+
+\subsection{Lemma~0: Axial-cone projection inequality and shear virial}
+
+\begin{lemma}[3D Dipolar Axial-Cone Projection Inequality \& Volume-Preserving Shear Virial]
+\label{lem:master}
+\leavevmode
+\begin{enumerate}
+  \item[\textbf{(a)}] \textbf{3D Axial-Cone Projection Inequality.} Let $w:[0,1]\to[0,\infty)$ be measurable with
+  \begin{equation}
+  \label{eq:Aw_def}
+  A[w] := \int_{-\infty}^{+\infty} w\!\left(\frac{t^2}{1+t^2}\right)\frac{dt}{2\pi} < \infty.
+  \end{equation}
+  Then for \emph{every} $\psi \in H^1(\R^3)$ with $\rho = |\psi|^2$,
+  \begin{equation}
+  \label{eq:axial_cone}
+  \int_{\R^3} w(\hk_z^2)\,|\hrho(\bk)|^2\,\frac{d^3k}{(2\pi)^3} \le A[w]\,C_{2\mathrm{D}}\,\|\psi\|_{L^2(\R^3)}\,\|\nabla_\perp\psi\|_{L^2(\R^3)}^3,
+  \end{equation}
+  with right-hand side completely independent of $\partial_z\psi$. In particular:
+  \begin{itemize}
+    \item For $w(u) = 1 - u$: $A[1-u] = \frac{1}{2}$, yielding $\int_{\R^3}\hk_\perp^2|\hrho(\bk)|^2\frac{d^3k}{(2\pi)^3} \le \frac{1}{2}C_{2\mathrm{D}}\|\psi\|_{L^2}\|\nabla_\perp\psi\|_{L^2}^3$.
+    \item For $w(u) = (\eta_* - u)_+$ with $\eta_* \in (0, 1)$:
+    \begin{equation}
+    \label{eq:A_eta}
+    A(\eta_*) := A[(\eta_* - u)_+] = \frac{1}{\pi}\!\left[\arctan\!\sqrt{\frac{\eta_*}{1-\eta_*}} - \sqrt{\eta_*(1-\eta_*)}\right] = \frac{2}{3\pi}\eta_*^{3/2} + \frac{1}{5\pi}\eta_*^{5/2} + O(\eta_*^{7/2}),
+    \end{equation}
+    yielding $\mathcal{I}_{\eta_*}[\psi] \le A(\eta_*)\,C_{2\mathrm{D}}\,\|\psi\|_{L^2}\|\nabla_\perp\psi\|_{L^2}^3$.
+  \end{itemize}
+  \item[\textbf{(b)}] \textbf{Exact Volume-Preserving Shear Virial.} Building on the volume-preserving tensorial virial deformation principle (developed in Zwerger~\cite{Zwerger2024}, Eq.~(28)), for $\sigma > 0$ and $\psi \in \mathcal{S}_N \subset \Sigma_V(\R^3)$ ($V\equiv 0$ or positive harmonic $V$, $N>0$), define $\psi_\sigma(\br_\perp, z) := \psi(\sigma^{-1/2}\br_\perp, \sigma z) \in \mathcal{S}_N$. Then $\sigma\mapsto E[\psi_\sigma]$ is $C^2$ on $(0,\infty)$ with
+  \begin{equation}
+  \label{eq:shear_deriv}
+  \left.\frac{d}{d\sigma}E[\psi_\sigma]\right|_{\sigma=1} = -T_\perp[\psi] + 2T_z[\psi] + V_\perp[\psi] - 2V_z[\psi] + \mathcal{Q}_{\dd}[\rho],
+  \end{equation}
+  where
+  \begin{equation}
+  \label{eq:Qdd_def}
+  \mathcal{Q}_{\dd}[\rho] := \frac{3C_{\dd}}{2}\int_{\R^3} \hk_\perp^2 \hk_z^2\,|\hrho(\bk)|^2\,\frac{d^3k}{(2\pi)^3} \ge 0.
+  \end{equation}
+  Consequently, every local or global minimizer $\psi\in\mathcal{S}_N$ of $E$ (requiring \emph{no} regularity beyond $\Sigma_V(\R^3)$), and more generally every state that is critical along $\sigma\mapsto\psi_\sigma$ (we call it \emph{shear-stationary}), satisfies the exact identity
+  \begin{equation}
+  \label{eq:shear_virial}
+  T_\perp[\psi] - 2T_z[\psi] = V_\perp[\psi] - 2V_z[\psi] + \mathcal{Q}_{\dd}[\rho].
+  \end{equation}
+  Whenever $C_{\dd} > 0$ and $\psi \not\equiv 0$, the explicit Fourier remainder satisfies strictly $\mathcal{Q}_{\dd}[\rho] > 0$ (yielding the strict free-space kinetic inequality $T_z/T < 1/3$ in Theorem~\ref{thm:droplet}(a)).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\textbf{Part (a).} If $\psi\equiv 0$ or $A[w]=0$,~\eqref{eq:axial_cone} is trivial; assume $\psi\in H^1(\R^3)\setminus\{0\}$.
+\begin{enumerate}
+  \item By Fubini's theorem and density of $C_c^\infty(\R^3)$ in $H^1(\R^3)$, for a.e.~$z\in\R$ the slice $\phi_z(\br_\perp):=\psi(\br_\perp,z)$ lies in $H^1(\R^2)$ with $\int_{\R}(\|\phi_z\|_{L^2(\R^2)}^2 + \|\nabla_\perp\phi_z\|_{L^2(\R^2)}^2)\,dz = \|\psi\|_{L^2}^2 + \|\nabla_\perp\psi\|_{L^2}^2 < \infty$.
+  \item Let $\tilde{\rho}(\bk_\perp,z):=\int_{\R^2}e^{-i\bk_\perp\cdot\br_\perp}|\phi_z(\br_\perp)|^2\,d^2r_\perp$. Since $\int_{\R}|\tilde{\rho}(\bk_\perp,z)|\,dz \le \|\psi\|_{L^2}^2 < \infty$, Fubini gives $\hrho(\bk_\perp,k_z)=\int_{\R}e^{-ik_z z}\tilde{\rho}(\bk_\perp,z)\,dz$, hence $|\hrho(\bk_\perp,k_z)| \le \int_{\R}|\tilde{\rho}(\bk_\perp,z)|\,dz$.
+  \item Fixing $\bk_\perp\in\R^2\setminus\{\mathbf{0}\}$ (the axis $\{\bk_\perp=\mathbf{0}\}$ is Lebesgue-null in $\R^3$) and substituting $k_z = |\bk_\perp|t$ yields
+  \[
+    \int_{\R} w\!\left(\frac{k_z^2}{|\bk_\perp|^2+k_z^2}\right)|\hrho(\bk_\perp,k_z)|^2\,\frac{dk_z}{2\pi} \le A[w]\,|\bk_\perp|\!\left(\int_{\R}|\tilde{\rho}(\bk_\perp,z)|\,dz\right)^2.
+  \]
+  \item Integrating in $\bk_\perp$ via Tonelli and applying Minkowski's integral inequality in $L^2(\R^2,|\bk_\perp|\frac{d^2k_\perp}{(2\pi)^2})$ gives
+  \[
+    \left(\int_{\R^3} w(\hk_z^2)|\hrho(\bk)|^2\frac{d^3k}{(2\pi)^3}\right)^{1/2} \le A[w]^{1/2}\int_{\R}\!\left(\int_{\R^2}|\bk_\perp|\,|\tilde{\rho}(\bk_\perp,z)|^2\frac{d^2k_\perp}{(2\pi)^2}\right)^{1/2}dz.
+  \]
+  \item Fix a slice $\phi:=\phi_z\in H^1(\R^2)$. Since $\tilde{\rho}(\bk_\perp) = \int_{\R^2}\hat{\phi}(\bp_\perp)\overline{\hat{\phi}(\bp_\perp-\bk_\perp)}\frac{d^2p_\perp}{(2\pi)^2}$ and $|\bk_\perp|^{1/2} \le |\bp_\perp|^{1/2} + |\bp_\perp-\bk_\perp|^{1/2}$, define $f,g\in L^2(\R^2)$ via nonnegative Fourier profiles $\hat{f}(\bp_\perp):=|\bp_\perp|^{1/2}|\hat{\phi}(\bp_\perp)|$ and $\hat{g}(\bp_\perp):=|\hat{\phi}(\bp_\perp)|$. By Plancherel, $\|g\|_{L^2}=\|\phi\|_{L^2}$, $\|\nabla_\perp g\|_{L^2}=\|\nabla_\perp\phi\|_{L^2}$, and $\|f\|_{\dot{H}^{1/2}(\R^2)}=\|\nabla_\perp\phi\|_{L^2}$ (with $\|f\|_{L^2}^2\le\|\phi\|_{L^2}\|\nabla_\perp\phi\|_{L^2}<\infty$). Pointwise in $\bk_\perp$, $|\bk_\perp|^{1/2}|\tilde{\rho}(\bk_\perp)| \le \widehat{f\bar{g}}(\bk_\perp) + \widehat{g\bar{f}}(\bk_\perp)$.
+  \item By triangle inequality, Plancherel, and Cauchy--Schwarz in $\R^2$,
+  \[
+    \left(\int_{\R^2}|\bk_\perp|\,|\tilde{\rho}(\bk_\perp)|^2\frac{d^2k_\perp}{(2\pi)^2}\right)^{1/2} \le 2\|fg\|_{L^2(\R^2)} \le 2\|f\|_{L^4(\R^2)}\|g\|_{L^4(\R^2)}.
+  \]
+  \item Apply Lieb's sharp 2D Hardy--Littlewood--Sobolev / $\dot{H}^{1/2}(\R^2)\hookrightarrow L^4(\R^2)$ embedding~\cite{Lieb1983,LiebLoss2001} ($\|f\|_{L^4(\R^2)}\le \pi^{-1/4}\|f\|_{\dot{H}^{1/2}(\R^2)} = \pi^{-1/4}\|\nabla_\perp\phi\|_{L^2}$) and Weinstein's sharp 2D Gagliardo--Nirenberg inequality~\cite{Weinstein1983} ($\|g\|_{L^4(\R^2)} \le (2/\|Q_{2\mathrm{D}}\|_{L^2}^2)^{1/4}\|\phi\|_{L^2}^{1/2}\|\nabla_\perp\phi\|_{L^2}^{1/2}$):
+  \[
+    \left(\int_{\R^2}|\bk_\perp|\,|\tilde{\rho}(\bk_\perp)|^2\frac{d^2k_\perp}{(2\pi)^2}\right)^{1/2} \le C_{2\mathrm{D}}^{1/2}\,\|\phi_z\|_{L^2(\R^2)}^{1/2}\,\|\nabla_\perp\phi_z\|_{L^2(\R^2)}^{3/2}.
+  \]
+  \item Integrating in $z$ with H\"older's inequality $(4, 4/3)$ gives
+  \[
+    \int_{\R}\|\phi_z\|_{L^2}^{1/2}\|\nabla_\perp\phi_z\|_{L^2}^{3/2}\,dz \le \left(\int_{\R}\|\phi_z\|_{L^2}^2\,dz\right)^{1/4}\left(\int_{\R}\|\nabla_\perp\phi_z\|_{L^2}^2\,dz\right)^{3/4} = \|\psi\|_{L^2(\R^3)}^{1/2}\|\nabla_\perp\psi\|_{L^2(\R^3)}^{3/2}.
+  \]
+  Squaring both sides yields~\eqref{eq:axial_cone}. Direct integration evaluates $A[1-u] = \int_{\R}\frac{dt}{2\pi(1+t^2)} = \frac{1}{2}$ and~\eqref{eq:A_eta} with $\beta:=\sqrt{\eta_*/(1-\eta_*)}$: $A(\eta_*) = \pi^{-1}\int_0^\beta(\eta_* - \frac{t^2}{1+t^2})\,dt = \pi^{-1}[\arctan\beta - \sqrt{\eta_*(1-\eta_*)}]$.
+\end{enumerate}
+
+\textbf{Part (b).} The map $(\br_\perp,z)\mapsto(\sigma^{-1/2}\br_\perp,\sigma z)$ has unit Jacobian, leaving $\|\psi_\sigma\|_{L^p}$ ($2\le p\le 6$), $E_{\mathrm{c}}$, and $E_{\LHY}$ invariant, while $T[\psi_\sigma] = \sigma^{-1}T_\perp + \sigma^2 T_z$ and $E_{\ext}[\psi_\sigma] = \sigma V_\perp + \sigma^{-2} V_z$. In Fourier space, substituting $\bq_\perp = \sigma^{1/2}\bk_\perp$, $q_z = \sigma^{-1}k_z$ gives
+\[
+  E_{\dd}[\psi_\sigma] = \frac{C_{\dd}}{2}\int_{\R^3}\!\left(h(\sigma,\hat{q}_z^2) - \frac{1}{3}\right)|\hrho(\bq)|^2\frac{d^3q}{(2\pi)^3}, \qquad h(\sigma, u) := \frac{\sigma^3 u}{1 - u + \sigma^3 u}.
+\]
+On every compact interval $K\subset(0,\infty)$ and $u\in[0,1]$, $1-u+\sigma^3 u \ge \min(1, \inf_{\sigma\in K}\sigma^3) > 0$, so $\partial_\sigma h$ and $\partial_\sigma^2 h$ are uniformly bounded on $K\times[0,1]$; since $|\hrho|^2\in L^1(\R^3)$, dominated convergence yields $C^2$ differentiability on $(0,\infty)$ with $\partial_\sigma h(1,u) = 3u(1-u)$ and $\partial_\sigma^2 h(1,u) = 6u(1-u)(1-3u)$, giving~\eqref{eq:shear_deriv}. Because $\sigma\mapsto\psi_\sigma$ is strongly continuous in $\Sigma_V(\R^3)$, any local/global minimizer satisfies~\eqref{eq:shear_virial}. Finally, $\hk_\perp^2\hk_z^2 > 0$ a.e.~on $\R^3$, so $\mathcal{Q}_{\dd}[\rho]=0$ with $C_{\dd}>0$ forces $\hrho=0$ a.e., hence $\psi\equiv 0$.
+\end{proof}
+
+\section{Theorem~1: 3D Quantum Droplets --- Prolateness, Binding Floors, and Energy Bounds}
+\label{sec:droplet}
+
+\begin{theorem}[Law 1: Universal Droplet Prolateness, Ansatz-Independent Binding Floors, and Energy Bounds]
+\label{thm:droplet}
+Consider the untrapped ($V\equiv 0$) 3D eGPE functional $E[\psi]$ on $H^1(\R^3)$ with $C_{\dd}\ge 0$, $g\in\R$, and $\gamma_{\QF}>0$.
+\begin{enumerate}
+  \item[\textbf{(a)}] \textbf{Universal Strict Kinetic Prolateness.} If $C_{\dd}>0$, then every nonzero local/global minimizer (or shear-stationary state) $\psi\in H^1(\R^3)\setminus\{0\}$ satisfies
+  \begin{equation}
+  \label{eq:prolateness}
+  T_\perp[\psi] - 2T_z[\psi] = \mathcal{Q}_{\dd}[\rho] > 0, \qquad \frac{T_z[\psi]}{T[\psi]} < \frac{1}{3} < \frac{2}{3} < \frac{T_\perp[\psi]}{T[\psi]},
+  \end{equation}
+  together with the exact Bhatia--Davis variance cap (with $\mathcal{Q}_{\mathrm{BD}}[\rho]:=\frac{3C_{\dd}}{2}\|\rho\|_{L^2}^2\eta[\rho](1-\eta[\rho])$ and $\operatorname{Var}_{\mu_\rho}$ the variance under the probability measure $d\mu_\rho(\bk):=\|\rho\|_{L^2}^{-2}|\hrho(\bk)|^2\frac{d^3k}{(2\pi)^3}$)
+  \begin{align}
+  \label{eq:bhatia_davis}
+  0 < \mathcal{Q}_{\dd}[\rho] &= \frac{3C_{\dd}}{2}\|\rho\|_{L^2}^2\!\left(\eta[\rho](1-\eta[\rho]) - \operatorname{Var}_{\mu_\rho}(\hk_z^2)\right) \nonumber\\
+  &\le \mathcal{Q}_{\mathrm{BD}}[\rho] \le \frac{3C_{\dd}}{8}\|\rho\|_{L^2}^2.
+  \end{align}
+  \item[\textbf{(b)}] \textbf{Explicit Weinstein--H\"older Binding and Stationarity Floors.} If $\alpha_{\eff} = \frac{C_{\dd}}{3}-g \le 0$, then $E[\psi]>0$ for all $\psi\in H^1(\R^3)\setminus\{0\}$ (no self-bound state). If $\alpha_{\eff}>0$:
+  \begin{enumerate}
+    \item Every $\psi\in H^1(\R^3)\setminus\{0\}$ with $E[\psi]\le 0$ (thermodynamic self-binding) obeys
+    \begin{equation}
+    \label{eq:N_bind_iso}
+    N = \|\psi\|_{L^2}^2 > N_{\bind}^{\iso} := \sqrt{\frac{500}{27}}\,\frac{1}{C_{\mathrm{W3}}}\,\frac{\gamma_{\QF}(\hbar^2/m)^{3/2}}{\alpha_{\eff}^{5/2}} = \frac{5\sqrt{5}}{2}\|Q_{3\mathrm{D}}\|_{L^2}^2\,\frac{\gamma_{\QF}(\hbar^2/m)^{3/2}}{\alpha_{\eff}^{5/2}}.
+    \end{equation}
+    \item Every nonzero state stationary along isotropic scaling $\lambda\mapsto\lambda^{3/2}\psi(\lambda\br)$ (including any metastable droplet with $E[\psi]>0$) obeys
+    \begin{equation}
+    \label{eq:N_stat_iso}
+    N > N_{\stat}^{\iso} := \sqrt{\frac{2}{3}}\,N_{\bind}^{\iso}.
+    \end{equation}
+  \end{enumerate}
+  \item[\textbf{(c)}] \textbf{Anisotropic Dipolar Sharpening, $(\varepsilon_{\dd}-1)^{-3}$ Scaling, and Conditional Species-Independent Floor.} Let $C_{\dd}>0$, $g>0$, and $\varepsilon_{\dd}>1$ ($\eta_* = \frac{\varepsilon_{\dd}-1}{3\varepsilon_{\dd}}\in(0,\frac{1}{3})$). Define
+  \begin{align}
+  \label{eq:fmax_dip}
+  r(\eta_*) &:= \frac{A(\eta_*)C_{2\mathrm{D}}}{\frac{3\sqrt{3}}{2}\eta_* C_{\mathrm{W3}}}, \qquad s_*(\eta_*) := \min\!\left(\frac{r(\eta_*)^2}{1+r(\eta_*)^2},\,\frac{1}{3}\right), \nonumber\\
+  f_{\max}(\eta_*) &:= \min\!\left(\frac{3\sqrt{3}}{2}\eta_* C_{\mathrm{W3}}(1-s_*)s_*^{1/2},\; A(\eta_*)C_{2\mathrm{D}}(1-s_*)^{3/2}\right).
+  \end{align}
+  Then every $\psi\in H^1(\R^3)\setminus\{0\}$ with $E[\psi]\le 0$ satisfies (without assuming stationarity)
+  \begin{equation}
+  \label{eq:N_bind_dip}
+  N > N_{\bind}^{\dip}(\varepsilon_{\dd}) := \sqrt{\frac{500}{27}}\,\frac{\gamma_{\QF}(\hbar^2/m)^{3/2}}{C_{\dd}^{5/2}\eta_*^{3/2} f_{\max}(\eta_*)} \ge N_{\bind}^{\iso},
+  \end{equation}
+  with strict enhancement $N_{\bind}^{\dip} > N_{\bind}^{\iso}$ for all $1 < \varepsilon_{\dd} < \varepsilon_{\mathrm{cross}}$ ($\varepsilon_{\mathrm{cross}}\approx 1.651218$, $\eta_{\mathrm{cross}}\approx 0.131462$ being the unique root of $r(\eta_*)=1/\sqrt{2}$) and normalized asymptotic divergence as $\delta:=\varepsilon_{\dd}-1\to 0^+$:
+  \begin{equation}
+  \label{eq:N_div_cube}
+  \frac{g^{5/2}\,N_{\bind}^{\dip}(1+\delta)}{\gamma_{\QF}(\hbar^2/m)^{3/2}} = \frac{5\sqrt{5}\pi}{C_{2\mathrm{D}}\,\delta^3}\,(1 + O(\delta)).
+  \end{equation}
+  Likewise every scaling-stationary dipolar droplet obeys $N > \sqrt{2/3}\,N_{\bind}^{\dip}(\varepsilon_{\dd})$. Moreover, conditional on $a_s>0$ and the real-part Lima--Pelster local-density LHY prescription $\gamma_{\QF}=\frac{32}{3}g\sqrt{a_s^3/\pi}\,\mathcal{Q}_5(\varepsilon_{\dd})$~\cite{LimaPelster2011,LimaPelster2012}, where
+  \begin{equation}
+  \label{eq:Q5_def}
+  \mathcal{Q}_5(\varepsilon) := \int_0^1 \!\left[1 + \varepsilon(3u^2 - 1)\right]_+^{5/2}\,du,
+  \end{equation}
+  the parameters $\hbar$, $m$, $a_s$, and $a_{\dd}$ cancel identically, yielding a \textbf{species-independent binding floor} depending solely on $\varepsilon_{\dd}$:
+  \begin{equation}
+  \label{eq:N_phys_universal}
+  N_{\bind}^{\mathrm{phys}}(\varepsilon_{\dd}) = \frac{40\sqrt{5}}{243\pi^2}\,\frac{\mathcal{Q}_5(\varepsilon_{\dd})}{\varepsilon_{\dd}^{5/2}\eta_*^{3/2} f_{\max}(\eta_*)}.
+  \end{equation}
+  \item[\textbf{(d)}] \textbf{Bulk-to-Finite-$N$ Energy Bound and Large-$N$ Ellipsoidal Rate.} For $\alpha_{\eff}>0$, define the bulk equilibrium density and energy per particle $\rho_{\eq} := (\frac{5\alpha_{\eff}}{6\gamma_{\QF}})^2$, $e_{\eq} := -\frac{25}{216}\frac{\alpha_{\eff}^3}{\gamma_{\QF}^2} < 0$, $C_{\eff}:= f_{\max}(\eta_*)/\eta_* \le C_{\mathrm{W3}}$ when $C_{\dd}>0$ and $g>0$ ($C_{\eff}:=C_{\mathrm{W3}}$ if $C_{\dd}=0$ or $g\le 0$), and the unified binding floor $N_{\mathrm{floor}} := \sqrt{\frac{500}{27}}\frac{\gamma_{\QF}(\hbar^2/m)^{3/2}}{\alpha_{\eff}^{5/2}C_{\eff}}$. Then for every $N>0$, $E_0(N) := \inf_{\|\psi\|_2^2=N} E[\psi]$ obeys
+  \begin{equation}
+  \label{eq:E0_bracket}
+  -N|e_{\eq}| < N\min_{x\ge 0}\!\left(\frac{\hbar^2}{2m}C_{\eff}^{-2/3}N^{-2/3}x^{2/3} - \frac{\alpha_{\eff}}{2}x + \frac{2}{5}\gamma_{\QF} x^{3/2}\right) \le E_0(N) \le 0,
+  \end{equation}
+  where the lower envelope equals $0$ identically for all $0<N\le N_{\mathrm{floor}}$, becomes strictly negative for all $N>N_{\mathrm{floor}}$, and expands as $-N|e_{\eq}| + \frac{\hbar^2}{2m}C_{\eff}^{-2/3}\rho_{\eq}^{2/3}N^{1/3} + O(N^{-1/3})$ as $N\to\infty$. Conversely, smoothed flat-top trial droplets yield $\lim_{N\to\infty} E_0(N)/N = e_{\eq}$ with $E_0(N) \le -N|e_{\eq}| + O(N^{2/3})$ ($C_{\dd}=0$) and, via a smooth prolate ellipsoidal flat-top profile, $E_0(N) \le -N|e_{\eq}| + O(N^{5/7}(\ln N)^{1/7})$ ($C_{\dd}>0$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} Lemma~\ref{lem:master}(b) with $V\equiv 0$ yields $T_\perp - 2T_z = \mathcal{Q}_{\dd}[\rho] > 0$. Since $\psi\in H^1(\R^3)\setminus\{0\}$ has $T=T_\perp+T_z>0$, adding $3T_z$ gives $T>3T_z$, i.e.~\eqref{eq:prolateness}. Introducing the probability measure $d\mu_\rho(\bk):=\|\rho\|_{L^2}^{-2}|\hrho(\bk)|^2\frac{d^3k}{(2\pi)^3}$ and $U(\bk):=\hk_z^2\in[0,1]$ gives $\mathbb{E}_{\mu_\rho}[U(1-U)] = \eta(1-\eta) - \operatorname{Var}_{\mu_\rho}(U) \le \eta(1-\eta) \le \frac{1}{4}$, proving~\eqref{eq:bhatia_davis}.
+
+\textbf{Part (b).} If $\alpha_{\eff}\le 0$, then $g+C_{\dd}(\hk_z^2-\frac{1}{3})\ge -\alpha_{\eff}\ge 0$, so $E[\psi]\ge T[\psi]>0$. Assume $\alpha_{\eff}>0$ and set $\psi_\lambda(\br):=\lambda^{3/2}\psi(\lambda\br)\in\mathcal{S}_N$; then $E[\psi_\lambda] = \lambda^2 T + \lambda^3 E_{\intt} + \lambda^{9/2} E_{\LHY}$ with $T, E_{\LHY}>0$. If $E[\psi]\le 0$, then $E_{\intt}<0$ and $\min_{\lambda>0}(\lambda^{-2}E[\psi_\lambda])\le 0$, attained at $\lambda_* = (2|E_{\intt}|/(5E_{\LHY}))^{2/3}$, giving $|E_{\intt}|^5 \ge \frac{3125}{108}T^3 E_{\LHY}^2$. If instead $\left.\frac{d}{d\lambda}E[\psi_\lambda]\right|_1 = 2T + 3E_{\intt} + \frac{9}{2}E_{\LHY}=0$, weighted AM--GM yields $3|E_{\intt}| = 3(\frac{2}{3}T) + 2(\frac{9}{4}E_{\LHY}) \ge 5(\frac{2}{3}T)^{3/5}(\frac{9}{4}E_{\LHY})^{2/5}$, hence $|E_{\intt}|^5 \ge \frac{3125}{162}T^3 E_{\LHY}^2 = \frac{2}{3}\cdot\frac{3125}{108}T^3 E_{\LHY}^2$. Combining the sharp 3D Weinstein inequality~\cite{Weinstein1983} ($\|\psi\|_{L^4}^4 \le C_{\mathrm{W3}}N^{1/2}\|\nabla\psi\|_{L^2}^3$) with H\"older's inequality ($\|\psi\|_{L^4}^4 \le N^{1/3}\|\psi\|_{L^5}^{10/3}$) at exponent $\theta=2/5$ gives
+\[
+  \|\psi\|_{L^4}^{20} = (\|\psi\|_{L^4}^4)^2(\|\psi\|_{L^4}^4)^3 < C_{\mathrm{W3}}^2 N^2 \|\nabla\psi\|_{L^2}^6 \|\psi\|_{L^5}^{10},
+\]
+where the inequality is \emph{strict} because Weinstein equality requires $|\psi|$ to be a radially decreasing rescaled $Q_{3\mathrm{D}}$ whereas H\"older equality requires $|\psi|$ to be constant on its support. Substituting $|E_{\intt}| \le \frac{\alpha_{\eff}}{2}\|\psi\|_{L^4}^4$, $T=\frac{\hbar^2}{2m}\|\nabla\psi\|_{L^2}^2$, and $E_{\LHY}=\frac{2}{5}\gamma_{\QF}\|\psi\|_{L^5}^5$ cancels $\|\nabla\psi\|_{L^2}^6\|\psi\|_{L^5}^{10}>0$ and proves~\eqref{eq:N_bind_iso}--\eqref{eq:N_stat_iso}.
+
+\textbf{Part (c).} Let $s:=T_z[\psi]/T[\psi]\in(0,1)$. Optimizing 3D Weinstein over rescalings $\psi(\alpha\br_\perp,\beta z)$ yields the anisotropic bound $\|\psi\|_{L^4}^4 \le \frac{3\sqrt{3}}{2}C_{\mathrm{W3}}(1-s)s^{1/2}N^{1/2}\|\nabla\psi\|_{L^2}^3$, so $\mathcal{I}_{\eta_*}[\psi] < \eta_*\|\rho\|_{L^2}^2 \le f_1(s)N^{1/2}\|\nabla\psi\|_{L^2}^3$ with $f_1(s):=\frac{3\sqrt{3}}{2}\eta_* C_{\mathrm{W3}}(1-s)s^{1/2}$, where the inequality is strict because $\int_{\R^3}\hk_z^2|\hrho(\bk)|^2\frac{d^3k}{(2\pi)^3}>0$ for every $\psi\not\equiv 0$. Simultaneously, Lemma~\ref{lem:master}(a) with $w(u)=(\eta_*-u)_+$ gives $\mathcal{I}_{\eta_*}[\psi]\le f_2(s)N^{1/2}\|\nabla\psi\|_{L^2}^3$ with $f_2(s):=A(\eta_*)C_{2\mathrm{D}}(1-s)^{3/2}$. Since $f_2$ decreases strictly on $[0,1]$ while $f_1$ increases strictly on $[0,\frac{1}{3}]$ and decreases on $[\frac{1}{3},1]$, $\max_{s\in[0,1]}\min(f_1(s),f_2(s))$ is attained at $s_* = \min(r(\eta_*)^2/(1+r(\eta_*)^2), \frac{1}{3})$, giving $\mathcal{I}_{\eta_*}[\psi]\le f_{\max}(\eta_*)N^{1/2}\|\nabla\psi\|_{L^2}^3$ for every $\psi\in H^1(\R^3)$. Combining its square with the strict inequality $(\mathcal{I}_{\eta_*})^3 < \eta_*^3 \|\rho\|_{L^2}^6 \le \eta_*^3 N\|\psi\|_{L^5}^{10}$ in $|E_{\intt}|^5 = (C_{\dd}/2)^5\mathcal{I}_{\eta_*}^5$ yields~\eqref{eq:N_bind_dip}. Strict enhancement over $N_{\bind}^{\iso}$ occurs iff $r(\eta_*) < 1/\sqrt{2}$. Because $A'(\eta) = \frac{1}{\pi}\sqrt{\eta/(1-\eta)}$ is strictly increasing on $(0,1)$ with $A(0)=0$, convexity gives $\eta A'(\eta) - A(\eta) > 0$, so $\eta\mapsto A(\eta)/\eta$ (and hence $r(\eta)$) is strictly increasing on $(0,\frac{1}{3}]$ from $0$ to $r(\frac{1}{3}) > 1/\sqrt{2}$, establishing a unique root $\eta_{\mathrm{cross}}\approx 0.131462$ ($\varepsilon_{\mathrm{cross}}\approx 1.651218$). As $\delta=\varepsilon_{\dd}-1\to 0^+$, $\eta_*=\frac{\delta}{3}(1+O(\delta))$ and $A(\eta_*)=\frac{2}{3\pi}\eta_*^{3/2}(1+O(\eta_*))$, yielding $C_{\dd}^{5/2}\eta_*^{3/2}f_{\max}(\eta_*) = (3g)^{5/2} \frac{2}{3\pi}C_{2\mathrm{D}}\eta_*^3(1+O(\delta)) = g^{5/2}\frac{2}{3\sqrt{3}\pi}C_{2\mathrm{D}}\delta^3(1+O(\delta))$ and hence~\eqref{eq:N_div_cube}. Substituting $\gamma_{\QF}=\frac{128\sqrt{\pi}}{3}\frac{\hbar^2}{m}a_s^{5/2}\mathcal{Q}_5(\varepsilon_{\dd})$ and $C_{\dd}=12\pi\frac{\hbar^2}{m}a_s\varepsilon_{\dd}$ cancels $\hbar^2/m$ and $a_s^{5/2}$ identically, leaving~\eqref{eq:N_phys_universal}.
+
+\textbf{Part (d).} Let $\Phi_N(x) := \frac{\hbar^2}{2m}C_{\eff}^{-2/3}N^{-2/3}x^{2/3} - \frac{\alpha_{\eff}}{2}x + \frac{2}{5}\gamma_{\QF}x^{3/2}$ on $x\ge 0$. Since $\Phi_N(0)=0$ and $\Phi_N(x)\to +\infty$ as $x\to\infty$, $\min_{x\ge 0}\Phi_N(x) \le 0$ is always attained. For any $\psi\in\mathcal{S}_N$: if $E_{\intt}[\psi]\ge 0$, then $E[\psi]>0\ge N\min_{x\ge 0}\Phi_N(x)$ trivially. If $E_{\intt}[\psi]<0$, set $x:=\|\rho\|_{L^2}^2/N$ and $\tilde{x}:=2|E_{\intt}[\psi]|/(\alpha_{\eff}N)\in(0,x]$. By Part~(c) (for $C_{\dd}>0, g>0$) or 3D Weinstein (for $C_{\dd}=0$ or $g\le 0$), $|E_{\intt}[\psi]| \le \frac{\alpha_{\eff}}{2}C_{\eff}N^{1/2}\|\nabla\psi\|_{L^2}^3$, so $T[\psi]/N \ge \frac{\hbar^2}{2m}C_{\eff}^{-2/3}N^{-2/3}\tilde{x}^{2/3}$, while H\"older gives $\|\psi\|_{L^5}^5/N \ge x^{3/2}\ge \tilde{x}^{3/2}$, yielding $E[\psi]/N \ge \Phi_N(\tilde{x}) \ge \min_{x\ge 0}\Phi_N(x) > e_{\eq}$ and proving~\eqref{eq:E0_bracket}. Minimizing $\Phi_N(x)$ via $y=x^{1/6}\ge 0$ shows $\min_{x\ge 0}\Phi_N(x)=0$ for $0<N\le N_{\mathrm{floor}}$, strictly negative for $N>N_{\mathrm{floor}}$, and gives the $O(N^{1/3})$ large-$N$ expansion. Diffuse Gaussians give $E_0(N)\le 0$. For the large-$N$ upper bound: when $C_{\dd}=0$, a smooth spherical flat-top of density $\rho_{\eq}$, radius $R\sim N^{1/3}$, and $O(1)$ skin width gives $N e_{\eq}+O(N^{2/3})$. When $C_{\dd}>0$, fix a smooth ramp $\chi\in C^\infty(\R;[0,1])$ with $\chi(s)=1$ for $s\le 0$ and $\chi(s)=0$ for $s\ge 1$, set $\delta_R := R_\perp^{-1} \ll 1$ and $F_{\delta_R}(u):=\chi((u-(1-\delta_R))/\delta_R)\in C_c^\infty([0,\infty);[0,1])$ (so $|F'_{\delta_R}|\le c/\delta_R$), and define the prolate ellipsoidal flat-top trial
+\[
+  \psi(\br) := \sqrt{\rho_{\eq}}\,F_{\delta_R}\!\left(\sqrt{\frac{r_\perp^2}{R_\perp^2} + \frac{z^2}{R_z^2}}\right), \qquad \frac{4\pi}{3}R_\perp^2 R_z\rho_{\eq}(1 - O(R_\perp^{-1})) = N,
+\]
+with $1\ll R_\perp \ll R_z$. In the boundary shell of dimensionless thickness $O(R_\perp^{-1})$ (physical transverse width $O(1)$ and axial width $O(R_z/R_\perp)\gg 1$), the volume is $O(R_\perp R_z)=O(N/R_\perp)$, the transverse gradient satisfies $|\nabla_\perp\psi|=O(1)$ while $|\partial_z\psi|=O(R_\perp/R_z)\ll 1$, and the local bulk excess $(e_{\mathrm{bulk}}(\rho)-e_{\eq})\rho$ is $O(1)$, so kinetic plus surface-excess energy is $O(N/R_\perp)$. Meanwhile, because $\rho(\br)=\rho_{\eq}F_{\delta_R}^2(|\Lambda^{-1}\br|)$ with $\Lambda=\operatorname{diag}(R_\perp,R_\perp,R_z)$ is an anisotropic rescaling of a radial function, its Fourier transform is $\hrho(\bk)=R_\perp^2 R_z\rho_{\eq}\widehat{F_{\delta_R}^2}(\sqrt{R_\perp^2 k_\perp^2 + R_z^2 k_z^2})$; changing to ellipsoidal Fourier coordinates $\bq=\Lambda\bk$ separates the radial and angular integrals identically, yielding
+\[
+  \frac{C_{\dd}}{2}\int_{\R^3}\hk_z^2|\hrho(\bk)|^2\frac{d^3k}{(2\pi)^3} = \frac{C_{\dd}}{2}\|\rho\|_{L^2}^2\cdot\frac{1 - f_{\dip}(R_\perp/R_z)}{3} = O\!\left(N\left(\frac{R_\perp}{R_z}\right)^2\ln\frac{R_z}{R_\perp}\right),
+\]
+using $1-f_{\dip}(\alpha) = 3\alpha^2(\ln(2/\alpha)-1+O(\alpha^2\ln(1/\alpha)))$ as $\alpha=R_\perp/R_z\to 0^+$. Since $R_z\asymp N/R_\perp^2$, the total excess above $N e_{\eq}$ is $O(N/R_\perp + N^{-1}R_\perp^6\ln N)$; balancing at $R_\perp\asymp N^{2/7}(\ln N)^{-1/7}$, $R_z\asymp N^{3/7}(\ln N)^{2/7}$ gives $E_0(N)\le N e_{\eq} + O(N^{5/7}(\ln N)^{1/7})$ (this explicit trial scaling $R_\perp/R_z\asymp N^{-1/7}(\ln N)^{-3/7}$ supplies a rigorous upper rate and is not claimed to be optimal; cf.\ Zwerger~\cite{Zwerger2024}, Eq.~(36), predicting $R_\perp/R_z\sim N^{-1/4}$ up to logarithms).
+\end{proof}
+
+\begin{corollary}[Two-Sided Critical-Mass Corridors as $\varepsilon_{\dd}\to 1^+$ and $\varepsilon_{\dd}\to\infty$, and Calibration Against Triay~(2019)]
+\label{cor:triay}
+Let $g>0$, $C_{\dd}=3g\varepsilon_{\dd}$ ($\varepsilon_{\dd}>1$), and $\gamma_{\QF}>0$, and let $N_c(\varepsilon_{\dd}):=\inf\{N>0: E_0(N)<0\}$ be the exact 3D dipolar binding threshold. Optimizing the prolate dipolar Gaussian trial family $\psi_{\sigma_\perp,\sigma_z}(\br)=\sqrt{N}\pi^{-3/4}\sigma_\perp^{-1}\sigma_z^{-1/2}e^{-r_\perp^2/(2\sigma_\perp^2)-z^2/(2\sigma_z^2)}$ ($\alpha:=\sigma_\perp/\sigma_z\in(0,1)$) with dipolar shape factor $f_{\dip}(\alpha):=1-3\int_0^1\frac{\alpha^2 u^2}{1+(\alpha^2-1)u^2}\,du$ ($\alpha>0$; explicitly $\frac{1+2\alpha^2}{1-\alpha^2}-\frac{3\alpha^2\operatorname{arctanh}\sqrt{1-\alpha^2}}{(1-\alpha^2)^{3/2}}$ for $\alpha\in(0,1)$) yields the explicit variational upper bound
+\begin{equation}
+\label{eq:N_gauss_UB}
+N_c(\varepsilon_{\dd}) \le N_{\mathrm{G}}(\varepsilon_{\dd}) := \inf_{\alpha\in(0,1):\,\varepsilon_{\dd} f_{\dip}(\alpha)>1} \frac{2^{25/4}\pi^{3/2}}{3^{3/2}}\,\frac{\gamma_{\QF}(\hbar^2/m)^{3/2}}{g^{5/2}}\,\frac{(1+\alpha^2/2)^{3/2}}{\alpha(\varepsilon_{\dd} f_{\dip}(\alpha)-1)^{5/2}}.
+\end{equation}
+Combining~\eqref{eq:N_gauss_UB} with Theorem~\ref{thm:droplet}(b)--(c) tightens both asymptotic corridors (pinning the near-threshold divergence posed in~\cite{Triay2019} up to a single $\sqrt{\ln(1/\delta)}$ factor and bracketing the purely dipolar prefactor within $\approx 6.14\times$):
+\begin{enumerate}
+  \item[\textbf{(a)}] \emph{Near-threshold regime ($\delta := \varepsilon_{\dd}-1 \to 0^+$):} Taking $\alpha_* = \sqrt{\delta/(9\ln(1/\delta))}$ in~\eqref{eq:N_gauss_UB} traps $N_c(\varepsilon_{\dd})$ inside the asymptotic logarithmic corridor
+  \begin{equation}
+  \label{eq:corridor_1}
+  \frac{5\sqrt{5}\pi}{C_{2\mathrm{D}}}\,\frac{1+O(\delta)}{\delta^3} \;\le\; \frac{g^{5/2}\,N_c(1+\delta)}{\gamma_{\QF}(\hbar^2/m)^{3/2}} \;\le\; \frac{2^{25/4}\pi^{3/2}}{\sqrt{3}}\!\left(\frac{6}{5}\right)^{5/2}\frac{\sqrt{\ln(1/\delta)}}{\delta^3}\!\left(1+O\!\left(\frac{\ln\ln(1/\delta)}{\ln(1/\delta)}\right)\right),
+  \end{equation}
+  with leading normalized prefactors $\approx 37.6456$ below and $\approx 385.9711$ above (in Triay's units $\frac{\hbar^2}{2m}=1$, $g=1$, $C_{\dd}=3b$, $\gamma_{\QF}=1$, where $\lambda_c(b)$ denotes $N_c(\varepsilon_{\dd})$ with $\varepsilon_{\dd}=b$: $106.4778\,(b-1)^{-3}(1+O(b-1)) \le \lambda_c(b) \le 1091.6911\,(b-1)^{-3}\sqrt{\ln(1/(b-1))}(1+O(\frac{\ln\ln(1/(b-1))}{\ln(1/(b-1))}))$).
+  \item[\textbf{(b)}] \emph{Purely dipolar regime ($\varepsilon_{\dd}\to\infty$):} Fixing $\alpha = \alpha_\infty \approx 0.2417$ (minimizing $(1+\alpha^2/2)^{3/2}/(\alpha f_{\dip}(\alpha)^{5/2})$) yields the $\approx 6.14\times$ asymptotic prefactor bracket
+  \begin{equation}
+  \label{eq:corridor_inf}
+  \frac{5\sqrt{5}}{2}\|Q_{3\mathrm{D}}\|_{L^2}^2\,\varepsilon_{\dd}^{-5/2}(1+O(\varepsilon_{\dd}^{-1})) \;\le\; \frac{g^{5/2}\,N_c(\varepsilon_{\dd})}{\gamma_{\QF}(\hbar^2/m)^{3/2}} \;\le\; C_{\mathrm{G},\infty}\,\varepsilon_{\dd}^{-5/2}(1+O(\varepsilon_{\dd}^{-1})),
+  \end{equation}
+  with leading prefactors $\approx 105.6388$ below and $C_{\mathrm{G},\infty}:=2^{25/4}\pi^{3/2}3^{-3/2}\min_{0<\alpha<1}(1+\alpha^2/2)^{3/2}/(\alpha f_{\dip}(\alpha)^{5/2})\approx 648.1270$ above (in Triay's units: $298.7917\,b^{-5/2}(1+O(b^{-1})) \le \lambda_c(b) \le 1833.1802\,b^{-5/2}(1+O(b^{-1}))$).
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Direct Gaussian integration for $\psi_{\sigma_\perp,\sigma_z}$ ($\alpha=\sigma_\perp/\sigma_z\in(0,1)$) gives $T[\psi] = \frac{\hbar^2 N}{2m\sigma_\perp^2}(1+\frac{\alpha^2}{2})$, $E_{\intt}[\psi] = -\frac{g N^2\alpha}{2(2\pi)^{3/2}\sigma_\perp^3}(\varepsilon_{\dd}f_{\dip}(\alpha)-1)$, and $E_{\LHY}[\psi] = \gamma_{\QF}(2/5)^{5/2}\pi^{-9/4}N^{5/2}\alpha^{3/2}\sigma_\perp^{-9/2}$. For any $\alpha\in(0,1)$ with $\varepsilon_{\dd}f_{\dip}(\alpha)>1$ (so $E_{\intt}[\psi]<0$; otherwise $E[\psi]>0$ for all $\sigma_\perp>0$), minimizing $\sigma_\perp\mapsto E[\psi_{\sigma_\perp,\sigma_\perp/\alpha}]$ shows $\inf_{\sigma_\perp>0}E[\psi]<0$ iff $|E_{\intt}|^5 > \frac{3125}{108}T^3 E_{\LHY}^2$ (equivalently $N$ exceeds the bracketed expression in~\eqref{eq:N_gauss_UB} for that $\alpha$); taking the infimum over admissible $\alpha$ proves~\eqref{eq:N_gauss_UB}. For Part~(a), as $\alpha\to 0^+$, $f_{\dip}(\alpha) = 1 - 3\alpha^2(\ln(2/\alpha)-1) + O(\alpha^4\ln(1/\alpha))$; setting $\alpha_* = \sqrt{\delta/(9\ln(1/\delta))}$ gives $(1+\delta)f_{\dip}(\alpha_*)-1 = \delta - \frac{\delta}{6}(1+O(\frac{\ln\ln(1/\delta)}{\ln(1/\delta)})) = \frac{5}{6}\delta(1+O(\frac{\ln\ln(1/\delta)}{\ln(1/\delta)}))$, which substituted into~\eqref{eq:N_gauss_UB} yields the upper side of~\eqref{eq:corridor_1}, while Theorem~\ref{thm:droplet}(c) (\eqref{eq:N_div_cube}) supplies the lower side. For Part~(b), for any fixed $\alpha\in(0,1)$ and $\varepsilon_{\dd}>1/f_{\dip}(\alpha)$, $(\varepsilon_{\dd}f_{\dip}(\alpha)-1)^{-5/2} = \varepsilon_{\dd}^{-5/2}f_{\dip}(\alpha)^{-5/2}(1+O(\varepsilon_{\dd}^{-1}))$; evaluating at the numerical minimizer $\alpha_\infty\approx 0.2417$ yields the upper side of~\eqref{eq:corridor_inf}, while Theorem~\ref{thm:droplet}(b) gives the lower side since $\alpha_{\eff} = g(\varepsilon_{\dd}-1) = g\varepsilon_{\dd}(1+O(\varepsilon_{\dd}^{-1}))$.
+\end{proof}
+
+\begin{remark}[Calibration against Luo--Stylianou~(2021), Triay~(2019), Huang--Liu--Ruan~(2026), Petrov~(2015), and $^{164}\mathrm{Dy}$ experiments]\label{rem:calibration}
+For the critical-mass lower-bound mechanism itself, Huang, Liu, and Ruan~\cite{HuangLiuRuan2026} (Lemma~3.3, Eqs.~(3.18)--(3.20)) used $(2/5,3/5)$ interpolation between $L^6$-Sobolev and $L^2/L^5$ H\"older to obtain qualitative nonexistence for the contact LHY functional, while Luo and Stylianou~\cite{LuoStylianou2019} (\S7, Lemma~7.1, $p=5$; in $\hbar=m=1$ units with $\lambda_3=\gamma_{\QF}$, $C_1^4=C_{\mathrm{W3}}$, and $\Xi:=\max(|g-\frac{1}{3}C_{\dd}|,|g+\frac{2}{3}C_{\dd}|)\ge\alpha_{\eff}$) derived the explicit lower bound $c_a = \min\{16\gamma_{\QF}^2/(25\Xi^2),\,\Xi^{-3}C_{\mathrm{W3}}^{-2}\} \le \frac{4}{5}\gamma_{\QF}\Xi^{-5/2}C_{\mathrm{W3}}^{-1}$ by splitting at $\|u\|_{L^4}=1$. Because $c_a$ breaks $L^2$-scaling and replaces $\alpha_{\eff}$ by $\Xi$, it stays finite as $\varepsilon_{\dd}\to 1^+$ and lies below $N_{\bind}^{\iso}$ by at least $\frac{25\sqrt{15}}{18}(\Xi/\alpha_{\eff})^{5/2} > 5.379\,(\Xi/\alpha_{\eff})^{5/2}$ ($\approx 5.3791\,(\Xi/\alpha_{\eff})^{5/2}$) for every parameter choice.
+In Triay's normalization~\cite{Triay2019} (\texttt{arXiv:1904.10672v1}, $\hbar^2/(2m)=1$, $g=1$, $b=\varepsilon_{\dd}$, $\gamma_{\QF}=1$), Theorem~\ref{thm:droplet}(b) gives $\lambda_c(b) \ge 5\sqrt{10}\|Q_{3\mathrm{D}}\|_{L^2}^2(b-1)^{-5/2} \approx 298.7918\,(b-1)^{-5/2}$ (conservative four-decimal floor $298.7917\,(b-1)^{-5/2}$ given our shooting precision). Triay's Eq.~(10) prints the $L^6$-Sobolev lower bound $3\sqrt{10}\pi(b-1)^{-5/2} \approx 29.8038\,(b-1)^{-5/2}$ (floor $29.8037\,(b-1)^{-5/2}$), using $C_{\mathrm{Sob}}=3(2\pi)^{2/3}/4$ instead of the sharp 3D Aubin--Talenti constant $3(2\pi^2)^{2/3}/4$ and $(5/3)^{1/2}$ instead of $(5/3)^{3/2}$ in the minimization step; correcting both slips in the $L^6$-Sobolev argument yields $5\sqrt{10}\pi^2(b-1)^{-5/2}\approx 156.0521\,(b-1)^{-5/2}$. Our Weinstein--H\"older bound thus provides an $\approx 1.91\times$ methodological improvement over the corrected sharp $L^6$-Sobolev bound (and $\approx 10.03\times$ over the constant printed in Triay's Eq.~(10)), capturing $\approx 75.11\%$ versus $\approx 39.23\%$ (printed $\approx 7.49\%$) of the numerical isotropic threshold $\approx 397.81\,(b-1)^{-5/2}$ (radial BVP estimate, corresponding to Petrov's $\approx 22.556$~\cite{Petrov2015}). Moreover, our proved lower bounds directly conflict with Triay's printed Gaussian upper bound Eq.~(11), $\lambda_c(b)\le 84.437\,(b-1)^{-5/2}$: the two are incompatible for every $b>1$ (at $b=4$, Eq.~(11) gives $5.42$ vs.\ our proved floor $19.16$ and 3D eGPE value $123.00$), and Theorem~\ref{thm:droplet}(c)'s $(b-1)^{-3}$ lower bound rules out $(b-1)^{-5/2}$ upper scaling as $b\to 1^+$. Re-solving Triay's Gaussian energy (\S3.7 of~\cite{Triay2019}, whose formula for $\lambda_1(\alpha)$ already contains the aspect-ratio factor $\alpha^{-1}$) identifies both causes: the exact exponent in $\lambda_1(\alpha)$ is $2^{25/4}$ rather than the printed $2^{19/12}$ (a factor $2^{14/3}\approx 25.40$), and enforcing $b f_{\dip}(\alpha)>1$ as $b\to 1^+$ forces $\alpha\to 0^+$, raising the Gaussian upper scaling via $\alpha^{-1}$ from $(b-1)^{-5/2}$ to $(b-1)^{-3}\sqrt{\ln(1/(b-1))}$. Corollary~\ref{cor:triay} thus corrects Eq.~(11) and traps $\lambda_c(b)$ in two-sided corridors in both asymptotic regimes ($b\to 1^+$ and $b\to\infty$) posed in~\cite{Triay2019}.
+In Petrov's dimensionless units ($\hbar=m=1$, $\alpha_{\eff}=3$, $\gamma_{\QF}=5/2$)~\cite{Petrov2015}, Theorem~\ref{thm:droplet}(b) evaluates to $N_{\bind}^{\iso}\approx 16.9418$ ($\approx 75.11\%$ of the radial-BVP isotropic threshold $\approx 22.556$) and $N_{\stat}^{\iso}\approx 13.8330$ (conservative floor $13.8329$, $\approx 74.17\%$ of the radial-BVP spinodal $\approx 18.650$). For physical dipolar atoms under~\eqref{eq:Q5_def}--\eqref{eq:N_phys_universal}, representative values of $N_{\bind}^{\mathrm{phys}}(\varepsilon_{\dd})$ are $\approx 124{,}486$ at $\varepsilon_{\dd}=1.05$ ($\approx 1.7639\times$ anisotropic gain over the isotropic floor $\approx 70{,}575$), $\approx 799.1$ (floor $799.0$) at $\varepsilon_{\dd}=1.35$, and $\approx 465.6$ at $\varepsilon_{\dd}=1.45$. Across the overlapping $^{164}\mathrm{Dy}$ experimental interval of Schmitt \emph{et al.}~\cite{Schmitt2016} (Fig.~4: $\varepsilon_{\dd}\in[1.91, 2.10]$, measured critical-number band $N_c\approx 505\text{--}985$ read visually), $N_{\bind}^{\mathrm{phys}}(\varepsilon_{\dd})$ evaluates to $\approx 124.8$ at $\varepsilon_{\dd}=1.91$, $\approx 106.9$ (floor $106.8$) at $\varepsilon_{\dd}=2.00$, and $\approx 91.9$ (floor $91.8$) at $\varepsilon_{\dd}=2.10$, lying consistently below the experimental band across that overlapping interval (detailed in Section~\ref{sec:numerics}).
+\end{remark}
+
+\section{Theorem~2: Pure Mean-Field Pancake-Trap Metastability vs.\ Contact Blowup}
+\label{sec:pancake}
+
+\begin{theorem}[Law 2: Explicit Pancake-Trap Metastability Barrier \& Contrasting Contact Gaussian Collapse]
+\label{thm:pancake}
+Consider the pure mean-field ($\gamma_{\QF}=0$) harmonically trapped 3D dipolar GPE functional $E_{\MF}[\psi]$ on $\Sigma(\R^3)$ with axisymmetric trap $V(\br)=\frac{m}{2}(\omega_\perp^2 r_\perp^2+\omega_z^2 z^2)$ ($\omega_\perp,\omega_z>0$, $\kappa=\omega_z/\omega_\perp$, $\bar{\omega}=(\omega_\perp^2\omega_z)^{1/3}$), $g\ge 0$, and supercritical dipole strength $C_{\dd}>3g$ ($\eta_*=\frac{1}{3}-\frac{g}{C_{\dd}}\in(0,\frac{1}{3}]$, $g_{\pan}=g+\frac{2}{3}C_{\dd}>0$). Define $D:=N a_{\dd}/a_\perp$, $B_0(\eta_*):=12\sqrt{2}\pi A(\eta_*)C_{2\mathrm{D}}$,
+\begin{align}
+\label{eq:thm2_defs}
+f_c(t) &:= t + \frac{1}{4t} - c\,t^{3/2} \quad (t>0), \qquad c_{\mathrm{bar}} := \frac{16\sqrt{10}}{125} \approx 0.4047715 \;\; (> 0.404771), \nonumber\\
+\beta(D,\kappa) &:= \frac{g_{\pan}N\sqrt{\kappa}}{2(2\pi)^{3/2}a_\perp^3\hbar\omega_\perp} = \frac{1}{\sqrt{2\pi}}\!\left(2+\frac{3g}{C_{\dd}}\right)D\sqrt{\kappa},
+\end{align}
+and (holding the dimensional scale $\bar{a}/a_{\dd}$ fixed) define the interior-minimizer stability threshold
+\begin{align*}
+  N_{\stab}(\eta_*,\kappa) := \sup\bigl\{N_0>0 :\;& \text{for every } N\in(0,N_0),\; E_{\MF}\text{ admits an interior}\\
+  & T_\perp\text{-constrained local minimizer on }\mathcal{S}_N\bigr\},
+\end{align*}
+where an \emph{interior $T_\perp$-constrained local minimizer} is a minimizer of $E_{\MF}$ on $\{\psi\in\mathcal{S}_N : T_\perp[\psi]\le R^2\}$ for some $R>0$ that satisfies $T_\perp<R^2$ strictly.
+\begin{enumerate}
+  \item[\textbf{(a)}] \textbf{Global Unboundedness Below.} For every $N>0$ and every $\omega_\perp,\omega_z>0$, $\inf_{\psi\in\mathcal{S}_N} E_{\MF}[\psi] = -\infty$.
+  \item[\textbf{(b)}] \textbf{Explicit $\omega_z$-Independent Transverse-Kinetic Barrier \& Interior 3D Local Minimizer.} For every $\psi\in\mathcal{S}_N$ with $t:=T_\perp[\psi]/(N\hbar\omega_\perp)>0$,
+  \begin{equation}
+  \label{eq:pancake_barrier}
+  \frac{E_{\MF}[\psi] - \frac{1}{2}N\hbar\omega_z}{N\hbar\omega_\perp} \ge f_{B_0(\eta_*)D}(t) \qquad \text{(completely independent of $T_z$ and $\omega_z$)}.
+  \end{equation}
+  Whenever $c:=B_0(\eta_*)D < c_{\mathrm{bar}}$ and $\sqrt{1+2\beta(D,\kappa)} < F_{\max}(c):=\max_{t>1/2}f_c(t)$ (attained at $t_{\max}(c) > \frac{5}{2} > \frac{1}{2}$), the constrained problem $E_{\loc}:=\inf\{E_{\MF}[\psi]:\psi\in\mathcal{S}_N,\, T_\perp[\psi]\le N\hbar\omega_\perp t_{\max}(c)\}$ admits a minimizer $\psi_*\in\mathcal{S}_N$ satisfying \emph{strictly} $T_\perp[\psi_*] < N\hbar\omega_\perp t_{\max}(c)$; hence $\psi_*$ is an interior constrained local minimizer solving the stationary 3D dipolar GPE. At fixed mean frequency $\bar{\omega}$ ($a_\perp = \bar{a}\kappa^{1/6}$):
+  \begin{enumerate}
+    \item In prolate or spherical traps where the unrescaled harmonic-oscillator ground state $\psi_0$ has $E_{\intt}[\psi_0]\le 0$---equivalently $\kappa\le\kappa_1(\eta_*)\le 1$, where $\kappa_1(\eta_*)\in(0,1]$ is the unique root of $E_{\intt}[\psi_0]=0$---the barrier condition $c < c_{\mathrm{bar}}$ alone guarantees existence of $\psi_*$, giving $\frac{N_{\stab}(\eta_*,\kappa)\,a_{\dd}}{\bar{a}} \ge \frac{c_{\mathrm{bar}}}{B_0(\eta_*)}\kappa^{+1/6}$.
+    \item Universally in pancake traps as $\kappa\to\infty$, setting $b:=\frac{1}{\sqrt{2\pi}}(2+\frac{3g}{C_{\dd}})$ and $D=d\kappa^{-1/10}$ with any fixed $0 < d < (8/(729\,b\,B_0(\eta_*)^4))^{1/5}$ satisfies $\sqrt{1+2\beta(D,\kappa)} < \frac{4}{27 c^2} < F_{\max}(c)$ for all sufficiently large $\kappa$, proving
+    \begin{equation}
+    \label{eq:kappa_1_15}
+    \frac{N_{\stab}(\eta_*,\kappa)\,a_{\dd}}{\bar{a}} \ge C_\infty(\eta_*)\,\kappa^{+1/15} \xrightarrow{\;\kappa\to\infty\;} +\infty
+    \end{equation}
+    for any $0 < C_\infty(\eta_*) < (8/(729\,b\,B_0(\eta_*)^4))^{1/5}$ and all sufficiently large $\kappa$.
+  \end{enumerate}
+  \item[\textbf{(c)}] \textbf{Contrasting Negative-Energy Gaussian Collapse Criterion for Attractive Contact Gases.} By contrast, for an attractive contact BEC ($C_{\dd}=0$, $g=-\frac{4\pi\hbar^2|a_s|}{m}<0$) in the same trap at fixed $\bar{\omega}$, the real isotropic $a_z$-scale Gaussian initial state $\psi_{a_z}(\br)=\sqrt{N}(\pi a_z^2)^{-3/4}e^{-r^2/(2a_z^2)}$ ($\dot{I}(0)=0$) satisfies $E_{\MF}[\psi_{a_z}]<0$---forcing \emph{finite-time collapse / loss of $H^1$-regularity} (divergence of $\|\nabla\psi(t)\|_{L^2}$) because the variance $I(t):=\int_{\R^3}|\br|^2|\psi(t,\br)|^2\,d^3r$ obeys $\ddot{I}(t) = \frac{2}{m}(2T+3E_{\intt}-2E_{\ext}) = \frac{2}{m}(3E_{\MF}-T-5E_{\ext}) \le \frac{6}{m}E_{\MF}[\psi_{a_z}] < 0$ and thus $0 \le I(t) \le I(0) + \frac{3}{m}E_{\MF}[\psi_{a_z}]t^2$, precluding global smooth existence~\cite{Glassey1977,Carles2008}---whenever
+  \begin{equation}
+  \label{eq:contact_collapse}
+  \frac{N|a_s|}{\bar{a}} > \sqrt{2\pi}\!\left(1 + \frac{1}{2\kappa^2}\right)\kappa^{-1/3} \xrightarrow{\;\kappa\to\infty\;} 0.
+  \end{equation}
+  (Note that~\eqref{eq:contact_collapse} is a sufficient negative-energy collapse condition for the specific $a_z$-scale Gaussian initial data rather than an upper bound on the existence of local minimizers, highlighting how pancake flattening shrinks the positive-energy window of isotropic $a_z$-scale wave packets to zero in contact gases while expanding the dipolar local-minimizer barrier to $+\infty$.)
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} Choose a prolate Gaussian $\phi_\Lambda(\br_\perp,z)=\pi^{-3/4}\Lambda^{-1/2}e^{-r_\perp^2/2-z^2/(2\Lambda^2)}$ with $\Lambda$ large enough that $\eta[\phi_\Lambda^2]<\eta_*/2$. For $\psi_\lambda(\br)=\sqrt{N}\lambda^{3/2}\phi_\Lambda(\lambda\br)\in\mathcal{S}_N$, $T=O(\lambda^2)$, $E_{\ext}=O(\lambda^{-2})$, and $E_{\intt}\le -\frac{C_{\dd}\eta_*}{4}\|\phi_\Lambda^2\|_{L^2}^2 N^2\lambda^3\to -\infty$ as $\lambda\to\infty$.
+
+\textbf{Part (b).} For any $\psi\in\mathcal{S}_N$, the 1D harmonic-oscillator ground-state inequality gives $T_z+V_z\ge \frac{1}{2}N\hbar\omega_z$, and the 2D Heisenberg uncertainty inequality $\|\nabla_\perp\psi\|_{L^2}\|r_\perp\psi\|_{L^2}\ge N$ yields $V_\perp/(N\hbar\omega_\perp)\ge \frac{1}{4t}$. Lemma~\ref{lem:master}(a) with $\|\nabla_\perp\psi\|_{L^2}^2 = \frac{2}{a_\perp^2}Nt$ gives
+\[
+  E_{\intt}[\psi] \ge -\frac{C_{\dd}}{2}A(\eta_*)C_{2\mathrm{D}}N^{1/2}\!\left(\frac{2Nt}{a_\perp^2}\right)^{3/2} = -N\hbar\omega_\perp B_0(\eta_*)D t^{3/2},
+\]
+summing to~\eqref{eq:pancake_barrier}. Elementary calculus verifies that $f_c(t)$ has a local maximum $F_{\max}(c)>1$ at $t_{\max}(c)>\frac{5}{2}$ iff $0<c<c_{\mathrm{bar}}=\frac{16\sqrt{10}}{125}$ (at $c=c_{\mathrm{bar}}$, $t_{\max}=\frac{5}{2}$, $f_{c_{\mathrm{bar}}}(\frac{5}{2})=1$, $f'_{c_{\mathrm{bar}}}(\frac{5}{2})=0$, $f''_{c_{\mathrm{bar}}}(\frac{5}{2})=-\frac{4}{25}<0$). For the upper bound, at fixed mean frequency $\bar{\omega}$, the unrescaled harmonic-oscillator ground state $\psi_0$ has $\kappa$-independent norm $\|\rho_0\|_{L^2}^2 = N^2(2\pi)^{-3/2}\bar{a}^{-3}$ and aspect ratio $a_\perp/a_z = \sqrt{\kappa}$; since the Gaussian dipolar shape factor $f_{\dip}(\sqrt{\kappa}) = 1 - 3\int_0^1 \frac{\kappa u^2}{1+(\kappa-1)u^2}\,du$ is manifestly strictly decreasing in $\kappa\in(0,\infty)$ with $f_{\dip}(1)=0$, $E_{\intt}[\psi_0] = \frac{C_{\dd}}{2}\|\rho_0\|_{L^2}^2(\frac{1}{3}-\eta_*-\frac{1}{3}f_{\dip}(\sqrt{\kappa}))$ is strictly increasing in $\kappa$ at fixed $\bar{\omega}$ and admits a unique root $\kappa_1(\eta_*)\in(0,1]$ (with $\kappa_1(\frac{1}{3})=1$ when $g=0$); whenever $\kappa\le\kappa_1(\eta_*)$ (so $E_{\intt}[\psi_0]\le 0$), setting $\psi_{\mathrm{trial}}:=\psi_0$ ($t_{\mathrm{trial}}=\frac{1}{2}<t_{\max}(c)$) directly satisfies $(E_{\MF}[\psi_{\mathrm{trial}}]-\frac{1}{2}N\hbar\omega_z)/(N\hbar\omega_\perp)\le 1 < F_{\max}(c)$ without any $\beta$ condition, establishing the trial comparison for (b)(1). In general, testing the radially rescaled Gaussian $\psi_\lambda(\br_\perp,z) = \sqrt{N}\frac{\lambda}{\sqrt{\pi}a_\perp}e^{-\lambda^2 r_\perp^2/(2a_\perp^2)}(\pi a_z^2)^{-1/4}e^{-z^2/(2a_z^2)}$ gives $E_{\intt}[\psi_\lambda]\le \frac{g_{\pan}}{2}\|\rho_\lambda\|_{L^2}^2 = N\hbar\omega_\perp\beta(D,\kappa)\lambda^2$; optimizing at $\lambda_*=(1+2\beta)^{-1/4}\le 1$ and setting $\psi_{\mathrm{trial}}:=\psi_{\lambda_*}$ gives $t_{\mathrm{trial}}=\frac{1}{2}\lambda_*^2\le \frac{1}{2} < t_{\max}(c)$ and $(E_{\MF}[\psi_{\mathrm{trial}}]-\frac{1}{2}N\hbar\omega_z)/(N\hbar\omega_\perp)\le \sqrt{1+2\beta} < F_{\max}(c)$.
+
+Let $\{\psi_n\}\subset\mathcal{K}_R:=\{\psi\in\mathcal{S}_N:T_\perp[\psi]\le R^2\}$ ($R^2:=N\hbar\omega_\perp t_{\max}(c)$) be a minimizing sequence for $E_{\loc}\le E_{\MF}[\psi_{\mathrm{trial}}]$. Since $T_\perp[\psi_n]\le R^2$, Lemma~\ref{lem:master}(a) uniformly bounds $E_{\intt}[\psi_n]$ from below, so $\{\psi_n\}$ is bounded in $\Sigma(\R^3)$. By weak compactness in $\Sigma(\R^3)$ and compact embedding $\Sigma(\R^3)\hookrightarrow\hookrightarrow L^2(\R^3)\cap L^4(\R^3)$~\cite{Cazenave2003}, a subsequence satisfies $\psi_n\rightharpoonup\psi_*$ in $\Sigma(\R^3)$ and $\psi_n\to\psi_*$ strongly in $L^2\cap L^4$. Thus $\|\psi_*\|_{L^2}^2=N$, $E_{\intt}[\psi_n]\to E_{\intt}[\psi_*]$ strongly (as $\tilde{U}_{\dd}$ is a bounded Fourier multiplier on $L^2$), and weak lower semicontinuity of $T_\perp,T_z,V_\perp,V_z$ gives $\psi_*\in\mathcal{K}_R$ and $E_{\MF}[\psi_*]=E_{\loc}$. On the boundary $\{T_\perp=R^2\}$,~\eqref{eq:pancake_barrier} yields $E_{\MF}\ge \frac{1}{2}N\hbar\omega_z + N\hbar\omega_\perp F_{\max}(c) > E_{\MF}[\psi_{\mathrm{trial}}]\ge E_{\MF}[\psi_*]$, so $T_\perp[\psi_*]<R^2$ strictly and $\psi_*$ is an interior constrained local minimizer solving the stationary dipolar GPE (proving both (b)(1) and the general existence claim; note that both $c=B_0 D < c_{\mathrm{bar}}$ and $\sqrt{1+2\beta(D,\kappa)} < F_{\max}(B_0 D)$ are monotone in $N$, since decreasing $N$ strictly decreases $c$ and $\beta$ while strictly increasing $F_{\max}(c)$, so verifying the general barrier conjunction ($c<c_{\mathrm{bar}}$ and $\sqrt{1+2\beta}<F_{\max}(c)$)---or $c<c_{\mathrm{bar}}$ alone in the prolate-trap regime $\kappa\le\kappa_1(\eta_*)$---at $N_0$ automatically yields existence for every $N\in(0,N_0]$ as required by the definition of $N_{\stab}$). Finally, for $0<c<c_{\mathrm{bar}}$, evaluating $f_c$ at $t=\frac{4}{9c^2} > \frac{1}{2}$ yields $F_{\max}(c) > \frac{4}{27c^2}$. Setting $D_0 = d\kappa^{-1/10}$ ($c_0=B_0 d\kappa^{-1/10}$, $\beta_0=b d\kappa^{2/5}$), the condition $1+2\beta_0 < (\frac{4}{27 c_0^2})^2$ becomes $\kappa^{-2/5} + 2bd < \frac{16}{729 B_0^4 d^4}$, which holds for all sufficiently large $\kappa$ whenever $0 < d < (8/(729\,b\,B_0^4))^{1/5}$ (and automatically ensures $c_0<c_{\mathrm{bar}}$ for large $\kappa$; by monotonicity in $N$, the same sufficient inequality holds for every $N\in(0, N_0]$). Since $N_0 a_{\dd}/\bar{a} = D_0\kappa^{1/6} = d\kappa^{+1/15}$, this proves~\eqref{eq:kappa_1_15}.
+
+\textbf{Part (c).} Direct evaluation gives $T[\psi_{a_z}]+E_{\ext}[\psi_{a_z}]=N\hbar\omega_z(1+\frac{1}{2\kappa^2})$ and $E_{\mathrm{c}}[\psi_{a_z}]=-\frac{N^2|a_s|\hbar\omega_z}{\sqrt{2\pi}a_z}$, which is negative whenever~\eqref{eq:contact_collapse} holds (using $a_z=\bar{a}\kappa^{-1/3}$). For $I(t):=\int_{\R^3}|\br|^2|\psi(t,\br)|^2\,d^3r$ with $\dot{I}(0)=0$, the standard 3D NLS virial identity~\cite{Glassey1977,Carles2008} gives $\ddot{I}(t)=\frac{2}{m}(2T+3E_{\intt}-2E_{\ext})=\frac{2}{m}(3E_{\MF}-T-5E_{\ext})\le\frac{6}{m}E_{\MF}[\psi_{a_z}]<0$, so $0\le I(t)\le I(0)+\frac{3}{m}E_{\MF}[\psi_{a_z}]t^2$, precluding global smooth existence and forcing finite-time gradient-norm blowup.
+\end{proof}
+
+\section{Theorem~3: Global Uniformity Threshold, Periodic Phase Separation, and Leggett Bounds}
+\label{sec:supersolid}
+
+Consider the 3D dipolar+LHY functional ($\gamma_{\QF}>0$) on either a periodic 3D box $\Omega=\T^3_{\mathbf{L}}$ (constant spatial average $\brho:=|\Omega|^{-1}\int_\Omega\rho(\br)\,d^3r = N/|\Omega|>0$, $\psi_{\unif}^{\T}:=\sqrt{\brho}$, $\delta\rho^{\T}:=\rho-\brho$, and periodic dipolar energy $E_{\dd}[\psi]=\frac{C_{\dd}}{2|\Omega|}\sum_{\bk\in\Lambda^*\setminus\{\mathbf{0}\}}(\hk_z^2-\frac{1}{3})|\hrho(\bk)|^2 + c_0 N^2$ for \emph{any} $\bk=\mathbf{0}$ demagnetization constant $c_0\in\R$) or a periodic waveguide $\Omega_{\mathrm{wg}}=\T_{L_x}\times\R^2$ with $x$-independent $V(y,z)\ge 0$ (longitudinal average $\brho_{\mathrm{wg}}(y,z):=L_x^{-1}\int_0^{L_x}\rho(x,y,z)\,dx$, $\psi_{\unif}^{\mathrm{wg}}:=\sqrt{\brho_{\mathrm{wg}}}$, $\delta\rho^{\mathrm{wg}}:=\rho-\brho_{\mathrm{wg}}$, and Fourier dipolar energy $E_{\dd}[\psi]=\frac{C_{\dd}}{2L_x}\sum_{k_x\in\frac{2\pi}{L_x}\Z}\int_{\R^2}(\hk_z^2-\frac{1}{3})|\hrho(k_x,k_y,k_z)|^2\frac{dk_y\,dk_z}{(2\pi)^2}$).
+
+\begin{theorem}[Law 3: Global Uniformity Threshold, Sufficient Finite-Period Criterion \& Leggett Contrast Bounds]
+\label{thm:supersolid}
+\leavevmode
+\begin{enumerate}
+  \item[\textbf{(a)}] \textbf{Global No-Modulation Theorem ($g\ge \frac{C_{\dd}}{3}$, i.e.~$\varepsilon_{\dd}\le 1$ when $g>0$).} If $g\ge \frac{C_{\dd}}{3}$ ($\alpha_{\eff}\le 0$), then: (i)~on $\T^3_{\mathbf{L}}$, every $\psi\in H^1_{\mathrm{per}}(\T^3_{\mathbf{L}})$ with $\|\psi\|_{L^2}^2=\brho|\Omega|$ satisfies $E[\psi]\ge E[\sqrt{\brho}]$, with strict inequality whenever $\delta\rho^{\T}\not\equiv 0$, so $e^{i\theta}\sqrt{\brho}$ is the unique global minimizer up to constant phase; and (ii)~on any periodic waveguide $\Omega_{\mathrm{wg}}$, every $\psi\in\Sigma_{V,\mathrm{wg}}$ satisfies $E[\psi]\ge E[\psi_{\unif}^{\mathrm{wg}}]$, with strict inequality whenever $\delta\rho^{\mathrm{wg}}\not\equiv 0$.
+  \item[\textbf{(b)}] \textbf{Sharp Thermodynamic-Limit Global-Uniformity Threshold ($g < \frac{C_{\dd}}{3}$, i.e.~$\alpha_{\eff}>0$).} Suppose $\alpha_{\eff}=\frac{C_{\dd}}{3}-g>0$ and $\gamma_{\QF}>0$ on $\T^3_{\mathbf{L}}$, with bulk equilibrium density $\rho_{\eq}:=(\frac{5\alpha_{\eff}}{6\gamma_{\QF}})^2$.
+  \begin{enumerate}
+    \item \emph{Global uniqueness of the uniform superfluid for $\brho\ge\rho_{\eq}$:} For every $\brho\ge\rho_{\eq}$ and every $\psi\in H^1_{\mathrm{per}}(\T^3_{\mathbf{L}})$ with $\|\psi\|_{L^2}^2=\brho|\Omega|$,
+    \begin{align}
+    \label{eq:exact_melting_id}
+    E[\psi]-E[\sqrt{\brho}] &= T[\psi] + \!\left(\frac{3}{5}\gamma_{\QF}\brho^{1/2}-\frac{\alpha_{\eff}}{2}\right)\|\delta\rho^{\T}\|_{L^2}^2 + \frac{C_{\dd}}{2|\Omega|}\sum_{\bk\neq\mathbf{0}}\hk_z^2|\hrho(\bk)|^2 \nonumber\\
+    &\quad + \frac{\gamma_{\QF}}{5}\int_\Omega \rho\left(\sqrt{\rho}-\sqrt{\brho}\right)^2\left(2\sqrt{\rho}+\sqrt{\brho}\right)d^3r \ge T[\psi]\ge 0.
+    \end{align}
+    Hence the uniform superfluid $e^{i\theta}\sqrt{\brho}$ is the \textbf{unique global minimizer} (up to constant phase) against arbitrary-amplitude 3D nonlinear modulations, independently of $c_0$, $L_x,L_y,L_z$, and modulation symmetry---strictly above the infinite-volume long-wavelength Bogoliubov linear spinodal $\rho_{\spin}=\frac{16}{25}\rho_{\eq}$.
+    \item \emph{Sharpness via phase-separated competitors for $\brho<\rho_{\eq}$:} For every $\brho\in(0,\rho_{\eq})$, as $L_\perp^{\min}:=\min(L_x,L_y)\to\infty$ (for any fixed $L_z>0$), a $z$-independent smoothed phase-separated slab/filament configuration of interior density $\rho_{\eq}$ and volume fraction $\brho/\rho_{\eq}$ achieves $E[\psi]<E[\sqrt{\brho}]$ strictly (showing that the uniform state ceases to be the global minimizer throughout the linearly stable window $\rho_{\spin}<\brho<\rho_{\eq}$, though selecting a periodic supersolid crystal with finite lattice spacing requires additional finite-wavelength or transverse-confinement structure beyond this $L_\perp^{\min}\to\infty$ phase-separation trial).
+  \end{enumerate}
+  \item[\textbf{(c)}] \textbf{Sufficient Finite-Period Uniformity Criterion \& Leggett Upper-Bound Contrast Couplings.} Let $\alpha_{\eff}>0$ and $\brho\in(0,\rho_{\eq})$ on $\T^3_{\mathbf{L}}$ with $k_{\min}:=2\pi/\max(L_x,L_y,L_z)$, $s_r:=\sqrt{\brho/\rho_{\eq}}\in(0,1)$, and
+  \begin{equation}
+  \label{eq:M_rhobar}
+  M(\brho) := -\frac{\alpha_{\eff}\brho^2}{2}\min_{t\ge 0}\!\left[\frac{2}{3}s_r\!\left(t^3+2t^2+3t+\frac{3}{2}\right)-(t+1)^2\right] > 0,
+  \end{equation}
+  which obeys $M(\brho)\to 0$ as $\brho\uparrow\rho_{\eq}$ and $M(\brho)/\brho \to |e_{\eq}|$ as $\brho\downarrow 0$, with $e_{\eq}=-\frac{25}{216}\frac{\alpha_{\eff}^3}{\gamma_{\QF}^2}$ as in Theorem~\ref{thm:droplet}(d).
+  \begin{enumerate}
+    \item \emph{Sufficient finite-period uniformity:} Whenever $\frac{\hbar^2 k_{\min}^2}{4m}\brho \ge M(\brho)$ (i.e.~$\max(L_x,L_y,L_z)\le \pi\sqrt{\frac{\hbar^2\brho}{m M(\brho)}}$), $e^{i\theta}\sqrt{\brho}$ is the unique global minimizer against arbitrary-amplitude 3D modulations.
+    \item \emph{Leggett upper-bound contrast couplings:} Define the $x$-averaged 1D profile $\rho_1^{\mathrm{avg}}(x):=(L_y L_z)^{-1}\iint\rho(x,y,z)\,dy\,dz$, $\bar{u}_1:=L_x^{-1}\int_0^{L_x}\sqrt{\rho_1^{\mathrm{avg}}(x)}\,dx$, and Leggett's upper bound~\cite{Leggett1970,Leggett1998} $f_s^{\Leg}:=(L_x^{-1}\int_0^{L_x}\brho/\rho_1^{\mathrm{avg}}(x)\,dx)^{-1}$ (defined as $0$ whenever $\int_0^{L_x}(\rho_1^{\mathrm{avg}}(x))^{-1}\,dx=+\infty$). Then for every quantity $f_s\in[0, f_s^{\Leg}]$ (in particular the $x$-direction superfluid fraction whenever it is defined by the energy response to a small phase twist along $x$),
+    \begin{equation}
+    \label{eq:leggett_couplings}
+    f_s \le f_s^{\Leg} \le \frac{\bar{u}_1^2}{\brho}, \qquad f_s\!\left(\frac{1}{L_x}\int_0^{L_x}\left|\frac{\rho_1^{\mathrm{avg}}(x)}{\brho}-1\right|dx\right)^2 \le 1 - f_s,
+    \end{equation}
+    and every modulated state on $\T^3_{\mathbf{L}}$ with $E[\psi]\le E[\sqrt{\brho}]$ obeys the energetic contrast ceiling
+    \begin{equation}
+    \label{eq:contrast_ceiling}
+    1 - \frac{\bar{u}_1^2}{\brho} \le \frac{2m L_x^2}{(2\pi\hbar)^2}\!\left(e_{\mathrm{bulk}}(\brho) - e_{\eq}\right), \qquad e_{\mathrm{bulk}}(\brho) := -\frac{\alpha_{\eff}}{2}\brho + \frac{2}{5}\gamma_{\QF}\brho^{3/2}.
+    \end{equation}
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We use three preliminary identities. First, expanding the right-hand side verifies the \emph{exact LHY algebraic identity} valid for all $a,b\ge 0$:
+\begin{equation}
+\label{eq:lhy_algebraic}
+\frac{2}{5}a^{5/2}-\frac{2}{5}b^{5/2}-b^{3/2}(a-b)-\frac{3}{5}b^{1/2}(a-b)^2 = \frac{1}{5}a\left(\sqrt{a}-\sqrt{b}\right)^2\left(2\sqrt{a}+\sqrt{b}\right) \ge 0.
+\end{equation}
+Second, on $\Omega_{\mathrm{wg}}$, setting $\psi_\varepsilon(y,z):=\sqrt{\brho_{\mathrm{wg}}(y,z)+\varepsilon^2}-\varepsilon$ ($\varepsilon>0$), the diamagnetic inequality $|\nabla|\psi||\le|\nabla\psi|$~\cite{HoffmannOstenhof1977,LiebLoss2001} and Cauchy--Schwarz in $x$ give $|\nabla_{y,z}\psi_\varepsilon|^2 \le L_x^{-1}\int_0^{L_x}|\nabla_{y,z}\psi|^2\,dx$; taking $\varepsilon\to 0^+$ by weak $L^2$-lower semicontinuity yields $T_{y,z}[\psi_{\unif}^{\mathrm{wg}}]\le T_{y,z}[\psi]$ (while $T_x[\psi_{\unif}^{\mathrm{wg}}]=0$, $E_{\ext}[\psi_{\unif}^{\mathrm{wg}}]=E_{\ext}[\psi]$). Third, by Fourier orthogonality (on $\T^3_{\mathbf{L}}$, $\widehat{\brho}$ is supported on $\bk=\mathbf{0}$ and $\widehat{\delta\rho^{\T}}$ on $\bk\neq\mathbf{0}$, cancelling $c_0 N^2$ identically; on $\Omega_{\mathrm{wg}}$, $\widehat{\brho_{\mathrm{wg}}}$ is supported on $k_x=0$ and $\widehat{\delta\rho^{\mathrm{wg}}}$ on $k_x\neq 0$),
+\begin{align*}
+  E_{\intt}[\psi] - E_{\intt}[\sqrt{\brho}] &= \frac{g - \frac{1}{3}C_{\dd}}{2}\|\delta\rho^{\T}\|_{L^2}^2 + \frac{C_{\dd}}{2|\Omega|}\sum_{\bk\neq\mathbf{0}}\hk_z^2|\hrho(\bk)|^2 \qquad\text{(on $\T^3_{\mathbf{L}}$)},\\
+  E_{\intt}[\psi] - E_{\intt}[\psi_{\unif}^{\mathrm{wg}}] &= \frac{g - \frac{1}{3}C_{\dd}}{2}\|\delta\rho^{\mathrm{wg}}\|_{L^2}^2 + \frac{C_{\dd}}{2L_x}\sum_{k_x\neq 0}\int_{\R^2}\hk_z^2|\hrho(k_x,k_y,k_z)|^2\frac{dk_y\,dk_z}{(2\pi)^2} \qquad\text{(on $\Omega_{\mathrm{wg}}$)}.
+\end{align*}
+
+\textbf{Part (a).} Combining the three identities (the linear LHY term $\int\brho^{3/2}\delta\rho^{\T}$ or $\int\brho_{\mathrm{wg}}^{3/2}\delta\rho^{\mathrm{wg}}$ vanishes) shows every term in the energy difference is nonnegative. On $\T^3_{\mathbf{L}}$, $\delta\rho^{\T}\not\equiv 0$ forces $T[\psi]>0$, and $E[\psi]=E[\sqrt{\brho}]$ forces $T[\psi]=0$, hence constant $\psi=e^{i\theta}\sqrt{\brho}$; on $\Omega_{\mathrm{wg}}$, $\delta\rho^{\mathrm{wg}}\not\equiv 0$ forces $T_x[\psi]>0$.
+
+\textbf{Part (b).} On $\T^3_{\mathbf{L}}$, $T[\sqrt{\brho}]=0$ and~\eqref{eq:lhy_algebraic} directly yield~\eqref{eq:exact_melting_id}. For $\brho\ge\rho_{\eq}$, $\frac{3}{5}\gamma_{\QF}\brho^{1/2}-\frac{\alpha_{\eff}}{2}\ge 0$, so $E[\psi]-E[\sqrt{\brho}]\ge T[\psi]\ge 0$, with uniqueness up to constant phase from connectedness of $\T^3_{\mathbf{L}}$. For sharpness when $\brho\in(0,\rho_{\eq})$, a $z$-independent smooth phase-separated slab/filament profile $\psi(x,y)\ge 0$ of interior density $\rho_{\eq}$, volume fraction $\brho/\rho_{\eq}$, and $O(1)$ interface width has $\hrho(\bk)=0$ whenever $k_z\neq 0$ (so $\sum_{\bk\neq\mathbf{0}}\hk_z^2|\hrho|^2=0$ identically) and $(E[\psi]-E[\sqrt{\brho}])/|\Omega| = \brho(e_{\mathrm{bulk}}(\rho_{\eq})-e_{\mathrm{bulk}}(\brho)) + O((L_\perp^{\min})^{-1}) < 0$ for large $L_\perp^{\min}$.
+
+\textbf{Part (c).} Let $p(t;s_r):=\frac{2}{3}s_r(t^3+2t^2+3t+\frac{3}{2})-(t+1)^2$ on $t\ge 0$. At $s_r\uparrow 1$, $p(t;1)=\frac{2}{3}t^3+\frac{1}{3}t^2\ge 0$ with $p(0;1)=0$, so $\min_{t\ge 0}p(t;s_r)\to 0$ and $M(\brho)\to 0$. As $s_r\downarrow 0$, substituting $t=v/s_r$ gives $s_r^2 p(v/s_r;s_r) = \frac{2}{3}v^3 - v^2 + O(s_r(v^2+v+1))$; its minimum at a unique positive argument converges to $-\frac{1}{3}$ at $v=1$, giving $M(\brho)/\brho \to \frac{\alpha_{\eff}\rho_{\eq}}{6} = |e_{\eq}|$. Writing $t(\br):=\sqrt{\rho(\br)/\brho}\ge 0$, $u:=\sqrt{\rho}$, $\bar{u}:=|\Omega|^{-1}\int_\Omega u$, the quintic identity $t^5-\frac{5}{2}t^2+\frac{3}{2}=(t-1)^2(t^3+2t^2+3t+\frac{3}{2})$ lowers the local interaction+LHY excess density to $\ge -M(\brho)(t-1)^2$. Since $\bar{u}\le\sqrt{\brho}$ (with strict inequality whenever $u$ is nonconstant) and $\int_\Omega(t-1)^2 = \frac{2\|u-\bar{u}\|_{L^2}^2}{\sqrt{\brho}(\sqrt{\brho}+\bar{u})} \le \frac{2}{\brho}\|u-\bar{u}\|_{L^2}^2 \le \frac{4m}{\hbar^2 k_{\min}^2\brho}T[\psi]$ (with strict first inequality whenever $u$ is nonconstant and $\bar{u}>0$, since $u\equiv 0$ is impossible for $\brho>0$), we obtain $E[\psi]-E[\sqrt{\brho}] \ge (\frac{\hbar^2 k_{\min}^2}{4m}\brho - M(\brho))\int_\Omega(t-1)^2 \ge 0$ whenever $\frac{\hbar^2 k_{\min}^2}{4m}\brho\ge M(\brho)$; equality forces $u$ constant (if nonconstant, the strict bound on $\int(t-1)^2$ leaves strictly positive excess kinetic energy) and constant phase via $T[\psi]=0$. For~\eqref{eq:leggett_couplings}, if $\int_0^{L_x}(\rho_1^{\mathrm{avg}})^{-1}\,dx=+\infty$ then $f_s^{\Leg}=f_s=0$ and both inequalities hold trivially ($0\le\bar{u}_1^2/\brho$ and $0\le 1$). When $\int_0^{L_x}(\rho_1^{\mathrm{avg}})^{-1}\,dx<\infty$, $\rho_1^{\mathrm{avg}}>0$ a.e., so H\"older $(3/2,3)$ on $1=(\rho_1^{\mathrm{avg}})^{1/3}(\rho_1^{\mathrm{avg}})^{-1/3}$ gives $f_s\le f_s^{\Leg}\le \bar{u}_1^2/\brho$, and Cauchy--Schwarz gives $(L_x^{-1}\int_0^{L_x}|\rho_1^{\mathrm{avg}}-\brho|\,dx)^2 \le \brho^2((f_s^{\Leg})^{-1}-1)$, yielding $f_s(L_x^{-1}\int_0^{L_x}|\rho_1^{\mathrm{avg}}/\brho-1|\,dx)^2 \le 1-f_s$. Finally, Hoffmann-Ostenhof in $(y,z)$ plus 1D Wirtinger on $\T_{L_x}$ gives $T[\psi]\ge \frac{\hbar^2}{2m}(\frac{2\pi}{L_x})^2 N(1-\bar{u}_1^2/\brho)$, while $E[\psi]-T[\psi]\ge E[\sqrt{\brho}] + N(e_{\eq}-e_{\mathrm{bulk}}(\brho))$; combining with $E[\psi]\le E[\sqrt{\brho}]$ gives~\eqref{eq:contrast_ceiling}.
+\end{proof}
+
+\section{Theorem~4: Collective Breathing, Dipolar-Compass Tilt Instability, and Hyperbolic-Shear Scissors Enclosures}
+\label{sec:collective}
+
+Let $\psi_0\in\mathcal{S}_N\cap H^2(\R^3)$ (recall $\mathcal{S}_N\subset\Sigma_V(\R^3)$) be a strictly positive real-valued local minimizer of $E$ on $\mathcal{S}_N$ with chemical potential $\mu\in\R$ and finite fourth moment $\langle r^4\rangle<\infty$, where $\langle F\rangle:=\int_{\R^3} F\rho_0\,d^3r$ throughout, where $V(\br)=\frac{m}{2}(\omega_\perp^2 r_\perp^2+\omega_z^2 z^2)$ (or $V\equiv 0$). By the 3D Sobolev/Morrey embedding $H^2(\R^3)\hookrightarrow C^{0,1/2}(\R^3)\cap L^\infty(\R^3)$ (and the Banach-algebra property of $H^2(\R^3)$), $\psi_0\in C^{0,1/2}(\R^3)\cap L^\infty(\R^3)$, $\rho_0=\psi_0^2\in H^2(\R^3)\cap L^\infty(\R^3)$, $\hrho_0\in L^1(\R^3)$ (by Cauchy--Schwarz against $(1+|\bk|^2)^{-1}\in L^2(\R^3)$), and $U_{\dd}*\rho_0\in L^\infty(\R^3)$ (via $|\tilde{U}_{\dd}(\bk)|\le\frac{2}{3}C_{\dd}$ and inverse Fourier transform). Expanding the \emph{mass-constrained action} $\mathcal{A}[\psi]:=E[\psi]-\mu\|\psi\|_{L^2}^2$ around $\psi_0$ as $\mathcal{A}[\psi_0+u+iv]=\mathcal{A}[\psi_0]+\langle u,L_+ u\rangle+\langle v,L_- v\rangle+o(\|u\|_{\Sigma_V}^2+\|v\|_{\Sigma_V}^2)$ (where throughout Section~\ref{sec:collective} the inner-product shorthands $\langle u,L_+ u\rangle$, $\langle v,L_- v\rangle$, $\langle w,\widetilde{L}_+ w\rangle$, and $\langle\phi,(L_-|_{\psi_0^\perp})^{-1}\phi\rangle$ denote the corresponding closed quadratic forms $\|L_-^{1/2}u\|_{L^2}^2+\langle u,Bu\rangle$, $\|L_-^{1/2}v\|_{L^2}^2$, $\|\widetilde{L}_+^{1/2}w\|_{L^2}^2$, and $\|(L_-|_{\psi_0^\perp})^{-1/2}\phi\|_{L^2}^2$ on their form domains) defines the self-adjoint Bogoliubov--de Gennes (BdG) operators
+\begin{align*}
+  L_- &:= -\frac{\hbar^2}{2m}\Delta + V + g\rho_0 + U_{\dd}*\rho_0 + \gamma_{\QF}\rho_0^{3/2} - \mu,\\
+  L_+ &:= L_- + 2g\rho_0 + 3\gamma_{\QF}\rho_0^{3/2} + 2\psi_0\bigl(U_{\dd}*(\psi_0\,\cdot)\bigr).
+\end{align*}
+Because $\psi_0>0$ solves $L_-\psi_0=0$, $L_-$ is positive semidefinite with simple ground-state kernel $\ker L_-=\operatorname{span}\{\psi_0\}$. Let $P_\perp$ denote the orthogonal projection onto $\psi_0^\perp\subset L^2(\R^3)$; constrained local minimality of $\psi_0$ on $\mathcal{S}_N$ guarantees nonnegativity of the projected real-tangent quadratic form $\widetilde{L}_+:=P_\perp L_+ P_\perp \ge 0$ on $\psi_0^\perp$~\cite{LippariniStringari1989,Stringari2001,ZambelliStringari2001,PitaevskiiStringari2016}. For each real polynomial excitation generator $F\in\{r^2,r_\perp^2,z^2,xz\}$, we assume $F\psi_0\in\operatorname{Dom}(L_-)$ and $L_-(F\psi_0)\in\Sigma_V(\R^3)\cap\psi_0^\perp$ (as proved below, $\operatorname{Dom}(\widetilde{L}_+^{1/2})=\Sigma_V(\R^3)\cap\psi_0^\perp$ and the Friedrichs form $q_{\mathrm{BdG}}[w]:=\hbar^{-2}\|\widetilde{L}_+^{1/2}L_-^{1/2}w\|_{L^2}^2$ is closed on $\operatorname{Dom}(L_-)\cap\psi_0^\perp$), and denote by $\omega_{\min}^2(F)\in[0,\infty)$ the spectral infimum of the self-adjoint squared-frequency operator $\mathcal{K}_{\mathrm{BdG}}:=\hbar^{-2}L_-^{1/2}\widetilde{L}_+ L_-^{1/2}$ on $\psi_0^\perp$ restricted to the closed $\mathcal{K}_{\mathrm{BdG}}$-cyclic subspace generated by $L_-^{1/2}(P_\perp F\psi_0)$ (with energy-weighted BdG moments $m_1(F)=\langle F\psi_0, L_-(F\psi_0)\rangle$ and $m_3(F)=\langle L_-(F\psi_0), \widetilde{L}_+ L_-(F\psi_0)\rangle$). For the differential angular-momentum generator $L_y=-i\hbar(z\partial_x-x\partial_z)$ in Part~(b), we assume that the rotated orbit $\theta\mapsto U_\theta\psi_0(\br):=\psi_0(R_y(-\theta)\br)$ is $C^2$ in $\Sigma_V(\R^3)$ at $\theta=0$ and $\phi_{\mathrm{rot}}:=\frac{i}{\hbar}L_y\psi_0=(z\partial_x-x\partial_z)\psi_0\in\Sigma_V(\R^3)\cap\psi_0^\perp$ (regularity and decay hypotheses satisfied by smooth rapidly decaying ground states, e.g., via elliptic regularity and exponential/Gaussian decay of positive solutions to $L_-\psi_0=0$~\cite{Triay2019}). Because~\eqref{eq:thomson_ncri_inertia} below gives $\Theta_y = 2\hbar^2\sup_{v\neq 0}\langle\phi_{\mathrm{rot}},v\rangle^2/\langle v,L_- v\rangle \le I_y^{\rig} < \infty$, one automatically has $\phi_{\mathrm{rot}}\in\operatorname{Dom}((L_-|_{\psi_0^\perp})^{-1/2})$; whenever $\phi_{\mathrm{rot}}\not\equiv 0$, $w_{\mathrm{rot}}:=(L_-|_{\psi_0^\perp})^{-1/2}\phi_{\mathrm{rot}}\in\psi_0^\perp\setminus\{0\}$ lies in $\operatorname{Dom}(L_-)\cap\psi_0^\perp = \operatorname{Dom}(\mathcal{K}_{\mathrm{BdG}}^{1/2})$ with $\|w_{\mathrm{rot}}\|_{L^2}^2=\Theta_y/(2\hbar^2)$ and $L_-^{1/2}w_{\mathrm{rot}}=\phi_{\mathrm{rot}}$, and we define $\omega_{\min}^2(L_y)\in[0,\infty)$ (explicitly including $0$) as the spectral infimum of $\mathcal{K}_{\mathrm{BdG}}$ restricted to the closed $\mathcal{K}_{\mathrm{BdG}}$-cyclic subspace of $\psi_0^\perp$ generated by $w_{\mathrm{rot}}$. (In free space $V\equiv 0$, we place the origin at the center of mass $\langle\br\rangle=\mathbf{0}$; for parity-even centered ground states $\psi_0(-\br)=\psi_0(\br)$, $\phi_{\mathrm{rot}}$ is parity-even and orthogonal to all three odd translational zero modes $\partial_j\psi_0\in\ker\widetilde{L}_+$. By contrast, a spherical droplet displaced strictly along the rotation axis $\hat{\mathbf{y}}$ still has $\phi_{\mathrm{rot}}\equiv 0$ (excluded by the $\phi_{\mathrm{rot}}\not\equiv 0$ hypothesis), whereas one displaced off the $\hat{\mathbf{y}}$-axis has $\phi_{\mathrm{rot}}\not\equiv 0$ projecting onto a translational zero mode so both sides of~\eqref{eq:thomson_ncri} vanish as $0\le 0$.)
+
+\begin{theorem}[Law 4: Collective-Mode, Dipolar-Compass Tilt \& Hyperbolic-Shear Scissors Sum Rules]
+\label{thm:collective}
+Let $\psi_0$ satisfy the hypotheses stated at the beginning of Section~\ref{sec:collective}.
+\begin{enumerate}
+  \item[\textbf{(a)}] \textbf{Closed-Form 3D Monopole, Quadrupole \& $2\times 2$ Breathing Bounds.}
+  \begin{enumerate}
+    \item \emph{Monopole ($F_M=r^2$):} The monopole spectral infimum $\omega_M^2:=\omega_{\min}^2(r^2)$ obeys
+    \begin{equation}
+    \label{eq:monopole}
+    m\langle r^2\rangle\,\omega_M^2 \le 10 E_{\ext}[\psi_0] - 2T[\psi_0] + \frac{27}{4}E_{\LHY}[\psi_0],
+    \end{equation}
+    whose inertia-normalized right-hand side (dividing by $m\langle r^2\rangle$) in an isotropic trap ($\omega_\perp=\omega_z=\omega_0$) reduces to $\omega_0^2(5 - T/E_{\ext} + \frac{27}{8}E_{\LHY}/E_{\ext})$, matching the limiting ceiling values $2\omega_0$ (non-interacting harmonic oscillator, HO), $\sqrt{5}\,\omega_0$ (mean-field Thomas--Fermi limit, TF), and $\sqrt{13/2}\,\omega_0$ (pure LHY TF). For any untrapped self-bound droplet ($V\equiv 0$, $E[\psi_0]<0$), stationarity under isotropic scaling, $2T+3E_{\intt}+\frac{9}{2}E_{\LHY}=0$ (the Derrick virial identity), guarantees $E_{\LHY}>\frac{2}{3}T$, so $\frac{27}{4}E_{\LHY}-2T > \frac{5}{2}T > 0$.
+    \item \emph{Volume-preserving quadrupole ($F_Q=r_\perp^2-2z^2$):} Contact and LHY energies cancel identically, yielding for $\omega_Q^2:=\omega_{\min}^2(F_Q)$
+    \begin{align}
+    \label{eq:quadrupole}
+    m\!\left(\frac{1}{4}\langle r_\perp^2\rangle + \langle z^2\rangle\right)\omega_Q^2 &\le 2T[\psi_0] + 6V_z[\psi_0] + \mathcal{R}_{\dd}[\rho_0], \nonumber\\
+    \mathcal{R}_{\dd}[\rho_0] &:= 3C_{\dd}\int_{\R^3}\hk_z^2(1-\hk_z^2)(1-3\hk_z^2)|\hrho_0(\bk)|^2\frac{d^3k}{(2\pi)^3},
+    \end{align}
+    whose inertia-normalized ceiling in an isotropic trap ($\omega_\perp=\omega_z=\omega_0$) at $C_{\dd}=0$ reduces to $2\omega_0$ (HO) and $\sqrt{2}\,\omega_0$ (TF), with Fourier kernel strictly positive on $0<\hk_z^2<\frac{1}{3}$ and strictly negative on $\frac{1}{3}<\hk_z^2<1$ (vanishing at $\hk_z^2\in\{0,\frac{1}{3},1\}$ and at zeros of $\hrho_0$).
+    \item \emph{$2\times 2$ coupled breathing matrix:} The bottom two Rayleigh--Ritz min--max levels $\omega_1^2\le\omega_2^2$ of $\mathcal{K}_{\mathrm{BdG}}=\hbar^{-2}L_-^{1/2}\widetilde{L}_+ L_-^{1/2}$ on the $\{r_\perp^2,z^2\}$-excited sector---defined explicitly as the closed $\mathcal{K}_{\mathrm{BdG}}$-cyclic subspace of $\psi_0^\perp$ generated by $\{L_-^{1/2}(P_\perp r_\perp^2\psi_0),\, L_-^{1/2}(P_\perp z^2\psi_0)\}$ (which has dimension at least $2$ since $\nabla(r_\perp^2)\cdot\nabla(z^2)=0$ makes the two generators nonzero and orthogonal)---are bounded above by the generalized eigenvalues $\omega_-^2\le\omega_+^2$ of $K\mathbf{c}=\omega^2 M\mathbf{c}$, where $M=\operatorname{diag}(m\langle r_\perp^2\rangle, m\langle z^2\rangle)$ and $K_{ij}=\left.\partial_{\lambda_i}\partial_{\lambda_j}E[\psi_{\lambda_\perp,\lambda_z}]\right|_{(1,1)}$ for $\psi_{\lambda_\perp,\lambda_z}(\br_\perp,z)=\lambda_\perp\lambda_z^{1/2}\psi_0(\lambda_\perp\br_\perp,\lambda_z z)$.
+  \end{enumerate}
+  \item[\textbf{(b)}] \textbf{Exact Dipolar-Compass Rotational Stiffness, Tilt Instability \& Rotational-Susceptibility Enclosure.}
+  Under rigid rotation $U_\theta\psi_0(\br)=\psi_0(R_y(-\theta)\br)$ around $\hat{\mathbf{y}}$, $\left.\frac{d^2}{d\theta^2}E[U_\theta\psi_0]\right|_{\theta=0}=\kappa_{\mathrm{trap}}+\kappa_{\dd}[\rho_0]$, with $\kappa_{\mathrm{trap}}=m(\omega_\perp^2-\omega_z^2)(\langle z^2\rangle-\langle x^2\rangle)$ and $\kappa_{\dd}[\rho_0]=C_{\dd}\int_{\R^3}(\hk_x^2-\hk_z^2)|\hrho_0(\bk)|^2\frac{d^3k}{(2\pi)^3}$ (crediting Ferrier-Barbut \emph{et al.}~\cite{FerrierBarbut2018}, Eq.~(3), for the dipolar rotational commutator and Halder \emph{et al.}~\cite{Halder2026}, Eqs.~(6)--(8) and Appendix~A, for the trapped $xz$-plane rotational sum rule combining dipolar and trap restoring stiffnesses with the inverse-moment inertia response; our theorem adds the rigorous constrained Friedrichs BdG spectral construction, the axisymmetric collapse and tilt-exclusion criterion below, and the hyperbolic-shear ceiling in Part~(c)).
+  \begin{enumerate}
+    \item \emph{Axisymmetric collapse \& tilt-instability law:} For every axisymmetric density $\rho_0(r_\perp,z)$,
+    \begin{equation}
+    \label{eq:compass_collapse}
+    \kappa_{\dd}[\rho_0] = -3 E_{\dd}[\rho_0]
+    \end{equation}
+    identically. Hence no axisymmetric local minimizer can exist whenever $\kappa_{\mathrm{trap}} < 3 E_{\dd}[\rho_0]$ (with $\kappa_{\mathrm{trap}}\equiv 0$ when $V\equiv 0$; note that~\eqref{eq:compass_collapse} and this tilt exclusion hold for \emph{any} axisymmetric local minimizer $\psi_0\in\mathcal{S}_N\subset\Sigma_V(\R^3)$ without extra positivity, $H^2$, fourth-moment, or orbit-differentiability assumptions, because $\theta\mapsto E[U_\theta\psi_0]$ is a smooth trigonometric polynomial and $\theta\mapsto U_\theta\psi_0$ is strongly continuous in $\Sigma_V(\R^3)$).
+    \item \emph{Two-sided Thomson--Dirichlet rotational-susceptibility \& libration enclosure:} With $\phi_{\mathrm{rot}}:=\frac{i}{\hbar}L_y\psi_0\in\Sigma_V(\R^3)\cap\psi_0^\perp$ and static rotational susceptibility (eGPE moment of inertia) $\Theta_y:=2\hbar^2\langle\phi_{\mathrm{rot}},(L_-|_{\psi_0^\perp})^{-1}\phi_{\mathrm{rot}}\rangle$ (extending the irrotational-to-rigid inertia bracket of~\cite{PitaevskiiStringari2016,Roccuzzo2022} and complementing~\cite{Halder2026} within our constrained BdG framework)
+    \begin{equation}
+    \label{eq:thomson_ncri_inertia}
+    m\frac{(\langle z^2\rangle - \langle x^2\rangle)^2}{\langle z^2\rangle + \langle x^2\rangle} =: \Theta_y^{\irrot} \le \Theta_y \le I_y^{\rig} := m\langle x^2 + z^2\rangle.
+    \end{equation}
+    Moreover, whenever $\phi_{\mathrm{rot}}\not\equiv 0$ (so $\Theta_y>0$), the rotational spectral infimum $\omega_{\min}^2(L_y)$ defined on the cyclic subspace of $w_{\mathrm{rot}}=(L_-|_{\psi_0^\perp})^{-1/2}\phi_{\mathrm{rot}}$ obeys
+    \begin{equation}
+    \label{eq:thomson_ncri}
+    \Theta_y^{\irrot}\,\omega_{\min}^2(L_y) \le \Theta_y\,\omega_{\min}^2(L_y) \le \kappa_{\mathrm{trap}} + \kappa_{\dd}[\rho_0].
+    \end{equation}
+  \end{enumerate}
+  \item[\textbf{(c)}] \textbf{Closed-Form Volume-Preserving Hyperbolic-Shear Scissors Upper Bound ($F_S=xz$).}
+  For every 3D local minimizer $\psi_0$ satisfying the standing hypotheses of Section~\ref{sec:collective} (including arbitrary non-axisymmetric droplets and modulated states), contact and LHY energies cancel identically under $(x',z')=(x\cosh\eta-z\sinh\eta, -x\sinh\eta+z\cosh\eta)$ with a real shear parameter $\eta$ (not the axial fraction $\eta[\rho]$), yielding the closed-form $m_3(xz)/m_1(xz)$ ceiling
+  \begin{equation}
+  \label{eq:hyperbolic_scissors}
+  I_y^{\rig}\,\omega_{\min}^2(xz) \le (\omega_\perp^2 + \omega_z^2)I_y^{\rig} + 4(T_x[\psi_0]+T_z[\psi_0]) + \mathcal{S}_{\dd}[\rho_0],
+  \end{equation}
+  where
+  \begin{align}
+  \label{eq:Sdd_kernel}
+  \mathcal{S}_{\dd}[\rho_0] &:= C_{\dd}\int_{\R^3}(1-2\hk_z^2)(\hk_x^2+\hk_z^2-8\hk_x^2\hk_z^2)|\hrho_0(\bk)|^2\frac{d^3k}{(2\pi)^3} \nonumber\\
+  &\stackrel{\text{axi.}}{=} \frac{C_{\dd}}{2}\int_{\R^3}(1-9\hk_z^2+22\hk_z^4-16\hk_z^6)|\hrho_0(\bk)|^2\frac{d^3k}{(2\pi)^3}.
+  \end{align}
+  At $C_{\dd}=0$, the inertia-normalized right-hand side of~\eqref{eq:hyperbolic_scissors} (dividing by $I_y^{\rig}$) reduces to $(\omega_\perp+\omega_z)^2$ in the non-interacting harmonic limit and to the squared hydrodynamic scissors frequency $\omega_\perp^2+\omega_z^2$~\cite{GueryOdelin1999} in the kinetic-negligible Thomas--Fermi limit; for \emph{axisymmetric} free-space prolate droplets ($\omega_\perp=\omega_z=0$, $C_{\dd}>0$), $\mathcal{S}_{\dd}[\rho_0]/(-3E_{\dd}[\rho_0])\to 1$ as $\eta[\rho_0]\to 0^+$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We first establish closedness of the quadratic form $q_{\mathrm{BdG}}[w]:=\hbar^{-2}\|\widetilde{L}_+^{1/2}L_-^{1/2}w\|_{L^2}^2$ on $\psi_0^\perp$ (requiring no spectral gap, hence valid for both trapped and free-space states). Since $\rho_0, U_{\dd}*\rho_0\in L^\infty(\R^3)$, $W_0:=g\rho_0+U_{\dd}*\rho_0+\gamma_{\QF}\rho_0^{3/2}-\mu\in L^\infty(\R^3)$, so $L_-=(-\frac{\hbar^2}{2m}\Delta+V)+W_0$ has form domain $\operatorname{Dom}(L_-^{1/2})=\Sigma_V(\R^3)$ with form core $C_c^\infty(\R^3)$. Moreover, the difference $B:=L_+-L_-=2g\rho_0+3\gamma_{\QF}\rho_0^{3/2}+2\psi_0(U_{\dd}*(\psi_0\,\cdot))$ is a bounded self-adjoint operator on $L^2(\R^3)$: by Plancherel and $|\tilde{U}_{\dd}(\bk)|\le\frac{2}{3}C_{\dd}$, $\|2\psi_0(U_{\dd}*(\psi_0 u))\|_{L^2}\le \frac{4}{3}C_{\dd}\|\rho_0\|_\infty\|u\|_{L^2}$, giving
+\[
+  \|B\|_{\mathcal{B}(L^2)} \le M_B := \!\left(2|g|+\frac{4}{3}C_{\dd}\right)\|\rho_0\|_\infty + 3\gamma_{\QF}\|\rho_0\|_\infty^{3/2} < \infty.
+\]
+Hence $\widetilde{B}:=P_\perp B P_\perp$ is bounded self-adjoint on $\psi_0^\perp$ with $\|\widetilde{B}\|\le M_B$, $\operatorname{Dom}(\widetilde{L}_+^{1/2})=\operatorname{Dom}(L_-^{1/2})\cap\psi_0^\perp=\Sigma_V(\R^3)\cap\psi_0^\perp$, and $\operatorname{Dom}(q_{\mathrm{BdG}})=\{w\in\operatorname{Dom}(L_-^{1/2})\cap\psi_0^\perp : L_-^{1/2}w\in\operatorname{Dom}(L_-^{1/2})\cap\psi_0^\perp\}=\operatorname{Dom}(L_-)\cap\psi_0^\perp$. For every $w\in\operatorname{Dom}(L_-)\cap\psi_0^\perp$, setting $u:=L_-^{1/2}w\in\operatorname{Dom}(\widetilde{L}_+^{1/2})$ gives
+\begin{align*}
+  \|L_- w\|_{L^2}^2 &= \|L_-^{1/2}u\|_{L^2}^2 = \|\widetilde{L}_+^{1/2}u\|_{L^2}^2 - \langle u,\widetilde{B}u\rangle \\
+  &\le \hbar^2 q_{\mathrm{BdG}}[w] + M_B\langle w,L_- w\rangle \le \hbar^2 q_{\mathrm{BdG}}[w] + \frac{1}{2}\|L_- w\|_{L^2}^2 + \frac{1}{2}M_B^2\|w\|_{L^2}^2,
+\end{align*}
+so $\frac{1}{2}\|L_- w\|_{L^2}^2 \le \hbar^2 q_{\mathrm{BdG}}[w] + \frac{1}{2}M_B^2\|w\|_{L^2}^2$, and conversely $\hbar^2 q_{\mathrm{BdG}}[w] = \|L_- w\|_{L^2}^2 + \langle u,\widetilde{B}u\rangle \le (1+\frac{M_B}{2})\|L_- w\|_{L^2}^2 + \frac{M_B}{2}\|w\|_{L^2}^2$. Thus the form norm $(q_{\mathrm{BdG}}[w]+\|w\|_{L^2}^2)^{1/2}$ is equivalent to the graph norm of the self-adjoint operator $L_-|_{\psi_0^\perp}$, so $q_{\mathrm{BdG}}$ is densely defined and closed on $\operatorname{Dom}(L_-)\cap\psi_0^\perp$, defining the nonnegative self-adjoint Friedrichs operator $\mathcal{K}_{\mathrm{BdG}}=\hbar^{-2}L_-^{1/2}\widetilde{L}_+ L_-^{1/2}$ on $\psi_0^\perp$ with $\operatorname{Dom}(\mathcal{K}_{\mathrm{BdG}}^{1/2})=\operatorname{Dom}(L_-)\cap\psi_0^\perp$. Because $F\psi_0\in\operatorname{Dom}(L_-)$, $L_-\psi_0=0$, and $L_-(F\psi_0)\in\Sigma_V(\R^3)\cap\psi_0^\perp=\operatorname{Dom}(L_-^{1/2})\cap\psi_0^\perp$, the vector $v:=L_-^{1/2}(P_\perp F\psi_0)$ lies in $\operatorname{Dom}(L_-)\cap\psi_0^\perp=\operatorname{Dom}(q_{\mathrm{BdG}})$ with $L_-^{1/2}v=L_-(F\psi_0)$ and $q_{\mathrm{BdG}}[v]=\hbar^{-2}m_3(F)$; Rayleigh--Ritz with $v\neq 0$ yields~\cite{LippariniStringari1989,PitaevskiiStringari2016}
+\[
+  \hbar^2\omega_{\min}^2(F) \le \frac{m_3(F)}{m_1(F)} = \frac{\langle L_-(F\psi_0), \widetilde{L}_+ L_-(F\psi_0)\rangle}{\langle F\psi_0, L_-(F\psi_0)\rangle}.
+\]
+For each explicit scaling or shear family $\psi_\epsilon=U(\epsilon)\psi_0\in\mathcal{S}_N$ in Parts~(a) and~(c), the closed-form energy $\epsilon\mapsto E[\psi_\epsilon]$ is explicitly $C^2$ near $\epsilon=0$, and the generator hypothesis $L_-(F\psi_0)\in\Sigma_V(\R^3)\cap\psi_0^\perp$ yields $\left.\partial_\epsilon\psi_\epsilon\right|_0 = c_F L_-(F\psi_0)\in\Sigma_V(\R^3)\cap\psi_0^\perp$ (strongly in $\Sigma_V(\R^3)$, via the $C_0$-group Bochner identity $\psi_\epsilon-\psi_0=\int_0^\epsilon U(s)(c_F L_-(F\psi_0))\,ds$); together with $D\mathcal{A}[\psi_0]\equiv 0$ and twice Fr\'echet differentiability of $\mathcal{A}[\psi]=E[\psi]-\mu\|\psi\|_{L^2}^2$ on $\Sigma_V(\R^3)$, expanding $\mathcal{A}[\psi_\epsilon]=E[\psi_\epsilon]-\mu N$ to second order yields $\left.\frac{d^2}{d\epsilon^2}E[\psi_\epsilon]\right|_0 = 2c_F^2\langle L_-(F\psi_0), \widetilde{L}_+ L_-(F\psi_0)\rangle = 2c_F^2 m_3(F)$.
+
+\textbf{Part (a).} For $F_M=r^2$, $L_-(r^2\psi_0)=-\frac{2\hbar^2}{m}\left.\frac{d}{d\epsilon}\psi_{e^\epsilon}\right|_0$ where $\psi_\lambda(\br)=\lambda^{3/2}\psi_0(\lambda\br)\in\mathcal{S}_N$; thus $m_1(r^2)=\frac{2\hbar^2}{m}\langle r^2\rangle$ and $m_3(r^2)=\frac{2\hbar^4}{m^2}\left.\frac{d^2}{d\lambda^2}E[\psi_\lambda]\right|_1$ (using stationarity $2T-2E_{\ext}+3E_{\intt}+\frac{9}{2}E_{\LHY}=0$). Eliminating $E_{\intt}$ gives $10E_{\ext}-2T+\frac{27}{4}E_{\LHY}$, proving~\eqref{eq:monopole}. For $F_Q=r_\perp^2-2z^2$, $\Delta F_Q=0$ and $L_-(F_Q\psi_0)=\frac{4\hbar^2}{m}\left.\frac{d}{d\epsilon}\psi_{e^\epsilon}^{\mathrm{sh}}\right|_0$, yielding $m_1(F_Q)=\frac{2\hbar^2}{m}(\langle r_\perp^2\rangle+4\langle z^2\rangle)$ and $m_3(F_Q)=\frac{8\hbar^4}{m^2}\left.\frac{d^2}{d\sigma^2}E[\psi_\sigma^{\mathrm{sh}}]\right|_1$; Lemma~\ref{lem:master}(b) ($\partial_\sigma^2 h(1,u)=6u(1-u)(1-3u)$) yields~\eqref{eq:quadrupole}. Two-dimensional Rayleigh--Ritz on $\operatorname{span}\{L_-^{1/2}(P_\perp r_\perp^2\psi_0), L_-^{1/2}(P_\perp z^2\psi_0)\}\subset\operatorname{Dom}(q_{\mathrm{BdG}})$ (noting $\nabla(r_\perp^2)\cdot\nabla(z^2)=0$ makes $M$ diagonal) gives $K\mathbf{c}=\omega^2 M\mathbf{c}$.
+
+\textbf{Part (b).} Under $U_\theta\psi_0\in\mathcal{S}_N$, $T,E_{\mathrm{c}},E_{\LHY}$ are $SO(3)$-invariant; differentiating $E_{\ext}[U_\theta\psi_0]$ and $E_{\dd}[U_\theta\psi_0]$ twice under dominated convergence gives $\kappa_{\mathrm{trap}}+\kappa_{\dd}[\rho_0]$. For axisymmetric $\rho_0$, $\int\hk_x^2|\hrho_0|^2=\frac{1}{2}\int(1-\hk_z^2)|\hrho_0|^2$, collapsing $\kappa_{\dd}$ to $-3E_{\dd}$. If $\kappa_{\mathrm{trap}}+\kappa_{\dd}<0$, then $\left.\frac{d^2}{d\theta^2}E[U_\theta\psi_0]\right|_0<0$, contradicting constrained local minimality. For the Thomson--Dirichlet dual formula: (1)~because $W_0\in L^\infty(\R^3)$ makes $L_-$ a bounded perturbation of $-\frac{\hbar^2}{2m}\Delta+V$, $C_c^\infty(\R^3)$ is a form core for $L_-$, and since $L_-\psi_0=0$ and $\phi_{\mathrm{rot}}\in\psi_0^\perp$, shifting $v$ by $c\psi_0$ leaves $2\langle\phi_{\mathrm{rot}},v\rangle-\langle v,L_- v\rangle$ unchanged, so the dual supremum $\Theta_y=2\hbar^2\sup_{v\in\operatorname{Dom}(L_-^{1/2})\cap\psi_0^\perp}(2\langle\phi_{\mathrm{rot}},v\rangle-\langle v,L_- v\rangle)$ coincides with the supremum over $v\in C_c^\infty(\R^3)$. (2)~Conversely, for every $\chi\in C_c^\infty(\R^3)$, $v:=-\frac{m}{\hbar^2}\chi\psi_0$ lies in $\Sigma_V(\R^3)=\operatorname{Dom}(L_-^{1/2})$ and satisfies (by $L_-\psi_0=0$ and integration by parts using $\nabla\cdot(\hat{\mathbf{y}}\times\br)=0$) $2\hbar^2(2\langle\phi_{\mathrm{rot}},v\rangle-\langle v,L_- v\rangle)=m[2\int\rho_0(\hat{\mathbf{y}}\times\br)\cdot\nabla\chi-\int\rho_0|\nabla\chi|^2]$. On the other hand, for every $v\in C_c^\infty(\R^3)$, since $\psi_0\in C^{0,1/2}(\R^3)$ is strictly positive (hence bounded below by a positive constant on the compact set $K=\operatorname{supp}(v)$) and $\nabla\psi_0\in H^1(\R^3)\hookrightarrow L^4(\R^3)$, the quotient $\chi:=-\frac{\hbar^2}{m}v/\psi_0$ lies in $H^1_c(\R^3)$; its standard Friedrichs mollifications $\chi_\varepsilon\in C_c^\infty(\R^3)$ converge to $\chi$ in $H^1(\R^3)\hookrightarrow L^4(\R^3)$ with support in a fixed compact neighborhood $K_1$, so $v_\varepsilon:=-\frac{m}{\hbar^2}\chi_\varepsilon\psi_0\to v$ in $\Sigma_V(\R^3)$ while $\int\rho_0|\nabla\chi_\varepsilon-\nabla\chi|^2\le\|\rho_0\|_\infty\|\nabla\chi_\varepsilon-\nabla\chi\|_{L^2}^2\to 0$ and the linear integral converges on $K_1$ as well. Hence the supremum over $\operatorname{Dom}(L_-^{1/2})\cap\psi_0^\perp$ equals the supremum over $\chi\in C_c^\infty(\R^3)$ identically:
+\[
+  \Theta_y = 2\hbar^2\langle\phi_{\mathrm{rot}},(L_-|_{\psi_0^\perp})^{-1}\phi_{\mathrm{rot}}\rangle = \sup_{\chi\in C_c^\infty(\R^3)} m\!\left[2\int_{\R^3}\rho_0(\hat{\mathbf{y}}\times\br)\cdot\nabla\chi - \int_{\R^3}\rho_0|\nabla\chi|^2\right].
+\]
+Completing the square yields $\Theta_y\le m\langle x^2+z^2\rangle=I_y^{\rig}<\infty$---which automatically places $\phi_{\mathrm{rot}}\in\operatorname{Dom}((L_-|_{\psi_0^\perp})^{-1/2})$---while (3)~testing the smooth radial cutoffs $\chi_R(\br)=\alpha xz\,\zeta(|\br|/R)\in C_c^\infty(\R^3)$ (which satisfy $|\nabla\chi_R(\br)|\le C(1+|\br|)$ uniformly in $R\ge 1$) and taking $R\to\infty$ by dominated convergence with $\langle r^2\rangle<\infty$, then maximizing over $\alpha\in\R$, yields $\Theta_y\ge\Theta_y^{\irrot}$, proving~\eqref{eq:thomson_ncri_inertia}. Because $\theta\mapsto U_\theta\psi_0$ is $C^2$ in $\Sigma_V(\R^3)$ at $\theta=0$ and $\psi_0$ is a critical point of $\mathcal{A}$ ($D\mathcal{A}[\psi_0]\equiv 0$) with $\phi_{\mathrm{rot}}\in\Sigma_V(\R^3)\cap\psi_0^\perp=\operatorname{Dom}(\widetilde{L}_+^{1/2})$, the second derivative along $U_\theta\psi_0$ equals $2\langle\phi_{\mathrm{rot}},\widetilde{L}_+\phi_{\mathrm{rot}}\rangle=\kappa_{\mathrm{trap}}+\kappa_{\dd}[\rho_0]$. Whenever $\phi_{\mathrm{rot}}\not\equiv 0$, $w_{\mathrm{rot}}:=(L_-|_{\psi_0^\perp})^{-1/2}\phi_{\mathrm{rot}}\in\operatorname{Dom}(L_-^{1/2})\cap\psi_0^\perp\setminus\{0\}$ satisfies $L_-^{1/2}w_{\mathrm{rot}}=\phi_{\mathrm{rot}}\in\operatorname{Dom}(L_-^{1/2})\cap\psi_0^\perp$, hence $w_{\mathrm{rot}}\in\operatorname{Dom}(L_-)\cap\psi_0^\perp=\operatorname{Dom}(q_{\mathrm{BdG}})=\operatorname{Dom}(\mathcal{K}_{\mathrm{BdG}}^{1/2})$; substituting $w_{\mathrm{rot}}$ into Rayleigh--Ritz gives $\Theta_y\omega_{\min}^2(L_y)\le 2\langle\phi_{\mathrm{rot}},\widetilde{L}_+\phi_{\mathrm{rot}}\rangle=\kappa_{\mathrm{trap}}+\kappa_{\dd}[\rho_0]$, proving~\eqref{eq:thomson_ncri}.
+
+\textbf{Part (c).} For $F_S=xz$, $\Delta F_S=0$ and $L_-(xz\psi_0)=\frac{\hbar^2}{m}\left.\frac{d}{d\eta}\psi_\eta^{\mathrm{hyp}}\right|_0$ where $\psi_\eta^{\mathrm{hyp}}(x,y,z)=\psi_0(x\cosh\eta-z\sinh\eta,$ $y,$ $-x\sinh\eta+z\cosh\eta)\in\mathcal{S}_N$ has unit Jacobian ($E_{\mathrm{c}}, E_{\LHY}$ constant in $\eta$). Direct differentiation gives $m_1(xz)=\frac{\hbar^2}{2m^2}I_y^{\rig}$, $\left.\partial_\eta^2 T\right|_0 = 4(T_x+T_z)$, $\left.\partial_\eta^2 E_{\ext}\right|_0 = (\omega_\perp^2+\omega_z^2)I_y^{\rig}$, and $\left.\partial_\eta^2 u(\eta)\right|_0 = 2(1-2\hk_z^2)(\hk_x^2+\hk_z^2-8\hk_x^2\hk_z^2)$ for
+\[
+  u(\eta)=\frac{(-k_x\sinh\eta+k_z\cosh\eta)^2}{(k_x\cosh\eta-k_z\sinh\eta)^2+k_y^2+(-k_x\sinh\eta+k_z\cosh\eta)^2},
+\]
+giving~\eqref{eq:hyperbolic_scissors}--\eqref{eq:Sdd_kernel}. For axisymmetric $\rho_0$, $(1-9u+22u^2-16u^3)=1+O(u)$ while $-3(u-\frac{1}{3})=1-3u$, so $\mathcal{S}_{\dd}[\rho_0]/(-3E_{\dd}[\rho_0])\to 1$ as $\eta[\rho_0]\to 0^+$.
+\end{proof}
+
+\section{Theorem~5: Binary Bose--Bose and Dipolar Mixtures}
+\label{sec:binary}
+
+Let $(\psi_1,\psi_2)\in H^1(\R^3)^2$ with particle masses $m_1,m_2>0$, densities $\rho_j=|\psi_j|^2$, and atom numbers $N_j=\|\psi_j\|_{L^2}^2\ge 0$. We denote the binary contact mean-field interaction energy by $E_{\intt}^{\bin}[\psi_1,\psi_2]:=\int_{\R^3}(\frac{g_{11}}{2}\rho_1^2 + g_{12}\rho_1\rho_2 + \frac{g_{22}}{2}\rho_2^2)\,d^3r$. For a two-component dipolar mixture with contact matrix $G_{\mathrm{c}}=\bigl(\begin{smallmatrix}g_{11}&g_{12}\\g_{12}&g_{22}\end{smallmatrix}\bigr)$ and dipole vector $\bd=(d_1,d_2)^T\in\R^2$ ($d_j=\sigma_j\sqrt{C_{\dd,j}}$, $\sigma_1\sigma_2=+1$ parallel, $-1$ antiparallel), the full 3D interaction energy is
+\begin{equation}
+\label{eq:Eint_dip_bin}
+E_{\intt}^{\dip}[\psi_1,\psi_2] := \frac{1}{2}\int_{\R^3}\sum_{i,j=1}^2\!\left[G_{\mathrm{c},ij} + \!\left(\hk_z^2-\frac{1}{3}\right)d_i d_j\right]\hrho_i(\bk)\overline{\hrho_j(\bk)}\,\frac{d^3k}{(2\pi)^3}
+\end{equation}
+on $H^1(\R^3)^2$ (and on $\T^3_{\mathbf{L}}$, $\frac{1}{2|\Omega|}\sum_{\bk\in\Lambda^*\setminus\{\mathbf{0}\}}$ with the same matrix kernel plus any $\bk=\mathbf{0}$ constant depending only on $(N_1,N_2)$), with mean-field energy $E_{\MF}^{\dip}:=T_1+T_2+E_{\intt}^{\dip}$, where in this section $T_j:=\frac{\hbar^2}{2m_j}\|\nabla\psi_j\|_{L^2}^2$ is the kinetic energy of component $j$.
+
+\begin{theorem}[Law 5: Binary Droplet $L^2$ Density-Lock, Atom-Number Floor, and Dipolar-Mixture Trichotomy]
+\label{thm:binary}
+\leavevmode
+\begin{enumerate}
+  \item[\textbf{(a)}] \textbf{Explicit $L^2$ Density-Locking Bound.} For the untrapped binary Bose--Bose functional
+  \begin{equation}
+  \label{eq:E_bin}
+  E_{\bin}[\psi_1,\psi_2] := \sum_{j=1}^2\frac{\hbar^2}{2m_j}\|\nabla\psi_j\|_{L^2}^2 + E_{\intt}^{\bin}[\psi_1,\psi_2] + E_{\LHY}[\rho_1,\rho_2],
+  \end{equation}
+  with $g_{11},g_{22}>0$, $\delta g:=g_{12}+\sqrt{g_{11}g_{22}}<0$, and \emph{any} nonnegative beyond-mean-field term $E_{\LHY}\ge 0$, every nonzero self-bound state ($E_{\bin}\le 0$) satisfies $N_1>0$, $N_2>0$, and
+  \begin{equation}
+  \label{eq:density_lock}
+  \frac{\|\sqrt{g_{11}}\rho_1 - \sqrt{g_{22}}\rho_2\|_{L^2(\R^3)}^2}{\|\sqrt{g_{11}}\rho_1 + \sqrt{g_{22}}\rho_2\|_{L^2(\R^3)}^2} < \frac{|\delta g|}{2\sqrt{g_{11}g_{22}} + |\delta g|}.
+  \end{equation}
+  \item[\textbf{(b)}] \textbf{Explicit Off-Stoichiometry Binding and Stationarity Floors.} Under the hypotheses of Part~(a) ($g_{11},g_{22}>0$, $\delta g<0$) with the 3D Petrov-type LHY model functional $E_{\LHY}=\frac{2}{5}\gamma_{\mathrm{B}}\int_{\R^3}(g_{11}\rho_1+g_{22}\rho_2)^{5/2}d^3r$ ($\gamma_{\mathrm{B}}>0$; reducing to Petrov's near-cancellation ($g_{12}^2\approx g_{11}g_{22}$) equal-mass LHY functional when $m_1=m_2=m$, with $\gamma_{\mathrm{B}}=\frac{4m^{3/2}}{3\pi^2\hbar^3}$~\cite{Petrov2015}, and serving as a model form for $m_1\neq m_2$), every nonzero $(\psi_1,\psi_2)$ with $E_{\bin}\le 0$ obeys (so no such state exists if $N_1=0$ or $N_2=0$)
+  \begin{equation}
+  \label{eq:N_crit_bin}
+  \sqrt{N_1 N_2} > N_{\crit}^{\bin} := \frac{5\sqrt{5}}{3\sqrt{3}\,C_{\mathrm{W3}}}\,\frac{\gamma_{\mathrm{B}}(4g_{11}g_{22})^{5/4}(\hbar^2/\sqrt{m_1 m_2})^{3/2}}{|\delta g|^{5/2}},
+  \end{equation}
+  so that for symmetric equal-mass locked mixtures ($g_{11}=g_{22}=g_0$, $m_1=m_2=m$, $N_1=N_2=N/2$), $2N_{\crit}^{\bin}=N_{\bind}^{\iso}$ from~\eqref{eq:N_bind_iso} with effective single-component couplings $\alpha_{\eff}=|\delta g|/2$ and $\gamma_{\QF}=\gamma_{\mathrm{B}}g_0^{5/2}$; for imbalance $r=N_1/N_2>0$, $N_1+N_2>(\sqrt{r}+r^{-1/2})N_{\crit}^{\bin}$. Every nonzero scaling-stationary binary droplet satisfies $\sqrt{N_1 N_2}>\sqrt{2/3}\,N_{\crit}^{\bin}$.
+  \item[\textbf{(c)}] \textbf{Exact 3D Dipolar-Mixture Mean-Field Stability \& Miscibility Trichotomy.} Define $G(0):=G_{\mathrm{c}}-\frac{1}{3}\bd\bd^T$ with entries $\tilde{g}_{jj}=g_{jj}-\frac{1}{3}d_j^2$, $\tilde{g}_{12}=g_{12}-\frac{1}{3}d_1 d_2$. Then $E_{\MF}^{\dip}$ obeys an exact trichotomy (with the codimension-$1$ borderline $\tilde{g}_{11},\tilde{g}_{22}\ge 0$, $\tilde{g}_{12}=\pm\sqrt{\tilde{g}_{11}\tilde{g}_{22}}$ also satisfying $G(0)\succeq 0$ and global stability $E_{\intt}^{\dip}\ge 0$):
+  \begin{enumerate}
+    \item \emph{Global Miscible Stability ($\tilde{g}_{11}>0$, $\tilde{g}_{22}>0$, $|\tilde{g}_{12}|<\sqrt{\tilde{g}_{11}\tilde{g}_{22}}$, i.e.~$G(0)\succ 0$):} $E_{\intt}^{\dip}\ge 0$ globally on $H^1(\R^3)^2$, and on $\T^3_{\mathbf{L}}$ (for $\brho_1,\brho_2\ge 0$) the uniform miscible state $(e^{i\theta_1}\sqrt{\brho_1},e^{i\theta_2}\sqrt{\brho_2})$ is the unique global minimizer up to independent constant phases on each nonzero component.
+    \item \emph{Immiscible Demixing ($\tilde{g}_{11},\tilde{g}_{22}\ge 0$, $\tilde{g}_{12}>\sqrt{\tilde{g}_{11}\tilde{g}_{22}}$):} Still globally bounded below on $H^1(\R^3)^2$ ($E_{\intt}^{\dip}\ge 0$), yet on $\T^3_{\mathbf{L}}$ at fixed positive mean densities $\brho_1>0,\brho_2>0$ and sufficiently large $L_\perp^{\max}:=\max(L_x,L_y)$, out-of-phase $z$-uniform modulations strictly lower the energy below the uniform state (recovering the homogeneous miscibility boundaries and parallel/antiparallel shifts of Lee \emph{et al.}~\cite{Lee2021}, Eqs.~(15)--(18): relative to antiparallel dipoles $d_1 d_2<0$, parallel dipoles $d_1 d_2>0$ raise the immiscibility threshold by $\frac{2}{3}|d_1 d_2|$---preserving the full upper boundary $g_{12}=\sqrt{g_{11}g_{22}}$ for equal dipolarities $\varepsilon_{\dd,1}=\varepsilon_{\dd,2}$, where $\varepsilon_{\dd,j}:=C_{\dd,j}/(3g_{jj})$---while shifting collapse rightward).
+    \item \emph{Pure Mean-Field Collapse Regime ($\tilde{g}_{11}<0$, or $\tilde{g}_{22}<0$, or $\tilde{g}_{jj}\ge 0$ with $\tilde{g}_{12}<-\sqrt{\tilde{g}_{11}\tilde{g}_{22}}$):} $\inf_{\|\psi_j\|_2^2=N_j} E_{\MF}^{\dip}[\psi_1,\psi_2]=-\infty$ for \emph{every} $N_1>0, N_2>0$ (while for an empty component, when $N_2=0, N_1>0$ collapse occurs iff $\tilde{g}_{11}<0$, and symmetrically when $N_1=0, N_2>0$ collapse occurs iff $\tilde{g}_{22}<0$; hence the pure mean-field functional on $H^1(\R^3)^2$ admits no global minimizer (nor any constrained local minimizer in free space $H^1(\R^3)^2$, since scaling $E_{\MF}^{\dip}(\lambda)=\lambda^2 T+\lambda^3 E_{\intt}^{\dip}$ gives $(E_{\MF}^{\dip})''(1)=-2T<0$ at every scaling-stationary point); mean-field collapse is arrested (global boundedness below restored at fixed $(N_1,N_2)$), for instance, by adding a coercive Petrov-type beyond-mean-field term $\frac{2}{5}\gamma_{\mathrm{B}}\int(g_{11}\rho_1+g_{22}\rho_2)^{5/2}d^3r$ with $\gamma_{\mathrm{B}}>0$ and strictly positive $g_{11},g_{22}>0$ (without by itself guaranteeing self-bound binary droplet existence at arbitrary $(N_1,N_2)$), whose $\lambda^{9/2}$ scaling overtakes the $\lambda^3$ mean-field attraction, whereas if e.g.\ $g_{11}=0$ and $d_1>0$, then $(g_{22}\rho_2)^{5/2}$ does not penalize concentrating component~1).
+  \end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\textbf{Part (a).} Since $T=T_1+T_2>0$ and $E_{\LHY}\ge 0$, $E_{\bin}\le 0$ forces $E_{\intt}^{\bin}<0$. Setting $A:=\sqrt{g_{11}}\rho_1\ge 0$, $B:=\sqrt{g_{22}}\rho_2\ge 0$ ($A+B\not\equiv 0$) and using $4AB=(A+B)^2-(A-B)^2$ yields
+\[
+  E_{\intt}^{\bin} = \left(\frac{1}{2}+\frac{|\delta g|}{4\sqrt{g_{11}g_{22}}}\right)\|A-B\|_{L^2}^2 - \frac{|\delta g|}{4\sqrt{g_{11}g_{22}}}\|A+B\|_{L^2}^2 < 0,
+\]
+proving~\eqref{eq:density_lock}; $N_1=0$ or $N_2=0$ would give ratio $1$, contradicting~\eqref{eq:density_lock}.
+
+\textbf{Part (b).} For any nonzero $(\psi_1,\psi_2)$ with either $E_{\bin}\le 0$ or isotropic scaling stationarity ($2T + 3E_{\intt}^{\bin} + \frac{9}{2}E_{\LHY}=0$), one has $E_{\intt}^{\bin}<0$ (since $T, E_{\LHY}>0$). Because $E_{\intt}^{\bin}\ge -|\delta g|I_{12}$ with $I_{12}:=\int\rho_1\rho_2$, this forces $I_{12}>0$ (hence $N_1,N_2>0$) and $I_{\LHY}:=\int(g_{11}\rho_1+g_{22}\rho_2)^{5/2}>0$. Isotropic scaling gives $(|\delta g|I_{12})^5\ge\frac{125}{27}\gamma_{\mathrm{B}}^2 T^3 I_{\LHY}^2$ (and $\frac{2}{3}$ of this at stationarity). Cauchy--Schwarz + 3D Weinstein + AM--GM ($2\sqrt{T_1 T_2}\le T$) yield $I_{12} \le C_{\mathrm{W3}}(N_1 N_2)^{1/4}(\sqrt{m_1 m_2}/\hbar^2)^{3/2}T^{3/2}$. Pointwise AM--GM $g_{11}\rho_1+g_{22}\rho_2\ge 2\sqrt{g_{11}g_{22}\rho_1\rho_2}$ and H\"older $(3,3/2)$ on $I_{12}=\int(\rho_1\rho_2)^{1/6}(\rho_1\rho_2)^{5/6}$ yield $I_{12}\le (N_1 N_2)^{1/6}(4g_{11}g_{22})^{-5/6}I_{\LHY}^{2/3}$. Combining the square of the first with the cube of the second cancels $T^3 I_{\LHY}^2$ and gives~\eqref{eq:N_crit_bin} strictly (simultaneous equality would require both 3D Weinstein saturation by a radially decreasing $Q_{3\mathrm{D}}$ and H\"older equality by a profile constant on its support, which is impossible for nonzero $H^1$ states).
+
+\textbf{Part (c).} Since $\hk_z^2\bd\bd^T\succeq 0$, $G(\hk_z^2):=G_{\mathrm{c}}+(\hk_z^2-\frac{1}{3})\bd\bd^T\succeq G(0)$ pointwise, giving Case~1 (and the borderline $G(0)\succeq 0$) immediately; on $\T^3_{\mathbf{L}}$, $E_{\MF}^{\dip}[\psi_1,\psi_2]-E_{\MF}^{\dip}[\sqrt{\brho_1},\sqrt{\brho_2}]\ge T_1+T_2\ge 0$, so equality forces $T_1=T_2=0$ and hence constant phases $(e^{i\theta_1}\sqrt{\brho_1}, e^{i\theta_2}\sqrt{\brho_2})$. In Case~2, rewriting~\eqref{eq:Eint_dip_bin} as
+\[
+  E_{\intt}^{\dip} = \frac{1}{2}\int_{\R^3}\!\left(\tilde{g}_{11}\rho_1^2 + 2\tilde{g}_{12}\rho_1\rho_2 + \tilde{g}_{22}\rho_2^2\right)d^3r + \frac{1}{2}\int_{\R^3}\hk_z^2|d_1\hrho_1+d_2\hrho_2|^2\frac{d^3k}{(2\pi)^3} \ge 0
+\]
+proves global boundedness below on $H^1(\R^3)^2$, while on $\T^3_{\mathbf{L}}$ at fixed $\brho_1,\brho_2>0$, taking a negative eigenvector $\bv=(v_1,v_2)^T$ ($v_1 v_2<0$, $\bv^T G(0)\bv<0$) and testing $\psi_j(x):=\sqrt{\brho_j + \epsilon v_j\cos(2\pi x/L_x)}$ with $0<|\epsilon|<\min_j(\brho_j/|v_j|)$ gives $\hk_z=0$ identically and $\Delta E/|\Omega| = \frac{\epsilon^2}{4}[\frac{\hbar^2}{4}(\frac{2\pi}{L_x})^2(\frac{v_1^2}{m_1\brho_1}+\frac{v_2^2}{m_2\brho_2}) + \bv^T G(0)\bv] + O(\epsilon^4) < 0$ for sufficiently large $L_x$ (and symmetrically along $y$ for large $L_y$, hence whenever $L_\perp^{\max}=\max(L_x,L_y)$ is sufficiently large). In Case~3, there exists $\bv\in[0,\infty)^2\setminus\{\mathbf{0}\}$ with $\bv^T G(0)\bv<0$ (taking $(1,0)$ if $\tilde{g}_{11}<0$, $(0,1)$ if $\tilde{g}_{22}<0$, $(\tilde{g}_{22}^{1/2},\tilde{g}_{11}^{1/2})$ if $\tilde{g}_{11},\tilde{g}_{22}>0$, and if at least one $\tilde{g}_{jj}=0$ and $\tilde{g}_{12}<0$: $(1,\delta)$ with tiny $\delta>0$ whenever $\tilde{g}_{11}=0,\tilde{g}_{22}\ge 0$---covering both $\tilde{g}_{22}>0$ and $\tilde{g}_{11}=\tilde{g}_{22}=0$---or $(\delta,1)$ when $\tilde{g}_{22}=0,\tilde{g}_{11}>0$). Choose $\varepsilon>0$ with $\varepsilon v_j\le N_j$ and take a compactly supported prolate profile $\phi_\Lambda\in C_c^\infty(\R^3)$ ($\|\phi_\Lambda\|_{L^2}^2=1$, small axial fraction $\eta[\phi_\Lambda^2]$ so $\bv^T G(\eta[\phi_\Lambda^2])\bv < \frac{1}{2}\bv^T G(0)\bv < 0$). Setting $\psi_j^{(\lambda)}(\br) := \sqrt{\varepsilon v_j}\,\lambda^{3/2}\phi_\Lambda(\lambda\br) + \sqrt{N_j-\varepsilon v_j}\,\chi_j(\br-\br_0)$ with smooth fixed compactly supported remainders $\chi_j\in C_c^\infty(\R^3)$ normalized to $\|\chi_j\|_{L^2}^2=1$ and centered at $\br_0$ disjoint from $\operatorname{supp}(\phi_\Lambda(\lambda\cdot))$ for all $\lambda\ge 1$, the kinetic energy is $O(\lambda^2)$, the concentrating self-interaction is $\frac{1}{2}\varepsilon^2\lambda^3\|\phi_\Lambda^2\|_{L^2}^2\bv^T G(\eta[\phi_\Lambda^2])\bv\to -\infty$, and the nonlocal dipolar cross-interaction between concentrating and fixed remainder densities is bounded via Plancherel + Cauchy--Schwarz by $O(\|\rho_{\mathrm{conc}}\|_{L^2}\|\rho_{\mathrm{rem}}\|_{L^2}) = O(\lambda^{3/2})\ll O(\lambda^3)$, driving $E_{\MF}^{\dip}[\psi_1^{(\lambda)},\psi_2^{(\lambda)}]\to-\infty$. (When $N_2=0, N_1>0$, setting $\psi_2\equiv 0$ leaves $E_{\intt}^{\dip}[\psi_1,0]=\frac{1}{2}\int(\tilde{g}_{11}+\hk_z^2 d_1^2)|\hrho_1|^2\frac{d^3k}{(2\pi)^3}$, which is nonnegative iff $\tilde{g}_{11}\ge 0$ and unbounded below via prolate rescaling $\phi_\Lambda$ iff $\tilde{g}_{11}<0$; the case $N_1=0, N_2>0$ is symmetric.)
+\end{proof}
+
+\section{Numerical Corroboration and Experimental Comparisons}
+\label{sec:numerics}
+
+To test key quantitative predictions across all five variational laws---specifically droplet binding thresholds and kinetic prolateness (Law~1), pancake-vs-contact mean-field continuation stability trends (Law~2), periodic high-density uniformity vs.\ low-density modulation (Law~3), real-time collective scissors/monopole frequencies and axisymmetric compass stiffness (Law~4), and asymmetric binary $L^2$ density locking (Law~5)---we solved the 3D eGPE in double precision on 3D Cartesian grids. For free-space droplets and trapped condensates, we used zero-padded FFTs with the spherical-cutoff dipolar kernel $\tilde{U}_{\dd}(\bk) = C_{\dd}(\hk_z^2-\frac{1}{3})[1 + 3\cos(k R_c)/(k R_c)^2 - 3\sin(k R_c)/(k R_c)^3]$~\cite{Ronen2006,Bao2010} (cutoff radius $R_c = 0.48\min(P_x L_x, P_z L_z)$ on padded grid $P_x N_x\times P_x N_x\times P_z N_z$); for Law~2 trapped mean-field equilibria we used safeguarded Barzilai--Borwein $(V+K)$-preconditioned Sobolev gradient flow with strict Derrick, shear, and gradient-residual acceptance criteria; for periodic Law~3 states we used 3D periodic FFT frozen-potential split-step imaginary-time relaxation followed by discrete finite-grid Barzilai--Borwein Sobolev gradient polishing to strict gradient convergence; for Law~4 dynamics we used time-splitting Fourier propagation after small phase kicks ($\epsilon_{xz}=0.004$, $\epsilon_M=0.002$) over long windows $T_{\mathrm{tot}}=80\text{--}180$ (nominal frequency bin $\Delta\omega = 2\pi/T_{\mathrm{tot}}\approx 0.035\text{--}0.079$, Hann-windowed with $8\times$ zero-padding); and for Law~5 binary droplets we used exact-gradient 3D FFT L-BFGS-B minimization on the mass-constrained sphere. Alongside these direct 3D eGPE tests, we separate two distinct experimental roles: (a)~\emph{qualitative and consistency comparisons} against inhomogeneous trapped datasets from Koch \emph{et al.}~($^{52}\mathrm{Cr}$ pancake traps)~\cite{Koch2008}, Schmitt \emph{et al.}~($^{164}\mathrm{Dy}$ droplets)~\cite{Schmitt2016}, Ferrier-Barbut \emph{et al.}~($^{164}\mathrm{Dy}$ droplet scissors)~\cite{FerrierBarbut2018}, Tanzi \emph{et al.}~($^{162}\mathrm{Dy}$ supersolid scissors and non-classical rotational inertia, NCRI)~\cite{Tanzi2021,Tanzi2021Data}, and Biagioni \emph{et al.}~($^{162}\mathrm{Dy}$ Josephson superfluid fraction)~\cite{Biagioni2024,Biagioni2024Data}; and (b)~\emph{predictive evaluations} at published $^{39}\mathrm{K}$ mixture scattering lengths~\cite{Cabrera2018,Semeghini2018,Ferioli2020} awaiting direct measurement of the global $L^2$ density mismatch. Note that while our analytical bounds hold in the untruncated continuum functional, numerical free-space droplets employ a finite spherical cutoff $R_c$ (which introduces small cutoff/relaxation residuals in virial and compass diagnostics) and experimental comparisons involve inhomogeneous trapped systems rather than idealized homogeneous boxes.
+
+\subsection{Law~1: Critical-Mass Corridor, Kinetic Prolateness, and \texorpdfstring{$^{164}\mathrm{Dy}$}{164Dy} Droplets}
+
+We computed finite-grid localized-branch estimates of the 3D eGPE self-binding threshold $N_{\bind}(\varepsilon_{\dd}) := \inf\{N>0 : E_0(N)<0\}$ (the $N_c$ of Corollary~\ref{cor:triay}) via bisection on the localized droplet branch ($E<0$ vs.\ $E>0$, bisection half-width $\le 0.35$) across $\varepsilon_{\dd}\in\{4.00, 3.00, 2.00,$ $1.60, 1.45, 1.35\}$ in Petrov's dimensionless units ($\hbar=m=1$, $\alpha_{\eff}=3$, $\gamma_{\QF}=5/2$, where $N_{\bind}^{\iso}\approx 16.9418$) on $64\times 64\times 128$ grids ($2\times$-padded, $L_x\in[28.9, 56.4]$, $L_z\in[34.0, 66.4]$). We report no grid-refinement sweep for these bisection boxes. Comparing their axial half-lengths $L_z/2$ with the tall-box droplet $\sigma_z$ below gives a rough scale ratio $L_z/(2\sigma_z)\approx 2.1$, which can introduce a box-truncation shift of a few percent, and localized-branch bisection provides finite-grid estimates rather than an independent proof of the continuum global critical mass. Independently, we relaxed six deeply self-bound free-space droplets on tall asymmetric zero-padded grids ($56\times 56\times 160$, $L_x\in[36,60]$, $L_z\in[96,176]$, $3\times 3\times 2$ padding) to eliminate domain-boundary truncation (edge-to-peak density ratio $\le 1.50\times 10^{-9}$ across all six cases). Table~\ref{tab:law1_num} and Figure~\ref{fig:law1} summarize the results (defining transverse/axial rms widths $\sigma_r:=\sqrt{\langle r_\perp^2\rangle/(2N)}$ and $\sigma_z:=\sqrt{\langle z^2\rangle/N}$; Triay-unit conversions $\lambda_c=2\sqrt{2}g^{5/2}N_{\bind}/\gamma_{\QF}$ are computed from unrounded bisection midpoints, and corridor endpoints are rounded outward conservatively).
+
+\begin{table}[!htbp]
+\centering
+\caption{3D Fourier-spectral eGPE tests of Theorem~\ref{thm:droplet} and Corollary~\ref{cor:triay} across $\varepsilon_{\dd}\in[1.35,4.00]$ ($\hbar=m=1$, $\alpha_{\eff}=3$, $\gamma_{\QF}=5/2$). Columns 2--4 report finite-grid localized-branch bisection estimates $N_{\bind}$ (bisection half-width $\le 0.35$ on $64\times 64\times 128$ grids, rough $L_z/(2\sigma_z)\approx 2.1$ vs.\ tall-box $\sigma_z$; no grid-refinement sweep) and their Triay-unit equivalent $\lambda_c=2\sqrt{2}g^{5/2}N_{\bind}/\gamma_{\QF}$ (from unrounded $N_{\bind}$) inside outward-rounded corridors $[\lambda_{\bind}^{\dip},\lambda_G]$; columns 5--9 report separate isolated tall-box free-space droplets ($E<0$, edge/peak $\le 1.50\times 10^{-9}$, relative shear residuals $2.99\%\text{--}4.07\%$, cutoff Derrick $3.33\%\text{--}4.56\%$, untruncated Derrick $4.04\%\text{--}5.16\%$).}
+\label{tab:law1_num}
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$\varepsilon_{\dd}$ & $N_{\bind}$ & $\lambda_c$ (3D eGPE) & Corridor $[\lambda_{\bind}^{\dip},\,\lambda_G]$ & $N$ (drop) & $E$ & $T_z/T$ & $\sigma_z/\sigma_r$ & $\mathcal{Q}_{\dd}/\mathcal{Q}_{\mathrm{BD}}$ \\
+\midrule
+$4.00$ & $108.72$ & $123.00$ & $[19.16,\, 143.26]$ & $146.77$ & $-3.1820$ & $0.02230$ & $5.09$ & $0.7426$ \\
+$3.00$ & $117.76$ & $367.13$ & $[52.81,\, 427.64]$ & $158.97$ & $-3.4888$ & $0.01931$ & $5.54$ & $0.7491$ \\
+$2.00$ & $142.66$ & $2{,}515.91$ & $[298.79,\, 2{,}933.77]$ & $192.58$ & $-4.3336$ & $0.01342$ & $6.79$ & $0.7636$ \\
+$1.60$ & $171.90$ & $10{,}871.82$ & $[1{,}072.02,\, 12{,}714.10]$ & $232.06$ & $-5.2986$ & $0.00935$ & $8.27$ & $0.7774$ \\
+$1.45$ & $194.17$ & $25{,}209.60$ & $[2{,}223.38,\, 29{,}506.21]$ & $262.13$ & $-6.0555$ & $0.00736$ & $9.40$ & $0.7864$ \\
+$1.35$ & $218.36$ & $53{,}138.39$ & $[4{,}255.94,\, 62{,}064.69]$ & $294.78$ & $-6.9395$ & $0.00588$ & $10.60$ & $0.7943$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig1_droplet_law1.pdf}
+\caption{\textbf{Law~1 numerical tests and $^{164}\mathrm{Dy}$ consistency comparison.} (a)~Two-sided critical-mass corridor in Triay's dimensionless units vs.\ $\varepsilon_{\dd}-1$: Theorem~\ref{thm:droplet}(c) anisotropic floor $\lambda_{\bind}^{\dip}$ (solid blue), Theorem~\ref{thm:droplet}(b) isotropic floor (dotted green, $\approx 1.91\times$ sharper than the corrected sharp $L^6$-Sobolev bound and $\approx 10.03\times$ above Triay~\cite{Triay2019} Eq.~(10), dot-dashed gray), Corollary~\ref{cor:triay} Gaussian upper bound $\lambda_G$ (dashed orange, correcting Triay Eq.~(11)), and 3D eGPE thresholds (open circles). (b)~Conditional species-independent physical floor $N_{\bind}^{\mathrm{phys}}(\varepsilon_{\dd})$ compared for consistency against the measured $^{164}\mathrm{Dy}$ Fig.~4 evaporation-threshold band of Schmitt \emph{et al.}~\cite{Schmitt2016} ($\varepsilon_{\dd}\in[1.91,2.10]$, $N_c\approx 505\text{--}985$, read visually from Fig.~4); inset confirms strict kinetic prolateness $T_z/T \ll 1/3$ across all six tall-box 3D droplets.}
+\label{fig:law1}
+\end{figure}
+
+Every numerical threshold sits strictly inside the Corollary~\ref{cor:triay} corridor (at $\approx 85.4\%\text{--}85.9\%$ of $\lambda_G$, reflecting the modest energetic advantage of non-Gaussian flat-top cores over pure Gaussians). Between $\varepsilon_{\dd}=1.45$ and $1.35$, the two-point local Petrov-unit log-slope is $\approx -0.467$ (corresponding to $\approx -2.967$ in normalized Triay scaling $\lambda_c(\varepsilon_{\dd})$, qualitatively consistent with the $(\varepsilon_{\dd}-1)^{-3}$ corridor without resolving the logarithmic factor at finite $\delta$). Across all six tall-box droplets, $T_z/T$ decreases monotonically from $0.02230$ to $0.00588$---far below the universal $1/3$ ceiling---while the spatial aspect ratio grows from $\sigma_z/\sigma_r=5.09$ to $10.60$ and the Bhatia--Davis ratio $\mathcal{Q}_{\dd}/\mathcal{Q}_{\mathrm{BD}}$ stays cleanly in $[0.7426, 0.7944]\le 1$ (maximum $0.79431363$; relative shear residual $|T_\perp-2T_z-\mathcal{Q}_{\dd}|/\mathcal{Q}_{\dd} \le 4.1\%$; relative Derrick residual $|2T+3E_{\intt}+\frac{9}{2}E_{\LHY}|/T$ is $3.33\%\text{--}4.56\%$ ($\le 4.6\%$) using the cutoff dipolar energy $E_{\dd}^{(R_c)}$ and $4.05\%\text{--}5.15\%$ ($\le 5.2\%$) when reconstructing the untruncated zero-mode-excluded dipolar energy $-\kappa_{\dd}/3$, with $|E_{\dd}^{(R_c)} + \kappa_{\dd}/3|/|E_{\dd}^{(R_c)}|\le 5.80\times 10^{-4}$, indicating that these $3\%\text{--}5\%$ tall-box virial residuals stem primarily from finite-grid discretization, relaxation, or time-step error rather than the spherical cutoff alone). As an experimental consistency check for physical $^{164}\mathrm{Dy}$ ($a_{\dd}=131\,a_0$), the measured critical droplet evaporation band of Schmitt \emph{et al.}~\cite{Schmitt2016} (Fig.~4: $B=6.469\text{--}6.780\text{ G}$, $\varepsilon_{\dd}\in[1.91,2.10]$ under their model-dependent best-fit background scattering length $a_{\mathrm{bg}}=62.5\,a_0$, with the plotted band $N_c\approx 505\text{--}985$ read visually from Fig.~4 of~\cite{Schmitt2016} rather than taken from a printed table, and where residual excitations and losses distinguish the experimental evaporation threshold from an idealized $T=0$ zero-energy variational threshold) lies well above the conditional species-independent floor $N_{\bind}^{\mathrm{phys}}(\varepsilon_{\dd})$ ($\approx 124.8$ at $\varepsilon_{\dd}=1.91$, $\approx 106.9$ at $2.00$, and $\approx 91.9$ at $2.10$; conservative one-decimal floors $124.8$, $106.8$, and $91.8$).
+
+\subsection{Law~2: Pancake-Trap Metastability vs.\ Contact Collapse and \texorpdfstring{$^{52}\mathrm{Cr}$}{52Cr} Traps}
+
+To test the pancake-vs-contact dichotomy of Theorem~\ref{thm:pancake} numerically, we mapped the operational mean-field ($\gamma_{\QF}=0$) continuation stability limit $N_c(\kappa)$ at fixed mean trap frequency $\bar{\omega}=1$ across nine aspect ratios $\kappa=\omega_z/\omega_\perp\in\{0.25, 0.5, 1, 2, 4, 6, 8, 12, 16\}$ for three interactions: pure dipolar ($g=0, C_{\dd}=3$), supercritical dipolar ($\varepsilon_{\dd}=2$, $g=0.5, C_{\dd}=3$), and an attractive contact negative control ($g=-1, C_{\dd}=0$). Each accepted lower-endpoint localized 3D equilibrium was required to pass strict finite-grid solver acceptance criteria (relative Derrick residual $\le 8\times 10^{-3}$, cutoff-consistent shear residual $\le 8\times 10^{-3}$, normalized gradient residual $r := \|H\psi-\mu\psi\|_{L^2}/(\sqrt{N}\max(1,|\mu|)) \le 5\times 10^{-4}$, and $E>0$ for all attractive-contact states), while upper endpoints were classified operationally by solver collapse or failure to satisfy these criteria (rather than via an independent constrained-Hessian eigenvalue computation); across all 27 accepted lower-endpoint equilibria, the observed worst-case residuals are Derrick $\le 6.4\times 10^{-3}$, shear $\le 3.2\times 10^{-3}$, normalized gradient residual $r \le 3.4\times 10^{-4}$ (max $3.301\times 10^{-4}$, corresponding to an unnormalized $L^2$ residual $\|H\psi-\mu\psi\|_{L^2}\approx 0.214$ at $\varepsilon_{\dd}=2,\kappa=6$; we distinguish this finite-grid normalized convergence diagnostic from both unnormalized $L^2$ residuals and continuum accuracy), and edge-to-peak density $\le 2.6\times 10^{-8}$ (note that the widest pancake grids expand up to $L_x=96$ on $N_x=64$, transverse spacing $\Delta x=1.5$ at $\varepsilon_{\dd}=2,\kappa=16$, so these curves serve as operational continuation diagnostics rather than resolved continuum Hessian stability boundaries). Figure~\ref{fig:law2} displays the sharp opposite-sign trend alongside the analytical reference slopes.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig2_pancake_law2.pdf}
+\caption{\textbf{Law~2 pancake metastability vs.\ contact collapse.} (a)~Normalized operational mean-field continuation stability limit $N_c(\kappa)/N_c(1)$ at fixed $\bar{\omega}=1$ (all 27 accepted lower-endpoint equilibria satisfying observed Derrick residual $\le 6.4\times 10^{-3}$, shear residual $\le 3.2\times 10^{-3}$, normalized gradient residual $r := \|H\psi-\mu\psi\|_{L^2}/(\sqrt{N}\max(1,|\mu|)) \le 3.4\times 10^{-4}$, edge/peak $\le 2.6\times 10^{-8}$) for pure dipolar ($77.7\times$ rise over $\kappa=1\to 16$; $82.8\times$ over $0.25\to 16$), supercritical dipolar $\varepsilon_{\dd}=2$ ($128.9\times$ rise over $\kappa=1\to 16$; $136.5\times$ over $0.25\to 16$), and attractive contact negative control (falling to $0.688\times$ over $\kappa=1\to 16$), plotted alongside arbitrarily normalized Theorem~\ref{thm:pancake} reference slope guides ($\kappa^{+1/15}$ sufficient dipolar barrier floor; $\kappa^{-1/3}$ contact Gaussian collapse criterion) and the Koch \emph{et al.}~\cite{Koch2008} $^{52}\mathrm{Cr}$ trap aspect ratios within the plotted axis range (five diamonds, $\kappa\in\{0.28,1.0,2.6,6.0,10.0\}$; the sixth trap $\kappa=0.11$ lies to the left of the panel range). (b)~Explicit $\omega_z$-independent transverse-kinetic barrier $f_c(t)=t+\frac{1}{4t}-c\,t^{3/2}$ illustrating the interior 3D local-minimizer well trapped behind $t_{\max}(c)>5/2$ despite global unboundedness below.}
+\label{fig:law2}
+\end{figure}
+
+For the pure dipolar gas ($g=0$), the continuation limit $N_c$ climbs monotonically by $82.8\times$ from $16.47$ ($\kappa=0.25$) through $17.56$ ($\kappa=1$) to $1363.55$ ($\kappa=16$, a $77.7\times$ gain over the spherical trap), with dipolar energy $E_{\dd}$ flipping from attractive ($-14.62$ at $\kappa=0.25$ and $-5.04$ at $\kappa=2$) to strictly repulsive ($+4.15$ at $\kappa=4$, rising to $+4257.18$ at $\kappa=16$). For $\varepsilon_{\dd}=2$, all nine aspect ratios converge without boundary truncation (edge/peak $\le 2.6\times 10^{-8}$), climbing $136.5\times$ from $49.40$ ($\kappa=0.25$) through $52.31$ ($\kappa=1$) and $804.50$ ($\kappa=4$) to $6742.65$ ($\kappa=16$, a $128.9\times$ gain over the spherical trap). By direct contrast, the attractive contact negative control peaks at the spherical trap ($N_c=7.227$ at $\kappa=1$, with $E=+8.440>0$ and Derrick residual $1.96\times 10^{-5}$, matching the continuum Ruprecht threshold $\approx 7.22$) and decreases monotonically across all pancake geometries to $4.971$ at $\kappa=16$ (falling to $0.688\times$ its spherical value, a $31.2\%$ decrease, with $E\in[+8.44, +16.49]>0$ and edge/peak $\le 3.5\times 10^{-11}$ throughout). Note that these operational continuation curves test the qualitative opposite-sign stability dichotomy rather than measuring the asymptotic $\kappa^{+1/15}$ lower exponent or directly simulating the specific $a_z$-scale Gaussian initial-data collapse of Theorem~\ref{thm:pancake}(c). Experimentally, these trends align qualitatively with the six $^{52}\mathrm{Cr}$ traps of Koch \emph{et al.}~\cite{Koch2008} ($a_{\dd}=15\,a_0$, $N\approx 20{,}000$, $\kappa\in\{0.11, 0.28, 1.0, 2.6, 6.0, 10.0\}$ at $\bar{\omega}/2\pi=480\text{--}730\text{ Hz}$), where isotropic confinement collapses at $a_{\crit}\approx 15\,a_0$ ($\varepsilon_{\dd}\approx 1$) while strong pancake confinement ($\kappa=10$) stabilizes a purely dipolar condensate down to $a_{\crit}\approx 0$ (supporting the qualitative pancake-stabilization trend without measuring the asymptotic $+1/15$ exponent).
+
+\subsection{Law~3: Periodic Global Uniformity Threshold and \texorpdfstring{$^{162}\mathrm{Dy}$}{162Dy} Josephson Superfluid Fraction}
+
+On a periodic 3D torus $\T^3_{\mathbf{L}}$ of volume $|\Omega|=3072$ ($L_x=24, L_y=8, L_z=16$ on a $64\times 24\times 48$ grid) normalized so the supercritical equilibrium density is $\rho_{\eq}=1.0$ ($\hbar=m=1$, $\varepsilon_{\dd}=1.45$, $g=20/3$, $C_{\dd}=29$, $\alpha_{\eff}=3$, $\gamma_{\QF}=5/2$; infinite-volume long-wavelength Bogoliubov spinodal $\rho_{\spin}=\frac{16}{25}\rho_{\eq}=0.64$), we relaxed four distinct strongly modulated initial seeds---three $z$-independent states (a stripe pattern modulated along $x$, a crystal in the $xy$-plane, and a single slab in $x$) plus one genuinely 3D crystal that is also modulated along $z$---independently across 13 mean densities $\brho\in[0.30, 1.20]$ at $\varepsilon_{\dd}=1.45$, together with three subcritical negative-control densities $\brho\in\{0.40, 0.70, 1.00\}$ (measured in the same reference density units $\rho_{\mathrm{ref}}=1.0$) at $\varepsilon_{\dd}=0.90$ ($g=2$, $C_{\dd}=5.4$, $\gamma_{\QF}=5/2$) (64 individual seed relaxations, each converged by frozen-potential split-step imaginary-time relaxation followed by discrete finite-grid Barzilai--Borwein Sobolev gradient polishing to finite-grid normalized Hamiltonian gradient residual $r := \|H\psi-\mu\psi\|_{L^2}/(\sqrt{N}\max(1,|\mu|)) \le 8.4\times 10^{-10}$, distinct from unnormalized $L^2$ residuals---which reach $2.54\times 10^{-7}$ at $\brho=0.72$---and from continuum accuracy; Figure~\ref{fig:law3}(a) plots the lowest-energy converged state at each density).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig3_supersolid_law3.pdf}
+\caption{\textbf{Law~3 periodic uniformity tests and $^{162}\mathrm{Dy}$ Leggett/Josephson comparison.} (a)~Lowest-energy converged periodic 3D eGPE states on $\T^3_{(24,8,16)}$ at $\varepsilon_{\dd}=1.45$ ($\rho_{\eq}=1.0$, infinite-volume spinodal $\rho_{\spin}=0.64$; shaded ``Thermo.\ metastable'' band indicates the thermodynamic-limit $L_\perp^{\min}\to\infty$ window, whereas on this finite box Theorem~\ref{thm:supersolid}(c)(1) certifies global uniformity at $\brho=0.98$): a lower-energy slab-modulated state survives strictly above the spinodal at $\brho=0.72$, while all four high-contrast seeds (including the 3D crystal, normalized gradient residual $r := \|H\psi-\mu\psi\|_{L^2}/(\sqrt{N}\max(1,|\mu|)) \le 8.4\times 10^{-10}$) relax to uniformity across $\brho\in[0.80, 1.20]$ ($C\le 1.0\times 10^{-10}$; for $\brho\ge 1.00$, $C\le 1.4\times 10^{-11}$) and across all subcritical $\varepsilon_{\dd}=0.90$ controls (gray triangles, plotted in the same reference density units $\rho_{\mathrm{ref}}=1.0$). (b)~Primary and secondary $^{162}\mathrm{Dy}$ Josephson superfluid-fraction measurements of Biagioni \emph{et al.}~\cite{Biagioni2024,Biagioni2024Data} alongside their published companion 3D eGPE Josephson curve (black squares) and Leggett-bound band (shaded), whose upper curve $f_s^{\Leg,+}$ illustrates Theorem~\ref{thm:supersolid}(c)(2) in an inhomogeneous trapped supersolid.}
+\label{fig:law3}
+\end{figure}
+
+Three quantitative signatures corroborate Theorem~\ref{thm:supersolid}:
+\begin{enumerate}
+  \item \emph{Lower-energy modulated state above the infinite-volume spinodal:} At $\brho=0.72 > 0.64 = \rho_{\spin}$, the single-slab seed converged to a slab-modulated state (normalized gradient residual $r = 8.38\times 10^{-10}$, unnormalized $L^2$ residual $2.54\times 10^{-7}$) lowering the energy below the uniform fluid by $\Delta E/N = -4.019\times 10^{-3}$, with contrast $C=(\rho_{\max}-\rho_{\min})/(\rho_{\max}+\rho_{\min})=0.9866$ and Leggett upper bound $f_s^{\Leg}=0.1023$ (whereas the other three seeds at $\brho=0.72$, as well as at $\brho=0.64$, relaxed to the uniform fluid; because those three non-slab seeds share a half-period translation symmetry in $x$, their relaxation outcomes provide limited evidence about nucleation barriers outside those symmetry classes, while the single-slab outcome still demonstrates macroscopic energetic preference for phase-separated density modulation consistent with Theorem~\ref{thm:supersolid}(b)(2)). On this $(24,8,16)$ torus, all four tested seeds relaxed to the uniform fluid across all eight densities in $\brho\in[0.80,1.20]$ ($32/32$ runs give $|\Delta E/N|\le 3.4\times 10^{-15}$, $C\le 1.0\times 10^{-10}$, $f_s^{\Leg}=1.0000$); at $\brho=0.98$, Theorem~\ref{thm:supersolid}(c)(1) certifies global uniformity analytically ($\frac{\hbar^2 k_{\min}^2}{4m}\brho\approx 0.01679\ge M(0.98)\approx 0.01491$), whereas at $\brho\in\{0.80, 0.88, 0.94\}$ the sufficient criterion of Theorem~\ref{thm:supersolid}(c)(1) is not met and finite-seed relaxation establishes only the observed outcome for those four seeds without excluding competing lower-energy states.
+  \item \emph{Global uniformity for $\brho\ge\rho_{\eq}$:} Across all $\brho\in\{1.00, 1.02, 1.08, 1.20\}$, all four high-contrast modulated seeds including the 3D crystal (16 individual runs) relax to the uniform superfluid to machine precision ($\max|\Delta E/N|\le 2.4\times 10^{-15}$, $\max C\le 1.4\times 10^{-11}$, $f_s^{\Leg}=1.0000$), corroborating~\eqref{eq:exact_melting_id}.
+  \item \emph{Subcritical no-modulation negative control ($\varepsilon_{\dd}=0.90$):} All four seeds at all three control densities (12 individual runs) relax to uniform superfluidity ($|\Delta E/N|\le 1.7\times 10^{-15}$, $C\le 1.9\times 10^{-13}$, $f_s^{\Leg}=1.0000$), corroborating Theorem~\ref{thm:supersolid}(a).
+\end{enumerate}
+Figure~\ref{fig:law3}(b) illustrates the Leggett upper bound of Theorem~\ref{thm:supersolid}(c)(2) alongside the ten central-cell $^{162}\mathrm{Dy}$ Josephson superfluid-fraction measurements of Biagioni \emph{et al.}~\cite{Biagioni2024,Biagioni2024Data} across $\varepsilon_{\dd}\in[1.397, 1.444]$ (six primary plasma-oscillation points dropping from $f_s=0.794_{-0.199}^{+0.311}$ to $0.077_{-0.014}^{+0.027}$ plus four secondary measurements), plotted together with the published Zenodo Leggett-bound band of~\cite{Biagioni2024Data} (whose upper curve $f_s^{\Leg,+}$ is the Leggett harmonic-mean upper bound and whose lower curve is the dual phase-ansatz lower estimate of~\cite{Biagioni2024}). While the two highest central values ($0.794$ vs.\ $\approx 0.72$, and $0.647$ vs.\ $\approx 0.58$) sit slightly above the plotted upper Leggett curve, both are consistent with it within their experimental error bars; because these measurements probe the central cell of an inhomogeneous trapped supersolid, Figure~\ref{fig:law3}(b) serves as an experimental consistency illustration of the Leggett bound rather than an independent test of our homogeneous-torus uniformity criterion~\eqref{eq:exact_melting_id}.
+
+\subsection{Law~4: Collective Breathing, Dipolar-Compass Stiffness, and Hyperbolic Scissors}
+
+To test Theorem~\ref{thm:collective} dynamically, we excited small-amplitude hyperbolic-shear ($F_S=xz$) and monopole ($F_M=r^2$) phase kicks on 3D ground states across four distinct geometries---trapped prolate ($\kappa=0.3$), spherical ($\kappa=1.0$), trapped oblate ($\kappa=4.0$), and an untrapped free-space droplet ($\varepsilon_{\dd}=4.0$)---and extracted the dominant oscillation peaks $\omega_{xz,\mathrm{dyn}}$ and $\omega_{M,\mathrm{dyn}}$ from long-window ($T_{\mathrm{tot}}=80\text{--}180$, bin spacing $\Delta\omega=2\pi/T_{\mathrm{tot}}\approx 0.035\text{--}0.079$) Hann-windowed spectra searching frequencies $\omega \ge 1.5\,(2\pi/T_{\mathrm{tot}})$ to exclude DC/near-DC drift (Table~\ref{tab:law4_num} and Figure~\ref{fig:law4}). Because Theorem~\ref{thm:collective} bounds the spectral infimum $\omega_{\min}(F)$ whereas real-time spectra identify the dominant peak, observing $\omega_{\mathrm{dyn}}\le\omega_{\mathrm{SR}}$, where $\omega_{\mathrm{SR}}$ is the ceiling that~\eqref{eq:monopole} or~\eqref{eq:hyperbolic_scissors} gives for the frequency, constitutes an empirical consistency check with the spectral-infimum ceiling (note that differences smaller than the spectral resolution $\Delta\omega$, such as $1.2177-1.2174$, lie within zero-padded sub-bin interpolation precision rather than resolving four-digit separation).
+
+\begin{table}[!htbp]
+\centering
+\caption{3D real-time eGPE empirical consistency checks for Theorem~\ref{thm:collective} across trapped ($\kappa=0.3,1.0,4.0$; $N=10, g=1, C_{\dd}=3, \gamma_{\QF}=0.5$) and free-space droplet ($\varepsilon_{\dd}=4$, $N=146.77$) regimes ($T_{\mathrm{tot}}=80\text{--}180$, peak search $\omega \ge 1.5\,(2\pi/T_{\mathrm{tot}})$, edge/peak $\le 1.54\times 10^{-9}$). Relative compass errors $|\kappa_{\dd}+3E_{\dd}|/|3E_{\dd}|$ (computed from unrounded outputs) reflect the spherical cutoff $R_c$ used in $E_{\dd}$ vs.\ the untruncated FFT multiplier used to evaluate $\kappa_{\dd}$. The free-droplet monopole peak hits the first admitted search-cutoff bin ($\approx 0.0567$, $\approx 1.6$ cycles) and is marked unresolved (\texttt{unres.}).}
+\label{tab:law4_num}
+\renewcommand{\arraystretch}{1.12}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Geometry & $\kappa_{\dd}$ & $-3E_{\dd}$ & Rel.\ err & $\omega_{xz,\mathrm{dyn}}$ & $\omega_{xz,\mathrm{SR}}$ & $\omega_{M,\mathrm{dyn}}$ & $\omega_{M,\mathrm{SR}}$ \\
+\midrule
+Trapped prolate ($\kappa=0.3$) & $+2.0487$ & $+2.0552$ & $3.18\times 10^{-3}$ & $1.2174$ & $1.2177$ & $0.5890$ & $1.2241$ \\
+Trapped sphere ($\kappa=1.0$) & $+0.6278$ & $+0.6278$ & $3.77\times 10^{-5}$ & $1.7802$ & $1.7850$ & $2.1402$ & $2.1457$ \\
+Trapped oblate ($\kappa=4.0$) & $-6.4931$ & $-6.5044$ & $1.75\times 10^{-3}$ & $4.5062$ & $4.5266$ & $1.8948$ & $3.2431$ \\
+Free droplet ($\varepsilon_{\dd}=4$) & $+173.26$ & $+173.36$ & $5.80\times 10^{-4}$ & $0.1091$ & $0.1469$ & unres. & $0.1004$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{fig4_collective_law4.pdf}
+\caption{\textbf{Law~4 empirical consistency checks and $^{162}\mathrm{Dy}$ NCRI comparison.} (a)~3D real-time dominant scissors ($\omega_{xz,\mathrm{dyn}}$) and monopole ($\omega_{M,\mathrm{dyn}}$) peaks (solid bars, peak search $\omega \ge 1.5\,(2\pi/T_{\mathrm{tot}})$) compared for empirical consistency against the closed-form spectral-infimum ceilings $\omega_{xz,\mathrm{SR}}$ and $\omega_{M,\mathrm{SR}}$ of Theorem~\ref{thm:collective}(a),(c) (hatched bars) across four 3D geometries; all seven resolved peaks (four scissors and three trapped monopoles) lie strictly below $\omega_{\mathrm{SR}}$ (note sub-bin differences vs.\ $\Delta\omega=2\pi/T_{\mathrm{tot}}$), while the free-droplet monopole sits at the search cutoff and is marked unresolved. (b)~Measured $^{162}\mathrm{Dy}$ supersolid normalized moment of inertia $I/I_{\rig}$ from Tanzi \emph{et al.}~\cite{Tanzi2021,Tanzi2021Data} compared against their companion eGPE irrotational floor $\Theta^{\irrot}/I_{\rig}=\beta^2$ and rigid-body ceiling $1$ (illustrating the established $xy$-plane inertia bracket rather than testing the $xz$ hyperbolic-shear kernel).}
+\label{fig:law4}
+\end{figure}
+
+The axisymmetric dipolar-compass identity $\kappa_{\dd}=-3E_{\dd}$ holds to relative difference $3.77\times 10^{-5}\text{--}3.18\times 10^{-3}$ ($\le 3.2\times 10^{-3}$) across all four geometries (the small $O(10^{-3})$ offset arises solely because $E_{\dd}$ uses the spherical-cutoff kernel $f_{\mathrm{cut}}(k R_c)$ whereas $\kappa_{\dd}$ is evaluated with the untruncated FFT multiplier), explicitly exhibiting the sign reversal from positive restoring stiffness in prolate/free-space states to negative tilt-softening stiffness ($\kappa_{\dd}=-6.4931$) in the oblate $\kappa=4$ pancake. For the untrapped free-space droplet ($T_{\mathrm{tot}}=180$, search cutoff $1.5\times 2\pi/T_{\mathrm{tot}}\approx 0.0524$), the monopole spectrum peaks at the first admitted FFT bin ($0.0567$, corresponding to only $\approx 1.6$ cycles) and is therefore marked unresolved rather than counted as a resolved peak; all seven resolved peaks (four scissors---tracking $\omega_{xz,\mathrm{SR}}$ closely at $\approx 99.5\%\text{--}100\%$ on trapped geometries and $0.1091 < 0.1469$ on the free-space droplet---and three trapped monopoles) lie well inside the search window and strictly below their closed-form ceilings $\omega_{\mathrm{SR}}$, providing consistent empirical agreement with the spectral-infimum bounds. Experimentally, the dipolar-restoring-torque mechanism of Theorem~\ref{thm:collective}(b) is closely related to the $^{164}\mathrm{Dy}$ droplet scissors experiment of Ferrier-Barbut \emph{et al.}~\cite{FerrierBarbut2018} ($f_x=f_y=40(1)\text{ Hz}, f_z=950\text{ Hz}$, $N=390\text{--}750$, extracting $a_{\mathrm{bg}}=69(4)\,a_0$): in their configuration, dipoles are polarized along $\hat{\mathbf{y}}$ perpendicular to the trap symmetry axis $\hat{\mathbf{z}}$ and rotate about $\hat{\mathbf{z}}$ ($\kappa_{\mathrm{trap}}=0$, with a non-axisymmetric droplet flattened along $\hat{\mathbf{z}}$), coinciding with our $\hat{\mathbf{z}}$-polarized / $\hat{\mathbf{y}}$-rotation geometry in the free-space limit ($\omega_\perp=\omega_z=0$) up to axis relabeling, whereas Theorem~\ref{thm:collective}(b) treats the aligned axisymmetric-trap configuration where $\kappa_{\mathrm{trap}}$ and $\kappa_{\dd}=-3E_{\dd}$ compete directly. Figure~\ref{fig:law4}(b) displays the six $^{162}\mathrm{Dy}$ supersolid $xy$-plane NCRI points of Tanzi \emph{et al.}~\cite{Tanzi2021,Tanzi2021Data} ($\omega_{\sciss}/\omega_0$ softening from $0.930\pm 0.008$ at $\varepsilon_{\dd}=1.14$ to $0.781\pm 0.032$ at $\varepsilon_{\dd}=1.50$, and $I/I_{\rig}$ rising from $0.486\pm 0.011$ to $0.955\pm 0.077$) alongside their companion eGPE irrotational floor $\beta^2=\Theta_z^{\irrot}/I_z^{\rig}$ and rigid-body ceiling $1$ (illustrating the established $xy$-plane inertia bracket~\cite{Roccuzzo2022} rather than testing our $xz$ hyperbolic-shear kernel). Note that the single point at $\varepsilon_{\dd}=1.42$ ($I/I_{\rig}=0.529\pm 0.012$) lies $\approx 2.4\text{--}2.7\sigma$ below the plotted eGPE irrotational curve ($\approx 0.557\text{--}0.561$) when counting only the vertical $I/I_{\rig}$ error bar, reflecting possible horizontal $\varepsilon_{\dd}$ calibration uncertainty and finite-temperature/trap-modeling systematics near the sharp transition in~\cite{Tanzi2021}.
+
+\subsection{Law~5: Binary Mixture Density-Locking, Off-Stoichiometry Floor, and \texorpdfstring{$^{39}\mathrm{K}$}{39K} Evaluation}
+
+To test Theorem~\ref{thm:binary}(a)--(b) without assuming locked densities or spherical symmetry, we minimized the full two-component 3D Petrov functional~\eqref{eq:E_bin} ($\hbar=m_1=m_2=1$) on a $36^3$ box ($L=28$) with asymmetric intraspecies couplings ($g_{22}/g_{11}=2.25$, stoichiometric ratio $\sqrt{g_{22}/g_{11}}=1.50$) across three relative attractions $q:=|\delta g|/\sqrt{g_{11}g_{22}}\in\{0.05, 0.10, 0.20\}$ and nine balanced and imbalanced atom-number ratios $(N_1/N_2)/\sqrt{g_{22}/g_{11}}\in[0.85, 1.15]$, starting from non-locked 3D-perturbed states. To keep the bulk droplet size uniformly resolved inside the $L=28$ box across all three values of $q$, we set $g_{11}=3/q$, $g_{22}=2.25\,g_{11}$, $g_{12}=-(1+q)\sqrt{g_{11}g_{22}}$ (so $|\delta g|=4.5$ identically), chose $\gamma_{\mathrm{B}}$ so that the stoichiometric bulk equilibrium density satisfies $\rho_{2,\eq}=1.0$ ($\gamma_{\mathrm{B}}\propto q^{5/2}$, which fixes $N_{\crit}^{\bin}\approx 7.9184$ across all nine runs while varying the analytic density-lock ceiling $D_{\mathrm{bound}}=q/(2+q)\in\{\frac{1}{41}, \frac{1}{21}, \frac{1}{11}\}$), and prescribed the input geometric-mean population $\sqrt{N_1 N_2} = 3.2\,N_{\crit}^{\bin} \approx 25.34$ to probe core density locking well above the binding floor (rather than independently searching for the mass threshold). Table~\ref{tab:law5_num} and Figure~\ref{fig:law5} summarize the results, with $D_{\mathrm{lock}}$ the left-hand side of~\eqref{eq:density_lock}.
+
+\begin{table}[!htbp]
+\centering
+\caption{3D two-component eGPE tests of Theorem~\ref{thm:binary}(a)--(b) across nine balanced and imbalanced asymmetric ($g_{22}/g_{11}=2.25$) negative-energy binary droplets ($g_{11}=3/q$, $\gamma_{\mathrm{B}}$ fixed by $\rho_{2,\eq}=1.0$ so $N_{\crit}^{\bin}\approx 7.9184$ across all rows; input $\sqrt{N_1 N_2}=3.2\,N_{\crit}^{\bin}\approx 25.34$, Derrick virial $\le 7.33\times 10^{-3}$, edge/peak $\le 4.62\times 10^{-6}$). Analytic ceilings $D_{\mathrm{bound}}=q/(2+q)$ are listed as fractions with outward-rounded five-decimal ceilings in parentheses; ratios $D_{\mathrm{lock}}/D_{\mathrm{bound}}$ are computed from unrounded outputs.}
+\label{tab:law5_num}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{3.5pt}
+\scriptsize
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$q=|\delta g|/\sqrt{g_{11}g_{22}}$ & Imbal.\ $(N_1/N_2)/\sqrt{g_{22}/g_{11}}$ & $N_1$ & $N_2$ & $E$ & $D_{\mathrm{lock}}$ & $D_{\mathrm{bound}}$ (ceil) & $D_{\mathrm{lock}}/D_{\mathrm{bound}}$ \\
+\midrule
+$0.05$ & $1.00$ & $31.03$ & $20.69$ & $-10.435$ & $4.78\times 10^{-6}$ & $1/41\;(0.02440)$ & $1.96\times 10^{-4}$ \\
+$0.05$ & $1.03$ & $31.50$ & $20.39$ & $-10.421$ & $2.85\times 10^{-5}$ & $1/41\;(0.02440)$ & $1.17\times 10^{-3}$ \\
+$0.05$ & $0.97$ & $30.56$ & $21.01$ & $-10.281$ & $2.59\times 10^{-5}$ & $1/41\;(0.02440)$ & $1.06\times 10^{-3}$ \\
+$0.10$ & $1.00$ & $31.03$ & $20.69$ & $-10.447$ & $1.80\times 10^{-5}$ & $1/21\;(0.04762)$ & $3.78\times 10^{-4}$ \\
+$0.10$ & $1.06$ & $31.95$ & $20.10$ & $-10.386$ & $1.27\times 10^{-4}$ & $1/21\;(0.04762)$ & $2.67\times 10^{-3}$ \\
+$0.10$ & $0.94$ & $30.09$ & $21.34$ & $-10.097$ & $1.14\times 10^{-4}$ & $1/21\;(0.04762)$ & $2.40\times 10^{-3}$ \\
+$0.20$ & $1.00$ & $31.03$ & $20.69$ & $-10.468$ & $6.43\times 10^{-5}$ & $1/11\;(0.09091)$ & $7.07\times 10^{-4}$ \\
+$0.20$ & $1.15$ & $33.28$ & $19.29$ & $-10.113$ & $7.53\times 10^{-4}$ & $1/11\;(0.09091)$ & $8.28\times 10^{-3}$ \\
+$0.20$ & $0.85$ & $28.61$ & $22.44$ & $-9.329$ & $6.27\times 10^{-4}$ & $1/11\;(0.09091)$ & $6.90\times 10^{-3}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Because a negative energy on a periodic box does not by itself verify the free-space $H^1(\R^3)^2$ hypothesis $E_{\bin}\le 0$ of Theorem~\ref{thm:binary}(a)--(b), we directly verify the continuum hypothesis at all nine parameter points via the closed-form $H^1(\R^3)^2$ Gaussian trial state $\psi_j(\br)=\sqrt{N_j}(\pi\sigma^2)^{-3/4}e^{-r^2/(2\sigma^2)}$ ($\sigma=2$), which evaluates to $E_{\bin}[\psi_1,\psi_2]\in[-5.780,-4.0166]<0$ across every row (which proves the existence of negative-energy continuum states in $H^1(\R^3)^2$, with the relaxed finite-box droplets achieving deeper negative energies $E\in[-10.469,-9.329]$, Derrick virials $\le 7.33\times 10^{-3}$, and edge/peak $\le 4.62\times 10^{-6}$). All nine relaxed states observe Theorem~\ref{thm:binary}(a)'s $L^2$ density-locking inequality with $D_{\mathrm{lock}}/D_{\mathrm{bound}}\in[1.95\times 10^{-4}, 8.29\times 10^{-3}]\ll 1$ (rounded Table~\ref{tab:law5_num} range $1.96\times 10^{-4}$ to $8.28\times 10^{-3}$, all $\le 8.3\times 10^{-3}$). As a quantitative prediction for experimental $^{39}\mathrm{K}$ hyperfine mixtures---where Cabrera \emph{et al.}~\cite{Cabrera2018} reported $\delta a=-3.2(1)\,a_0$ at $B=56.574(9)\text{ G}$, Semeghini \emph{et al.}~\cite{Semeghini2018} located the mean-field zero crossing at $B_c=56.85\text{ G}$ ($\delta a=0$) and formed free-space droplets around $B=56.45(1)\text{ G}$, and Ferioli \emph{et al.}~\cite{Ferioli2020} reported the $B=56.45\text{ G}$ scattering lengths $a_{11}=69.99\,a_0$, $a_{22}=34.11\,a_0$, $a_{12}=-53.37\,a_0$ ($\delta a = -4.5094\,a_0$, $q=|\delta a|/\sqrt{a_{11}a_{22}}\approx 0.0923$)---Equation~\eqref{eq:density_lock} predicts an $L^2$ density-mismatch ceiling $D_{\mathrm{bound}}=q/(2+q)\approx 0.04411\le 0.0442$ awaiting direct experimental measurement (note that~\eqref{eq:density_lock} constrains the global $L^2$ density ratio rather than the $L^1$ total atom-number imbalance directly, since a dilute dispersed halo can carry $L^1$ mass with negligible $L^2$ norm~\cite{Petrov2015,Flynn2024}). Figure~\ref{fig:law5}(b) maps the three-regime dipolar-mixture mean-field trichotomy of Theorem~\ref{thm:binary}(c) for equal subcritical species ($\varepsilon_{\dd,1}=\varepsilon_{\dd,2}=\varepsilon<1$): at fixed $\varepsilon$, the strict global miscible intervals ($G(0)\succ 0$) for parallel dipoles $(2\varepsilon-1, 1)$ and antiparallel dipoles $(-1, 1-2\varepsilon)$ (with endpoints belonging to the codimension-$1$ borderline $G(0)\succeq 0$) have identical width $2(1-\varepsilon)$, so reversing dipole orientation translates the miscible strip by $2\varepsilon$ (preserving the upper miscibility boundary $g_{12}=\sqrt{g_{11}g_{22}}$ for parallel dipoles while shifting the collapse boundary rightward, and vice versa for antiparallel dipoles) whereas increasing $\varepsilon$ shrinks both miscible intervals symmetrically.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\textwidth]{fig5_binary_law5.pdf}
+\caption{\textbf{Law~5 binary density locking and dipolar-mixture trichotomy.} (a)~Measured $L^2$ density mismatch $D_{\mathrm{lock}}$ (log scale) across nine balanced and imbalanced negative-energy 3D binary droplets vs.\ Theorem~\ref{thm:binary}(a)'s analytic ceiling $D_{\mathrm{bound}}=|\delta g|/(2\sqrt{g_{11}g_{22}}+|\delta g|)$ (solid orange); vertical dotted line marks the $^{39}\mathrm{K}$ experimental operating point $q\approx 0.0923$ at $B=56.45\text{ G}$~\cite{Semeghini2018,Ferioli2020} (a predictive evaluation awaiting direct $L^2$ mismatch measurement). (b)~Exact 3D dipolar-mixture mean-field phase diagram of Theorem~\ref{thm:binary}(c) for equal subcritical species ($\varepsilon_{\dd,1}=\varepsilon_{\dd,2}=\varepsilon<1$): at fixed $\varepsilon$, both the parallel ($\sigma_1\sigma_2=+1$, strict miscible interval $(2\varepsilon-1,1)$) and antiparallel ($\sigma_1\sigma_2=-1$, $(-1,1-2\varepsilon)$) miscible strips (endpoints on $G(0)\succeq 0$) have equal width $2(1-\varepsilon)$, so reversing orientation translates the miscible strip without changing its width while increasing $\varepsilon$ shrinks both intervals.}
+\label{fig:law5}
+\end{figure}
+
+\section{Discussion, Limitations, and Open Questions}
+\label{sec:discussion}
+
+The five variational laws established here combine two anisotropic dipolar primitives---projecting the nonlocal 3D dipolar kernel onto transverse 2D kinetic energy via Lemma~\ref{lem:master}(a) and tracking volume-preserving shape deformations via Lemma~\ref{lem:master}(b)---with Weinstein--H\"older interpolation, an exact algebraic LHY convexity identity, constrained BdG sum-rule duality, and binary quadratic-form decompositions to produce explicit analytical laws across the phase diagram of ultracold dipolar quantum fluids.
+
+\paragraph{Limitations and scope boundaries.}
+Four physical and mathematical boundaries delimit the domain of validity of our results:
+\begin{enumerate}
+  \item \emph{Local-density LHY approximation and continuum eGPE scope:} Theorems~\ref{thm:droplet},~\ref{thm:supersolid}, and~\ref{thm:binary}(b) hold rigorously within the continuum 3D eGPE functional for arbitrary $\gamma_{\QF}>0$ or $\gamma_{\mathrm{B}}>0$, Theorem~\ref{thm:collective} holds for arbitrary $\gamma_{\QF}\ge 0$ (covering both $\gamma_{\QF}>0$ droplets and $\gamma_{\QF}=0$ harmonic-oscillator or mean-field Thomas--Fermi limits), and Theorem~\ref{thm:binary}(a) holds for any $E_{\LHY}\ge 0$, whereas both Theorem~\ref{thm:pancake} and the dipolar-mixture collapse classification of Theorem~\ref{thm:binary}(c) hold for the \emph{pure mean-field} ($\gamma_{\QF}=0$ or $\gamma_{\mathrm{B}}=0$) functional (a positive Petrov-type LHY term $\propto\rho^{5/2}$ scales as $\lambda^{9/2}\gg\lambda^3$ and is sufficient to arrest mean-field collapse whenever the LHY energy is coercive on every concentrating direction, e.g.\ $\frac{2}{5}\gamma_{\mathrm{B}}\int(g_{11}\rho_1+g_{22}\rho_2)^{5/2}d^3r$ with strictly positive $g_{11},g_{22}>0$, whereas if e.g.\ $g_{11}=0$ and $d_1>0$ then $(g_{22}\rho_2)^{5/2}$ does not penalize concentrating component~1). At high densities ($n a_s^3\gtrsim 10^{-2}$) or for ultra-thin filaments, beyond-LHY correlations and finite-range effects modify the physical functional; similarly, Theorem~\ref{thm:collective}(b)(2) bounds the static rotational susceptibility of the eGPE/BdG model rather than an ab-initio many-body response.
+  \item \emph{Static local minimality vs.\ dynamical stability and experimental thresholds:} In Theorem~\ref{thm:pancake}, the barrier proves existence of an interior $T_\perp$-constrained local minimizer rather than orbital stability or finite-time lifetime; in Theorem~\ref{thm:droplet} and Theorem~\ref{thm:binary}, the Weinstein--H\"older bounds are necessary binding floors rather than sufficient existence thresholds. Real experiments also operate at finite temperature and suffer three-body losses~\cite{Schmitt2016,Chomaz2019}.
+  \item \emph{Periodic phase separation vs.\ trapped supersolid crystals:} Theorem~\ref{thm:supersolid}(b) proves global uniqueness of the uniform superfluid for $\brho\ge\rho_{\eq}$ on $\T^3_{\mathbf{L}}$, while the $L_\perp^{\min}\to\infty$ trial below $\rho_{\eq}$ demonstrates macroscopic phase separation rather than finite-wavelength periodic supersolid crystallization. In harmonically trapped supersolids~\cite{Tanzi2021,Biagioni2024}, inhomogeneous trap profiles allow core modulation coexisting with a low-density halo, so $\rho_{\eq}$ serves as a local bulk uniformity benchmark rather than a global atom-number threshold.
+  \item \emph{Finite-domain numerics:} Numerical 3D eGPE relaxations use finite boxes, finite grid spacings, and spherical dipole cutoffs $R_c$ (combining with relaxation/time-step error to produce $O(10^{-3}\text{--}10^{-2})$ virial residuals and $O(10^{-5}\text{--}10^{-3})$ compass offsets relative to the untruncated continuum functional) and test selected regimes rather than every asymptotic limit in Theorems~\ref{thm:droplet}--\ref{thm:binary}.
+\end{enumerate}
+
+\paragraph{Open Questions.}
+Our framework raises four concrete mathematical-physics open problems:
+\begin{itemize}
+  \item \textbf{Open Question 9.1 (Optimal 2D slice constant in Lemma~\ref{lem:master}(a)):} Axial concentration $\psi_\epsilon(\br_\perp,z)=\phi(\br_\perp)\epsilon^{-1/2}b(z/\epsilon)$ shows that for positive-measure cone weights ($A[w]>0$) the supremum of the 3D quotient in~\eqref{eq:axial_cone} equals $A[w]C_*$, where $C_*$ is the optimal constant in the 2D slice inequality $\int_{\R^2}|\bk_\perp|\,|\widehat{|\phi|^2}(\bk_\perp)|^2\frac{d^2k_\perp}{(2\pi)^2}\le C_*\|\phi\|_{L^2(\R^2)}\|\nabla_\perp\phi\|_{L^2(\R^2)}^3$. Moreover, for every nonzero $\psi\in H^1(\R^3)$ and every $\bk_\perp$ with $\int_{\R}|\tilde{\rho}(\bk_\perp,z)|\,dz > 0$ (which contains an open neighborhood of $\bk_\perp=\mathbf{0}$ by continuity, since $\int_{\R}|\tilde{\rho}(\mathbf{0},z)|\,dz = N > 0$), equality in $|\hrho(\bk_\perp,k_z)|\le \int_{\R}|\tilde{\rho}(\bk_\perp,z)|\,dz$ can occur for at most one axial frequency $k_z\in\R$ (equality at two distinct $k_1\neq k_2$ would force $e^{i(k_2-k_1)z}$ to be constant a.e.\ on $\{|\tilde{\rho}(\bk_\perp,z)|>0\}$, a contradiction); since $A[w]>0$ implies $w(\hk_z^2)>0$ on a positive-measure set, strict inequality holds on a set of positive measure in $\R^3$ and the Lemma~\ref{lem:master}(a) constant is never attained by a nonzero $H^1(\R^3)$ state. Does $C_*$ admit a radial $H^1(\R^2)$ maximizer, and how close is our explicit bound $C_{2\mathrm{D}} = 4\sqrt{2}/(\sqrt{\pi}\|Q_{2\mathrm{D}}\|_2)\approx 0.9330$ to $C_*$?
+  \item \textbf{Open Question 9.2 (Exact logarithmic factor in normalized $N_c(\varepsilon_{\dd})$ as $\varepsilon_{\dd}\to 1^+$):} For fixed $g>0$, $\gamma_{\QF}>0$, and $\hbar^2/m>0$, Corollary~\ref{cor:triay}(a) proves $c_1(\varepsilon_{\dd}-1)^{-3} \le \frac{g^{5/2}N_c(\varepsilon_{\dd})}{\gamma_{\QF}(\hbar^2/m)^{3/2}} \le c_2(\varepsilon_{\dd}-1)^{-3}\sqrt{\ln(1/(\varepsilon_{\dd}-1))}$ as $\varepsilon_{\dd}\to 1^+$. Does the true 3D eGPE normalized binding threshold retain the $\sqrt{\ln(1/(\varepsilon_{\dd}-1))}$ factor coming from dipolar end-cap dispersion, or can non-Gaussian axial tails remove the logarithm?
+  \item \textbf{Open Question 9.3 (Optimal pancake metastability exponent as $\kappa\to\infty$):} Theorem~\ref{thm:pancake}(b)(2) establishes $N_{\stab}(\eta_*,\kappa)a_{\dd}/\bar{a}\ge C_\infty(\eta_*)\kappa^{+1/15}\to\infty$ uniformly as $\kappa\to\infty$. Because a 2D Thomas--Fermi trial function still yields transverse energy scaling as $\sqrt{\beta}$ (improving only the numerical prefactor within the barrier~\eqref{eq:pancake_barrier}), can a sharper $\kappa$-dependent dipolar barrier incorporating finite-$k_z$ repulsive suppression push the universal $\kappa\to\infty$ lower exponent strictly beyond $+1/15$?
+  \item \textbf{Open Question 9.4 (Tightness of hyperbolic-shear scissors vs.\ rotational $m_1/m_{-1}$ in supersolids):} Across the superfluid--supersolid--isolated-droplet crossover~\cite{Tanzi2021,Biagioni2024}, how closely does the ansatz-independent $m_3(xz)/m_1(xz)$ ceiling~\eqref{eq:hyperbolic_scissors} track the experimental scissors frequency compared to the Thomson--Dirichlet rotational bound~\eqref{eq:thomson_ncri}?
+\end{itemize}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{63}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Koch et~al.(2008)Koch, Lahaye, Metz, Fr{\"o}hlich, Griesmaier, and
+  Pfau]{Koch2008}
+T.~Koch, T.~Lahaye, J.~Metz, B.~Fr{\"o}hlich, A.~Griesmaier, and T.~Pfau.
+\newblock Stabilization of a purely dipolar quantum gas against collapse.
+\newblock \emph{Nature Physics}, 4\penalty0 (3):\penalty0 218--222, 2008.
+\newblock \doi{10.1038/nphys887}.
+
+\bibitem[Ferrier-Barbut et~al.(2016)Ferrier-Barbut, Kadau, Schmitt, Wenzel, and
+  Pfau]{FerrierBarbut2016}
+Igor Ferrier-Barbut, Holger Kadau, Matthias Schmitt, Matthias Wenzel, and
+  Tilman Pfau.
+\newblock Observation of quantum droplets in a strongly dipolar {B}ose gas.
+\newblock \emph{Physical Review Letters}, 116\penalty0 (21):\penalty0 215301,
+  2016.
+\newblock \doi{10.1103/PhysRevLett.116.215301}.
+
+\bibitem[Schmitt et~al.(2016)Schmitt, Wenzel, B{\"o}ttcher, Ferrier-Barbut, and
+  Pfau]{Schmitt2016}
+Matthias Schmitt, Matthias Wenzel, Fabian B{\"o}ttcher, Igor Ferrier-Barbut,
+  and Tilman Pfau.
+\newblock Self-bound droplets of a dilute magnetic quantum liquid.
+\newblock \emph{Nature}, 539\penalty0 (7628):\penalty0 259--262, 2016.
+\newblock \doi{10.1038/nature20126}.
+
+\bibitem[Chomaz et~al.(2016)Chomaz, Baier, Petter, Mark, W{\"a}chtler, Santos,
+  and Ferlaino]{Chomaz2016}
+L.~Chomaz, S.~Baier, D.~Petter, M.~J. Mark, F.~W{\"a}chtler, L.~Santos, and
+  F.~Ferlaino.
+\newblock Quantum-fluctuation-driven crossover from a dilute {B}ose--{E}instein
+  condensate to a macrodroplet in a dipolar quantum fluid.
+\newblock \emph{Physical Review X}, 6\penalty0 (4):\penalty0 041039, 2016.
+\newblock \doi{10.1103/PhysRevX.6.041039}.
+
+\bibitem[B{\"o}ttcher et~al.(2019)B{\"o}ttcher, Schmidt, Wenzel, Hertkorn, Guo,
+  Langen, and Pfau]{Bottcher2019}
+Fabian B{\"o}ttcher, Jan-Niklas Schmidt, Matthias Wenzel, Jens Hertkorn,
+  Mingyang Guo, Tim Langen, and Tilman Pfau.
+\newblock Transient supersolid properties in an array of dipolar quantum
+  droplets.
+\newblock \emph{Physical Review X}, 9\penalty0 (1):\penalty0 011051, 2019.
+\newblock \doi{10.1103/PhysRevX.9.011051}.
+
+\bibitem[Tanzi et~al.(2019)Tanzi, Lucioni, Fam{\`a}, Catani, Fioretti,
+  Gabbanini, Bisset, Santos, and Modugno]{Tanzi2019}
+L.~Tanzi, E.~Lucioni, F.~Fam{\`a}, J.~Catani, A.~Fioretti, C.~Gabbanini, R.~N.
+  Bisset, L.~Santos, and G.~Modugno.
+\newblock Observation of a dipolar quantum gas with metastable supersolid
+  properties.
+\newblock \emph{Physical Review Letters}, 122\penalty0 (13):\penalty0 130405,
+  2019.
+\newblock \doi{10.1103/PhysRevLett.122.130405}.
+
+\bibitem[Chomaz et~al.(2019)Chomaz, Petter, Ilzh{\"o}fer, Natale, Trautmann,
+  Politi, Durastante, van Bijnen, Patscheider, Sohmen, Mark, and
+  Ferlaino]{Chomaz2019}
+L.~Chomaz, D.~Petter, P.~Ilzh{\"o}fer, G.~Natale, A.~Trautmann, C.~Politi,
+  G.~Durastante, R.~M.~W. van Bijnen, A.~Patscheider, M.~Sohmen, M.~J. Mark,
+  and F.~Ferlaino.
+\newblock Long-lived and transient supersolid behaviors in dipolar quantum
+  gases.
+\newblock \emph{Physical Review X}, 9\penalty0 (2):\penalty0 021012, 2019.
+\newblock \doi{10.1103/PhysRevX.9.021012}.
+
+\bibitem[Tanzi et~al.(2021)Tanzi, Maloberti, Biagioni, Fioretti, Gabbanini, and
+  Modugno]{Tanzi2021}
+L.~Tanzi, J.~G. Maloberti, G.~Biagioni, A.~Fioretti, C.~Gabbanini, and
+  G.~Modugno.
+\newblock Evidence of superfluidity in a dipolar supersolid from nonclassical
+  rotational inertia.
+\newblock \emph{Science}, 371\penalty0 (6534):\penalty0 1162--1165, 2021.
+\newblock \doi{10.1126/science.aba4309}.
+
+\bibitem[Biagioni et~al.(2024{\natexlab{a}})Biagioni, Antolini, Donelli,
+  Pezz{\`e}, Smerzi, Fattori, Fioretti, Gabbanini, Inguscio, Tanzi, and
+  Modugno]{Biagioni2024}
+G.~Biagioni, N.~Antolini, B.~Donelli, L.~Pezz{\`e}, A.~Smerzi, M.~Fattori,
+  A.~Fioretti, C.~Gabbanini, M.~Inguscio, L.~Tanzi, and G.~Modugno.
+\newblock Measurement of the superfluid fraction of a supersolid by {J}osephson
+  effect.
+\newblock \emph{Nature}, 629\penalty0 (8013):\penalty0 773--777,
+  2024{\natexlab{a}}.
+\newblock \doi{10.1038/s41586-024-07361-9}.
+
+\bibitem[Carles et~al.(2008)Carles, Markowich, and Sparber]{Carles2008}
+R{\'e}mi Carles, Peter~A. Markowich, and Christof Sparber.
+\newblock On the {G}ross--{P}itaevskii equation for trapped dipolar quantum
+  gases.
+\newblock \emph{Nonlinearity}, 21\penalty0 (11):\penalty0 2569--2590, 2008.
+\newblock \doi{10.1088/0951-7715/21/11/006}.
+
+\bibitem[Bao et~al.(2010)Bao, Cai, and Wang]{Bao2010}
+Weizhu Bao, Yongyong Cai, and Hanquan Wang.
+\newblock Efficient numerical methods for computing ground states and dynamics
+  of dipolar {B}ose--{E}instein condensates.
+\newblock \emph{Journal of Computational Physics}, 229\penalty0 (20):\penalty0
+  7874--7892, 2010.
+\newblock \doi{10.1016/j.jcp.2010.07.001}.
+
+\bibitem[Bao et~al.(2012)Bao, Ben~Abdallah, and Cai]{BaoBenAbdallahCai2012}
+Weizhu Bao, Naoufel Ben~Abdallah, and Yongyong Cai.
+\newblock {G}ross--{P}itaevskii--{P}oisson equations for dipolar
+  {B}ose--{E}instein condensate with anisotropic confinement.
+\newblock \emph{SIAM Journal on Mathematical Analysis}, 44\penalty0
+  (3):\penalty0 1713--1741, 2012.
+\newblock \doi{10.1137/110850451}.
+
+\bibitem[Eychenne and Rougerie(2019)]{Eychenne2019}
+Arnaud Eychenne and Nicolas Rougerie.
+\newblock On the stability of {2D} dipolar {Bose--Einstein} condensates.
+\newblock \emph{SIAM Journal on Mathematical Analysis}, 51\penalty0
+  (2):\penalty0 1371--1386, 2019.
+\newblock \doi{10.1137/18M1216663}.
+
+\bibitem[Zwerger(2024)]{Zwerger2024}
+Wilhelm Zwerger.
+\newblock Reflections on dipolar quantum fluids.
+\newblock \emph{Comptes Rendus Physique}, 25:\penalty0 389--413, 2024.
+\newblock \doi{10.5802/crphys.222}.
+
+\bibitem[Luo and Stylianou(2021)]{LuoStylianou2019}
+Yongming Luo and Athanasios Stylianou.
+\newblock On 3d dipolar {B}ose--{E}instein condensates involving quantum
+  fluctuations and three-body interactions.
+\newblock \emph{Discrete and Continuous Dynamical Systems - B}, 26\penalty0
+  (6):\penalty0 3455--3477, 2021.
+\newblock \doi{10.3934/dcdsb.2020239}.
+
+\bibitem[Triay(2019)]{Triay2019}
+Arnaud Triay.
+\newblock Existence of minimizers in generalized {G}ross--{P}itaevskii theory
+  with the {L}ee--{H}uang--{Y}ang correction.
+\newblock arXiv:1904.10672 [math-ph], 2019.
+
+\bibitem[Huang et~al.(2026)Huang, Liu, and Ruan]{HuangLiuRuan2026}
+Weijie Huang, Yang Liu, and Xinran Ruan.
+\newblock Ground states and droplet regimes of the extended
+  {G}ross--{P}itaevskii equation with {L}ee--{H}uang--{Y}ang correction.
+\newblock arXiv:2604.04460 [math-ph], 2026.
+
+\bibitem[Bellazzini and Jeanjean(2016)]{Bellazzini2016}
+Jacopo Bellazzini and Louis Jeanjean.
+\newblock On dipolar quantum gases in the unstable regime.
+\newblock \emph{SIAM Journal on Mathematical Analysis}, 48\penalty0
+  (3):\penalty0 2028--2058, 2016.
+\newblock \doi{10.1137/15M1015959}.
+
+\bibitem[Leggett(1970)]{Leggett1970}
+A.~J. Leggett.
+\newblock Can a solid be ``superfluid''?
+\newblock \emph{Physical Review Letters}, 25\penalty0 (22):\penalty0
+  1543--1546, 1970.
+\newblock \doi{10.1103/PhysRevLett.25.1543}.
+
+\bibitem[Leggett(1998)]{Leggett1998}
+A.~J. Leggett.
+\newblock On the superfluid fraction of an arbitrary many-body system at
+  {$T=0$}.
+\newblock \emph{Journal of Statistical Physics}, 93\penalty0 (3--4):\penalty0
+  927--941, 1998.
+\newblock \doi{10.1023/B:JOSS.0000033170.38619.6c}.
+
+\bibitem[Blakie(2024)]{Blakie2024}
+P.~Blair Blakie.
+\newblock Superfluid fraction tensor of a two-dimensional supersolid.
+\newblock \emph{Journal of Physics B: Atomic, Molecular and Optical Physics},
+  57\penalty0 (11):\penalty0 115301, 2024.
+\newblock \doi{10.1088/1361-6455/ad41c1}.
+
+\bibitem[Ferrier-Barbut et~al.(2018)Ferrier-Barbut, Wenzel, B{\"o}ttcher,
+  Langen, Isoard, Stringari, and Pfau]{FerrierBarbut2018}
+Igor Ferrier-Barbut, Matthias Wenzel, Fabian B{\"o}ttcher, Tim Langen, Mathieu
+  Isoard, Sandro Stringari, and Tilman Pfau.
+\newblock Scissors mode of dipolar quantum droplets of dysprosium atoms.
+\newblock \emph{Physical Review Letters}, 120\penalty0 (16):\penalty0 160402,
+  2018.
+\newblock \doi{10.1103/PhysRevLett.120.160402}.
+
+\bibitem[Halder et~al.(2026)Halder, Ghosh, Pelster, and Venkatesh]{Halder2026}
+Soumyadeep Halder, Hari~Sadhan Ghosh, Axel Pelster, and B.~Prasanna Venkatesh.
+\newblock Dynamical signatures of superfluidity and shear rigidity in different
+  phases of a dipolar {B}ose--{E}instein condensate.
+\newblock \emph{Physical Review A}, 114:\penalty0 013314, 2026.
+\newblock \doi{10.1103/b8n6-kvb1}.
+
+\bibitem[Roccuzzo et~al.(2020)Roccuzzo, Gallem{\'i}, Recati, and
+  Stringari]{Roccuzzo2020}
+S.~M. Roccuzzo, A.~Gallem{\'i}, A.~Recati, and S.~Stringari.
+\newblock Rotating a supersolid dipolar gas.
+\newblock \emph{Physical Review Letters}, 124\penalty0 (4):\penalty0 045702,
+  2020.
+\newblock \doi{10.1103/PhysRevLett.124.045702}.
+
+\bibitem[Roccuzzo et~al.(2022)Roccuzzo, Recati, and Stringari]{Roccuzzo2022}
+S.~M. Roccuzzo, A.~Recati, and S.~Stringari.
+\newblock Moment of inertia and dynamical rotational response of a supersolid
+  dipolar gas.
+\newblock \emph{Physical Review A}, 105\penalty0 (2):\penalty0 023316, 2022.
+\newblock \doi{10.1103/PhysRevA.105.023316}.
+
+\bibitem[Blakie(2023)]{Blakie2023}
+Peter~Blair Blakie.
+\newblock Axial collective mode of a dipolar quantum droplet.
+\newblock \emph{Photonics}, 10\penalty0 (4):\penalty0 393, 2023.
+\newblock \doi{10.3390/photonics10040393}.
+
+\bibitem[Zhang et~al.(2026)Zhang, Liu, Xiao, Chen, and
+  Zhang]{Zhang2026Breathing}
+Xinran Zhang, Junli Liu, Huiyun Xiao, Xiao-Long Chen, and Yunbo Zhang.
+\newblock Breathing mode of quantum droplets in dipolar quantum gases: A
+  sum-rule analysis.
+\newblock arXiv:2606.29370 [cond-mat.quant-gas], 2026.
+
+\bibitem[Marchukov et~al.(2026)Marchukov, Shukla, Humbert, Arlt, Armstrong, and
+  Volosniev]{Marchukov2026Scissors}
+Oleksandr~V. Marchukov, Neelam Shukla, Bastien Humbert, Jan Arlt, Jeremy
+  Armstrong, and Artem~G. Volosniev.
+\newblock Scissors modes in generalized {G}ross--{P}itaevskii equations.
+\newblock arXiv:2604.23219 [cond-mat.quant-gas], 2026.
+
+\bibitem[Petrov(2015)]{Petrov2015}
+D.~S. Petrov.
+\newblock Quantum mechanical stabilization of a collapsing {B}ose--{B}ose
+  mixture.
+\newblock \emph{Physical Review Letters}, 115\penalty0 (15):\penalty0 155302,
+  2015.
+\newblock \doi{10.1103/PhysRevLett.115.155302}.
+
+\bibitem[Lee et~al.(2021)Lee, Baillie, Blakie, and Bisset]{Lee2021}
+Au-Chen Lee, D.~Baillie, P.~B. Blakie, and R.~N. Bisset.
+\newblock Miscibility and stability of dipolar bosonic mixtures.
+\newblock \emph{Physical Review A}, 103\penalty0 (6):\penalty0 063301, 2021.
+\newblock \doi{10.1103/PhysRevA.103.063301}.
+
+\bibitem[Li et~al.(2025)Li, Tang, Wang, Zhang, and Zou]{Li2025}
+Wenlei Li, Qinglin Tang, Jing Wang, Yong Zhang, and Ruijie Zou.
+\newblock On the ground states of rotating two-component dipolar
+  {Bose--Einstein} condensates.
+\newblock \emph{Journal of Computational Physics}, 540:\penalty0 114275, 2025.
+\newblock \doi{10.1016/j.jcp.2025.114275}.
+
+\bibitem[Lima and Pelster(2011)]{LimaPelster2011}
+Aristeu R.~P. Lima and Axel Pelster.
+\newblock Quantum fluctuations in dipolar {B}ose gases.
+\newblock \emph{Physical Review A}, 84\penalty0 (4):\penalty0 041604, 2011.
+\newblock \doi{10.1103/PhysRevA.84.041604}.
+
+\bibitem[Lima and Pelster(2012)]{LimaPelster2012}
+A.~R.~P. Lima and A.~Pelster.
+\newblock Beyond mean-field low-lying excitations of dipolar {B}ose gases.
+\newblock \emph{Physical Review A}, 86\penalty0 (6):\penalty0 063609, 2012.
+\newblock \doi{10.1103/PhysRevA.86.063609}.
+
+\bibitem[W{\"a}chtler and Santos(2016)]{Wachtler2016}
+F.~W{\"a}chtler and L.~Santos.
+\newblock Quantum filaments in dipolar {B}ose--{E}instein condensates.
+\newblock \emph{Physical Review A}, 93\penalty0 (6):\penalty0 061603, 2016.
+\newblock \doi{10.1103/PhysRevA.93.061603}.
+
+\bibitem[Baillie et~al.(2016)Baillie, Wilson, Bisset, and Blakie]{Baillie2016}
+D.~Baillie, R.~M. Wilson, R.~N. Bisset, and P.~B. Blakie.
+\newblock Self-bound dipolar droplet: A localized matter wave in free space.
+\newblock \emph{Physical Review A}, 94\penalty0 (2):\penalty0 021602, 2016.
+\newblock \doi{10.1103/PhysRevA.94.021602}.
+
+\bibitem[Cabrera et~al.(2018)Cabrera, Tanzi, Sanz, Naylor, Thomas, Cheiney, and
+  Tarruell]{Cabrera2018}
+C.~R. Cabrera, L.~Tanzi, J.~Sanz, B.~Naylor, P.~Thomas, P.~Cheiney, and
+  L.~Tarruell.
+\newblock Quantum liquid droplets in a mixture of {B}ose--{E}instein
+  condensates.
+\newblock \emph{Science}, 359\penalty0 (6373):\penalty0 301--304, 2018.
+\newblock \doi{10.1126/science.aao5686}.
+
+\bibitem[Semeghini et~al.(2018)Semeghini, Ferioli, Masi, Mazzinghi, Wolswijk,
+  Minardi, Modugno, Modugno, Inguscio, and Fattori]{Semeghini2018}
+G.~Semeghini, G.~Ferioli, L.~Masi, C.~Mazzinghi, L.~Wolswijk, F.~Minardi,
+  M.~Modugno, G.~Modugno, M.~Inguscio, and M.~Fattori.
+\newblock Self-bound quantum droplets of atomic mixtures in free space.
+\newblock \emph{Physical Review Letters}, 120\penalty0 (23):\penalty0 235301,
+  2018.
+\newblock \doi{10.1103/PhysRevLett.120.235301}.
+
+\bibitem[Trautmann et~al.(2018)Trautmann, Ilzh{\"o}fer, Durastante, Politi,
+  Sohmen, Mark, and Ferlaino]{Trautmann2018}
+A.~Trautmann, P.~Ilzh{\"o}fer, G.~Durastante, C.~Politi, M.~Sohmen, M.~J. Mark,
+  and F.~Ferlaino.
+\newblock Dipolar quantum mixtures of erbium and dysprosium atoms.
+\newblock \emph{Physical Review Letters}, 121\penalty0 (21):\penalty0 213601,
+  2018.
+\newblock \doi{10.1103/PhysRevLett.121.213601}.
+
+\bibitem[Bisset et~al.(2021)Bisset, Pe{\~n}a~Ardila, and Santos]{Bisset2021}
+R.~N. Bisset, L.~A. Pe{\~n}a~Ardila, and L.~Santos.
+\newblock Quantum droplets of dipolar mixtures.
+\newblock \emph{Physical Review Letters}, 126\penalty0 (2):\penalty0 025301,
+  2021.
+\newblock \doi{10.1103/PhysRevLett.126.025301}.
+
+\bibitem[Politi et~al.(2022)Politi, Trautmann, Ilzh{\"o}fer, Durastante, Mark,
+  Modugno, and Ferlaino]{Politi2022}
+Claudia Politi, Alexander Trautmann, Philipp Ilzh{\"o}fer, Gabriele Durastante,
+  Manfred~J. Mark, Michele Modugno, and Francesca Ferlaino.
+\newblock Interspecies interactions in an ultracold dipolar mixture.
+\newblock \emph{Physical Review A}, 105\penalty0 (2):\penalty0 023304, 2022.
+\newblock \doi{10.1103/PhysRevA.105.023304}.
+
+\bibitem[Lieb(1983)]{Lieb1983}
+Elliott~H. Lieb.
+\newblock Sharp constants in the {H}ardy--{L}ittlewood--{S}obolev and related
+  inequalities.
+\newblock \emph{Annals of Mathematics}, 118\penalty0 (2):\penalty0 349--374,
+  1983.
+\newblock \doi{10.2307/2007032}.
+
+\bibitem[Weinstein(1983)]{Weinstein1983}
+Michael~I. Weinstein.
+\newblock Nonlinear {S}chr{\"o}dinger equations and sharp interpolation
+  estimates.
+\newblock \emph{Communications in Mathematical Physics}, 87\penalty0
+  (4):\penalty0 567--576, 1983.
+\newblock \doi{10.1007/BF01208265}.
+
+\bibitem[Lipparini and Stringari(1989)]{LippariniStringari1989}
+E.~Lipparini and S.~Stringari.
+\newblock Sum rules and giant resonances in nuclei.
+\newblock \emph{Physics Reports}, 175\penalty0 (3--4):\penalty0 103--261, 1989.
+\newblock \doi{10.1016/0370-1573(89)90029-X}.
+
+\bibitem[Stringari(1996)]{Stringari1996}
+S.~Stringari.
+\newblock Collective excitations of a trapped {B}ose-condensed gas.
+\newblock \emph{Physical Review Letters}, 77\penalty0 (12):\penalty0
+  2360--2363, 1996.
+\newblock \doi{10.1103/PhysRevLett.77.2360}.
+
+\bibitem[Gu{\'e}ry-Odelin and Stringari(1999)]{GueryOdelin1999}
+D.~Gu{\'e}ry-Odelin and S.~Stringari.
+\newblock Scissors mode and superfluidity of a trapped {B}ose--{E}instein
+  condensed gas.
+\newblock \emph{Physical Review Letters}, 83\penalty0 (22):\penalty0
+  4452--4455, 1999.
+\newblock \doi{10.1103/PhysRevLett.83.4452}.
+
+\bibitem[Pitaevskii and Stringari(2016)]{PitaevskiiStringari2016}
+Lev Pitaevskii and Sandro Stringari.
+\newblock \emph{{B}ose--{E}instein Condensation and Superfluidity}.
+\newblock Oxford University Press, Oxford, 2016.
+\newblock \doi{10.1093/acprof:oso/9780198758884.001.0001}.
+
+\bibitem[Triay(2018)]{Triay2018}
+Arnaud Triay.
+\newblock Derivation of the dipolar {G}ross--{P}itaevskii energy.
+\newblock \emph{SIAM Journal on Mathematical Analysis}, 50\penalty0
+  (1):\penalty0 33--63, 2018.
+\newblock \doi{10.1137/17M112378X}.
+
+\bibitem[Antonelli and Sparber(2011)]{Antonelli2011}
+Paolo Antonelli and Christof Sparber.
+\newblock Existence of solitary waves in dipolar quantum gases.
+\newblock \emph{Physica D: Nonlinear Phenomena}, 240\penalty0 (4--5):\penalty0
+  426--431, 2011.
+\newblock \doi{10.1016/j.physd.2010.10.004}.
+
+\bibitem[Bellazzini and Forcella(2021)]{BellazziniForcella2021}
+Jacopo Bellazzini and Luigi Forcella.
+\newblock Dynamical collapse of cylindrical symmetric dipolar
+  {B}ose--{E}instein condensates.
+\newblock \emph{Calculus of Variations and Partial Differential Equations},
+  60\penalty0 (6):\penalty0 229, 2021.
+\newblock \doi{10.1007/s00526-021-02096-1}.
+
+\bibitem[Luo and Yang(2020)]{LuoYang2020}
+Xiao Luo and Tao Yang.
+\newblock Ground states for 3{D} dipolar {B}ose--{E}instein condensate
+  involving quantum fluctuations and three-body losses.
+\newblock arXiv:2011.00804 [math.AP], 2020.
+
+\bibitem[Ronen et~al.(2006)Ronen, Bortolotti, and Bohn]{Ronen2006}
+Shai Ronen, Daniele C.~E. Bortolotti, and John~L. Bohn.
+\newblock Bogoliubov modes of a dipolar condensate in a cylindrical trap.
+\newblock \emph{Physical Review A}, 74\penalty0 (1):\penalty0 013623, 2006.
+\newblock \doi{10.1103/PhysRevA.74.013623}.
+
+\bibitem[Flynn et~al.(2024)Flynn, Keepfer, Parker, and Billam]{Flynn2024}
+T.~A. Flynn, N.~A. Keepfer, N.~G. Parker, and T.~P. Billam.
+\newblock Harmonically trapped imbalanced quantum droplets.
+\newblock \emph{Physical Review Research}, 6\penalty0 (1):\penalty0 013209,
+  2024.
+\newblock \doi{10.1103/PhysRevResearch.6.013209}.
+
+\bibitem[Pizzino et~al.(2025)Pizzino, Pan, Giamarchi, and Yao]{Pizzino2025}
+Lorenzo Pizzino, Haocong Pan, Thierry Giamarchi, and Hepeng Yao.
+\newblock {L}eggett's bound and superfluidity in strongly interacting bosons.
+\newblock arXiv:2512.14346 [cond-mat.quant-gas], 2025.
+
+\bibitem[Cazenave(2003)]{Cazenave2003}
+Thierry Cazenave.
+\newblock \emph{Semilinear {S}chr{\"o}dinger Equations}, volume~10 of
+  \emph{Courant Lecture Notes in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2003.
+\newblock \doi{10.1090/cln/010}.
+
+\bibitem[Kwong(1989)]{Kwong1989}
+Man~Kam Kwong.
+\newblock Uniqueness of positive solutions of {$\Delta u - u + u^p = 0$} in
+  {$\mathbb{R}^n$}.
+\newblock \emph{Archive for Rational Mechanics and Analysis}, 105\penalty0
+  (3):\penalty0 243--266, 1989.
+\newblock \doi{10.1007/BF00251502}.
+
+\bibitem[Lieb and Loss(2001)]{LiebLoss2001}
+Elliott~H. Lieb and Michael Loss.
+\newblock \emph{Analysis}, volume~14 of \emph{Graduate Studies in Mathematics}.
+\newblock American Mathematical Society, Providence, RI, 2nd edition, 2001.
+\newblock \doi{10.1090/gsm/014}.
+
+\bibitem[Glassey(1977)]{Glassey1977}
+R.~T. Glassey.
+\newblock On the blowing up of solutions to the {C}auchy problem for nonlinear
+  {S}chr{\"o}dinger equations.
+\newblock \emph{Journal of Mathematical Physics}, 18\penalty0 (9):\penalty0
+  1794--1797, 1977.
+\newblock \doi{10.1063/1.523491}.
+
+\bibitem[Hoffmann-Ostenhof and Hoffmann-Ostenhof(1977)]{HoffmannOstenhof1977}
+Maria Hoffmann-Ostenhof and Thomas Hoffmann-Ostenhof.
+\newblock ``{S}chr{\"o}dinger inequalities'' and asymptotic behavior of the
+  electron density of atoms and molecules.
+\newblock \emph{Physical Review A}, 16\penalty0 (5):\penalty0 1782--1785, 1977.
+\newblock \doi{10.1103/PhysRevA.16.1782}.
+
+\bibitem[Stringari(2001)]{Stringari2001}
+S.~Stringari.
+\newblock Superfluid gyroscope with cold atomic gases.
+\newblock \emph{Physical Review Letters}, 86\penalty0 (21):\penalty0
+  4725--4728, 2001.
+\newblock \doi{10.1103/PhysRevLett.86.4725}.
+
+\bibitem[Zambelli and Stringari(2001)]{ZambelliStringari2001}
+F.~Zambelli and S.~Stringari.
+\newblock Moment of inertia and quadrupole response function of a trapped
+  superfluid.
+\newblock \emph{Physical Review A}, 63\penalty0 (3):\penalty0 033602, 2001.
+\newblock \doi{10.1103/PhysRevA.63.033602}.
+
+\bibitem[Tanzi et~al.(2020)Tanzi, Maloberti, Biagioni, Fioretti, Gabbanini, and
+  Modugno]{Tanzi2021Data}
+L.~Tanzi, J.~G. Maloberti, G.~Biagioni, A.~Fioretti, C.~Gabbanini, and
+  G.~Modugno.
+\newblock Data from: ``{E}vidence of superfluidity in a dipolar supersolid from
+  non-classical rotational inertia''.
+\newblock Zenodo, \texttt{doi:10.5281/zenodo.4288848}, 2020.
+
+\bibitem[Biagioni et~al.(2024{\natexlab{b}})Biagioni, Antolini, Donelli,
+  Pezz{\`e}, Smerzi, Fattori, Fioretti, Gabbanini, Inguscio, Tanzi, and
+  Modugno]{Biagioni2024Data}
+G.~Biagioni, N.~Antolini, B.~Donelli, L.~Pezz{\`e}, A.~Smerzi, M.~Fattori,
+  A.~Fioretti, C.~Gabbanini, M.~Inguscio, L.~Tanzi, and G.~Modugno.
+\newblock Data from: ``{M}easurement of the superfluid fraction of a supersolid
+  by {J}osephson effect''.
+\newblock Zenodo, \texttt{doi:10.5281/zenodo.10045059}, 2024{\natexlab{b}}.
+
+\bibitem[Ferioli et~al.(2020)Ferioli, Semeghini, Terradas-Brians{\'o}, Masi,
+  Fattori, and Modugno]{Ferioli2020}
+G.~Ferioli, G.~Semeghini, S.~Terradas-Brians{\'o}, L.~Masi, M.~Fattori, and
+  M.~Modugno.
+\newblock Dynamical formation of quantum droplets in a $^{39}\mathrm{K}$
+  mixture.
+\newblock \emph{Physical Review Research}, 2\penalty0 (1):\penalty0 013269,
+  2020.
+\newblock \doi{10.1103/PhysRevResearch.2.013269}.
+
+\end{thebibliography}
+
+\end{document}

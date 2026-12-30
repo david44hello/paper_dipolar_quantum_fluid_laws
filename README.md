@@ -15,18 +15,27 @@ Magnetic atoms attract each other head to tail and repel each other side by side
 - `paper/dipolar_quantum_fluid_laws_v1.pdf`: the paper (v1, 37 pages).
 - `paper/dipolar_quantum_fluid_laws_v1.tex`: its LaTeX source.
 - `paper/fig1_droplet_law1.pdf, paper/fig2_pancake_law2.pdf, paper/fig3_supersolid_law3.pdf, paper/fig4_collective_law4.pdf, paper/fig5_binary_law5.pdf`: the figures.
+- `lean/`: Lean 4 (`v4.37.1`) formalization (`RegistryChallenge.lean`, `RegistrySolution.lean`, `PrintAxioms.lean`, `CLAIM_MAP.tsv`, `WHAT_TO_READ.md`, `scripts/check.sh`).
+- `LICENSE`: copyright and licensing terms.
 - `SHA256SUMS`: checksums of the files.
+
+## Lean 4 verification
+
+Lean 4 source: https://github.com/david44hello/paper_dipolar_quantum_fluid_laws/tree/main/lean
+
+The `lean/` folder contains a Lean 4 (`v4.37.1`) formalization of 19 compared statements (`10` unconditional and `9` conditional, no custom axioms) from the five laws of version 1 of the paper, checked with Lean 4, `nanoda`, and `lake comparator` (`RegistryChallenge.lean`, `RegistrySolution.lean`, `PrintAxioms.lean`, `CLAIM_MAP.tsv`, `WHAT_TO_READ.md`, and `scripts/check.sh`). This is a partial formalization: cited classical background results, one named external computer check (assumed and not proved in this repository), and several intermediate steps of this paper's own proof are supplied as explicit typed hypotheses rather than proved in this repository (summarized in [`lean/README.md`](https://github.com/david44hello/paper_dipolar_quantum_fluid_laws/blob/main/lean/README.md) and [`lean/WHAT_TO_READ.md`](https://github.com/david44hello/paper_dipolar_quantum_fluid_laws/blob/main/lean/WHAT_TO_READ.md); read each Lean declaration and its referenced definitions for every hypothesis).
 
 ## License
 
-- The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
+- The paper (`paper/`) and Lean 4 formalization (`lean/`): Copyright (C) Dave Goel 2026–now. All rights reserved. See [`LICENSE`](https://github.com/david44hello/paper_dipolar_quantum_fluid_laws/blob/main/LICENSE).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-29 17:46:56 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982205** (`2026-12-29 19:19:59 UTC`)
+- **`v1`** — [`timestamps/v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_dipolar_quantum_fluid_laws/blob/main/timestamps/v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_dipolar_quantum_fluid_laws/blob/main/timestamps/v1/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-29 17:46:56 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #982205** (`2026-12-29 19:19:59 UTC`)
+- **`lean_v1`** — [`timestamps/lean_v1/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_dipolar_quantum_fluid_laws/blob/main/timestamps/lean_v1/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/lean_v1/SHA256SUMS.txt`](https://github.com/david44hello/paper_dipolar_quantum_fluid_laws/blob/main/timestamps/lean_v1/SHA256SUMS.txt) (29 files: `lean/`) | RFC 3161 (DigiCert): `2026-12-30 00:40:32 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-30 00:40 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 

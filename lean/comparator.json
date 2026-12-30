@@ -1,0 +1,31 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "DipolarFluid.lemma_0_a_axial_cone",
+    "DipolarFluid.lemma_0_b_shear_virial",
+    "DipolarFluid.theorem_1_a_prolateness",
+    "DipolarFluid.theorem_1_b_weinstein_floors",
+    "DipolarFluid.theorem_1_c_dipolar_sharpening",
+    "DipolarFluid.theorem_1_d_energy_bracket",
+    "DipolarFluid.corollary_1_1_corridors",
+    "DipolarFluid.theorem_2_a_unbounded_below",
+    "DipolarFluid.theorem_2_b_pancake_barrier_and_minimizer",
+    "DipolarFluid.theorem_2_c_contact_collapse",
+    "DipolarFluid.theorem_3_a_no_modulation",
+    "DipolarFluid.theorem_3_b_uniformity_threshold",
+    "DipolarFluid.theorem_3_c_finite_period_and_leggett",
+    "DipolarFluid.theorem_4_a_breathing_bounds",
+    "DipolarFluid.theorem_4_b_compass_tilt_and_inertia",
+    "DipolarFluid.theorem_4_c_hyperbolic_scissors",
+    "DipolarFluid.theorem_5_a_density_lock",
+    "DipolarFluid.theorem_5_b_binary_floor",
+    "DipolarFluid.theorem_5_c_dipolar_trichotomy"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
